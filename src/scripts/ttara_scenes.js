@@ -1,4 +1,4 @@
-const S_INK = 'stroke="#17130f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const S_INK = 'stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
 const svg = (bg, body) => `<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="190" fill="${bg}"/>${body}</svg>`;
 const hats = {
   bucket: (c) => `<path d="M-33 66c2-36 64-36 66 0z" fill="${c}" ${S_INK}/><path d="M-50 70c0-9 100-9 100 0 2 7-102 7-100 0z" fill="${c}" ${S_INK}/>`,

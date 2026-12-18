@@ -18,7 +18,7 @@ STATES = {
     'travel_listen': 'document.getElementById("modeListen").click();document.getElementById("lcats").children[4].click();',
     'story': 'document.getElementById("modeListen").click();document.getElementById("lcats").children[3].click();',
     'gear': 'document.getElementById("modeListen").click();document.getElementById("lcats").children[6].click();',
-    'news_text': 'document.getElementById("modeListen").click();document.getElementById("lcats").children[1].click();document.getElementById("lshow").click();',
+    'news_text': 'document.getElementById("modeListen").click();document.getElementById("lcats").children[1].click();',
 }
 # Report anything still clipped straight onto the screenshot.
 PROBE = """setTimeout(()=>{const c=[...document.querySelectorAll('.card')].find(e=>e.offsetParent);
