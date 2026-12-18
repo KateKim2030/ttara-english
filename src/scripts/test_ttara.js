@@ -52,7 +52,8 @@ const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') +
   check('first visit opens Listening', $('listenView').hidden === false && $('repeatView').hidden === true);
   $('modeRepeat').click();
   check('new sentences come first', /const SENTENCES = \[\s*\n  \["가족", "Good morning! Did you sleep well\?"/.test(html));
-  check('new listening comes first', /const LISTENS = \[\s*\n  \{ cat: "여행", title: "Boarding Announcement"/.test(html));
+  check('new listening comes first', /const LISTENS = \[\s*\n  \{ cat: "뉴스", title: "YouTube's Top Creators · Dec\u00a02026"/.test(html));
+  check('eight news items', vm.runInContext('LISTENS.filter((x) => x.cat === "뉴스").length', sandbox) === 8);
   const missing = vm.runInContext('[...CATS.slice(1).filter((c) => !SCENES[REPEAT_SCENE[c]]), ...LCATS.slice(1).filter((c) => !SCENES[LISTEN_SCENE[c]])]', sandbox);
   check('every topic has a picture', missing.length === 0, missing.join(','));
   check('starts on 1/86', $('count').textContent === '1 / 86', $('count').textContent);

@@ -4,7 +4,7 @@ NEW_SENTENCES and NEW_LISTENS go to the front of their lists so new material com
 Bump CONTENT_VERSION whenever new material is put at the front: it sends everyone back to item 1 once.
 """
 
-CONTENT_VERSION = 2
+CONTENT_VERSION = 3
 
 # Order = button order for the new categories (가족, 리액션), then additions to existing ones.
 NEW_SENTENCES = [
@@ -52,6 +52,39 @@ NEW_SENTENCES = [
 
 # Lines: (who, en, ko); who "" is a single narrator, "A"/"B" are two voices.
 NEW_LISTENS = [
+    # Real news, Dec 2026: facts checked against the sources noted, sentences written for this app.
+    # blog.youtube 2026 year-end lists (Dec 1); "six years" and LouisAyy details from Earlygame / PPC.land.
+    ("뉴스", "YouTube's Top Creators · Dec\u00a02026", "미국 순위에서 MrBeast는 몇 위였나요?", "3위", [
+        ("", "YouTube released its list of top creators for 2026 on December first.", "유튜브가 12월 1일 2026년 인기 크리에이터 목록을 발표했습니다."),
+        ("", "In the United States, MrBeast finished third.", "미국에서 MrBeast는 3위를 차지했습니다."),
+        ("", "It's the first time in six years that he didn't take the top spot.", "6년 만에 처음으로 1위를 놓쳤습니다."),
+        ("", "Number one was LouisAyy, a British comedian who makes Shorts.", "1위는 쇼츠를 만드는 영국 코미디언 LouisAyy였습니다."),
+        ("", "The ranking counts subscribers gained this year, not total subscribers.", "순위는 총 구독자가 아니라 올해 늘어난 구독자 수로 정해집니다."),
+    ]),
+    # blog.google "Google Flow agent preview" (Dec 15).
+    ("뉴스", "Google's New Video Agent · Dec\u00a02026", "이 도구로 만들 수 있는 영상은 최대 몇 초인가요?", "60초", [
+        ("", "On December fifteenth, Google showed a new AI agent in its video tool, Flow.", "12월 15일 구글이 영상 도구 Flow의 새 AI 에이전트를 공개했습니다."),
+        ("", "It can plan, create, and edit videos up to sixty seconds long.", "최대 60초 길이의 영상을 기획하고 만들고 편집할 수 있습니다."),
+        ("", "You can change one shot or the voiceover timing without making the whole video again.", "영상 전체를 다시 만들지 않고 장면 하나나 내레이션 타이밍만 바꿀 수 있습니다."),
+        ("", "For now, only AI Ultra subscribers can try it on a computer.", "지금은 AI Ultra 구독자만 컴퓨터에서 써 볼 수 있습니다."),
+        ("", "Google plans to open it to more people in early 2027.", "구글은 2027년 초 더 많은 사람에게 열 계획입니다."),
+    ]),
+    # nps.gov/shen campground reservations + concessions prospectus; operator not named on NPS pages, so left out.
+    ("뉴스", "Shenandoah Campgrounds Change Hands · Dec\u00a02026", "2027년 캠핑장 예약은 언제 열리나요?", "1월 2일", [
+        ("", "Shenandoah National Park in Virginia is changing how its campgrounds are run.", "버지니아의 셰넌도어 국립공원이 캠핑장 운영 방식을 바꿉니다."),
+        ("", "Until now, the park service ran them itself.", "지금까지는 국립공원관리청이 직접 운영해 왔습니다."),
+        ("", "Starting in January, a private company will manage them under a fifteen-year contract.", "1월부터 민간 업체가 15년 계약으로 운영합니다."),
+        ("", "Reservations for the 2027 season will open on January second.", "2027년 시즌 예약은 1월 2일에 열립니다."),
+        ("", "Campers can book up to six months ahead on Recreation.gov.", "캠퍼들은 Recreation.gov에서 최대 6개월 앞까지 예약할 수 있습니다."),
+    ]),
+    # KTLA / Fox LA opening coverage (Dec 2); cost from KTLA; P-22 and coyote sightings from KTLA and Wikipedia.
+    ("뉴스", "A Bridge for Wildlife · Dec\u00a02026", "다리를 짓는 데 얼마가 들었나요?", "1억 1,400만 달러", [
+        ("", "A huge bridge for animals opened over a freeway near Los Angeles on December second.", "12월 2일 LA 근처 고속도로 위에 동물을 위한 거대한 다리가 개통했습니다."),
+        ("", "It crosses ten lanes of traffic and is believed to be the largest wildlife crossing in the world.", "10차선 도로를 가로지르며, 세계에서 가장 큰 야생동물 통로로 여겨집니다."),
+        ("", "The project cost one hundred and fourteen million dollars.", "공사비는 1억 1,400만 달러가 들었습니다."),
+        ("", "P-22, a famous mountain lion, became the symbol of the campaign to build it.", "유명한 퓨마 P-22가 다리 건설 운동의 상징이 되었습니다."),
+        ("", "Cameras have already spotted coyotes walking across it.", "카메라에는 벌써 다리를 건너는 코요테가 찍혔습니다."),
+    ]),
     ("여행", "Boarding Announcement", "탑승은 몇 번 게이트에서 하나요?", "23번 게이트", [
         ("", "Good afternoon, passengers.", "승객 여러분, 안녕하세요."),
         ("", "Flight 702 to Vancouver is now boarding.", "밴쿠버행 702편이 지금 탑승을 시작합니다."),
