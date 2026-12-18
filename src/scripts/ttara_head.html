@@ -39,8 +39,8 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 .cat[aria-pressed="true"] { border-color: var(--pink); background: var(--pink); color: #fff; }
 
 .stage { position: relative; flex: none; align-self: center; width: min(100%, 54dvh); aspect-ratio: 400 / 190; transition: width .3s; }
-.stage.compact { align-self: flex-start; width: min(40%, 24dvh); }
-.stage.compact .count, .stage.compact .tag, .stage.compact .sticker { display: none; }
+/* In Listening the picture sits at the top of the scrolling text, full size, and scrolls away. */
+.card .stage { width: 100%; max-width: 54dvh; }
 .art { position: absolute; inset: 0; overflow: hidden; border-radius: 20px; background: var(--tile); }
 .art svg { display: block; width: 100%; height: 100%; }
 .sticker {
@@ -111,7 +111,7 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 @media (max-height: 680px) {
   .app, .view { gap: 8px; }
   .stage { width: min(100%, 38dvh); }
-  .stage.compact, .note { display: none; }
+  .note { display: none; }
   .en { font-size: clamp(23px, 6.6vw, 30px); }
   .ctl { min-height: 50px; }
   .opt { min-height: 36px; }
@@ -160,13 +160,13 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 
   <div class="view" id="listenView" hidden>
     <div class="cats" id="lcats" role="group" aria-label="듣기 종류"></div>
-    <div class="stage" id="lstage" data-phase="idle">
-      <div class="art" id="lscene" aria-hidden="true"></div>
-      <span class="sticker" id="lsticker" hidden></span>
-      <span class="count" id="lcount"></span>
-      <span class="tag" id="lkind"></span>
-    </div>
     <section class="card">
+      <div class="stage" id="lstage" data-phase="idle">
+        <div class="art" id="lscene" aria-hidden="true"></div>
+        <span class="sticker" id="lsticker" hidden></span>
+        <span class="count" id="lcount"></span>
+        <span class="tag" id="lkind"></span>
+      </div>
       <h1 class="ltitle" id="ltitle" lang="en" hidden></h1>
       <p class="q" id="lq"></p>
       <p class="wait" id="lwait">글자를 숨겼어요.<br>'글자 보기'를 누르면 다시 나와요.</p>

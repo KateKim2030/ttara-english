@@ -53,8 +53,8 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 .cat[aria-pressed="true"] { border-color: var(--pink); background: var(--pink); color: #fff; }
 
 .stage { position: relative; flex: none; align-self: center; width: min(100%, 54dvh); aspect-ratio: 400 / 190; transition: width .3s; }
-.stage.compact { align-self: flex-start; width: min(40%, 24dvh); }
-.stage.compact .count, .stage.compact .tag, .stage.compact .sticker { display: none; }
+/* In Listening the picture sits at the top of the scrolling text, full size, and scrolls away. */
+.card .stage { width: 100%; max-width: 54dvh; }
 .art { position: absolute; inset: 0; overflow: hidden; border-radius: 20px; background: var(--tile); }
 .art svg { display: block; width: 100%; height: 100%; }
 .sticker {
@@ -125,7 +125,7 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 @media (max-height: 680px) {
   .app, .view { gap: 8px; }
   .stage { width: min(100%, 38dvh); }
-  .stage.compact, .note { display: none; }
+  .note { display: none; }
   .en { font-size: clamp(23px, 6.6vw, 30px); }
   .ctl { min-height: 50px; }
   .opt { min-height: 36px; }
@@ -174,13 +174,13 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 
   <div class="view" id="listenView" hidden>
     <div class="cats" id="lcats" role="group" aria-label="듣기 종류"></div>
-    <div class="stage" id="lstage" data-phase="idle">
-      <div class="art" id="lscene" aria-hidden="true"></div>
-      <span class="sticker" id="lsticker" hidden></span>
-      <span class="count" id="lcount"></span>
-      <span class="tag" id="lkind"></span>
-    </div>
     <section class="card">
+      <div class="stage" id="lstage" data-phase="idle">
+        <div class="art" id="lscene" aria-hidden="true"></div>
+        <span class="sticker" id="lsticker" hidden></span>
+        <span class="count" id="lcount"></span>
+        <span class="tag" id="lkind"></span>
+      </div>
       <h1 class="ltitle" id="ltitle" lang="en" hidden></h1>
       <p class="q" id="lq"></p>
       <p class="wait" id="lwait">글자를 숨겼어요.<br>'글자 보기'를 누르면 다시 나와요.</p>
@@ -401,9 +401,86 @@ const SCENES = {
     <rect x="0" y="162" width="400" height="30" fill="#2f7d52" ${S_INK}/>
     ${bubble(132, 40, "Hi!")}${bubble(278, 42, "Hey!", "#ffce3a")}
     ${camper(104, "#2b62f6", "#f1c6a2", "bucket", "#ff7a2b", .82)}${camper(296, "#ff5c8a", "#a86f46", "hair", "#17130f", .82)}${waves(176, 122)}`) },
+
+  // One picture per news item, so the eight news stories don't all share the anchor desk.
+  n_yt: { paper: "#fde3e5", art: () => svg("#ff4f5e", `
+    <text x="62" y="104" ${BIG_TEXT} font-size="46" fill="#fffdf7">#1</text>
+    <rect x="104" y="126" width="64" height="70" fill="#fffdf7" ${S_INK}/><text x="136" y="160" ${BIG_TEXT} font-size="24">2</text>
+    <rect x="168" y="100" width="64" height="96" fill="#ffce3a" ${S_INK}/><text x="200" y="134" ${BIG_TEXT} font-size="26">1</text>
+    <rect x="232" y="140" width="64" height="56" fill="#fffdf7" ${S_INK}/><text x="264" y="172" ${BIG_TEXT} font-size="24">3</text>
+    <g transform="translate(0 -90)">${camper(200, "#2b62f6", "#f1c6a2", "beanie", "#17130f", .5)}</g>
+    <rect x="312" y="54" width="62" height="44" rx="14" fill="#fffdf7" ${S_INK}/><path d="M336 66l16 10-16 10z" fill="#ff4f5e"/>
+    <g class="twinkle">${burst(356, 150, 15, 6, 5, "#ffce3a")}${burst(28, 40, 11, 5, 5, "#fffdf7")}</g>`) },
+  n_flow: { paper: "#e9e3ff", art: () => svg("#7b5cff", `
+    <rect x="110" y="26" width="180" height="114" rx="10" fill="#17130f" ${S_INK}/><rect x="122" y="38" width="156" height="90" fill="#fffdf7"/>
+    <rect x="132" y="52" width="40" height="30" rx="3" fill="#ffce3a" ${S_INK}/><rect x="180" y="52" width="40" height="30" rx="3" fill="#ff5c8a" ${S_INK}/><rect x="228" y="52" width="40" height="30" rx="3" fill="#5cc8f2" ${S_INK}/>
+    <rect x="132" y="98" width="136" height="8" rx="4" fill="#e6e0d6"/><rect x="132" y="98" width="86" height="8" rx="4" fill="#7b5cff"/><path d="M218 92v20" stroke="#ff4f5e" stroke-width="3"/>
+    <path d="M90 140h220l18 22H72z" fill="#d9d3c8" ${S_INK}/>
+    <circle cx="334" cy="116" r="26" fill="#ffce3a" ${S_INK}/><text x="334" y="123" ${BIG_TEXT} font-size="19">60s</text>
+    ${bubble(62, 112, "AI")}
+    <g class="twinkle">${burst(330, 46, 18, 7, 4, "#ffd37a")}${burst(70, 44, 12, 5, 4, "#fffdf7")}</g>`) },
+  n_park: { paper: "#e1f1e4", art: () => svg("#8fd3f4", `
+    <circle cx="44" cy="40" r="18" fill="#ffce3a" ${S_INK}/>
+    <path d="M-10 150L80 62l80 78 80-90 100 90 70-50v110H-10z" fill="#3f8f5a" ${S_INK}/>
+    <path d="M-10 160q110-34 210-6t210-4v50H-10z" fill="#7cc76f" ${S_INK}/>
+    <path d="M70 102l-22 50h44z" fill="#1e6a4c" ${S_INK}/><rect x="66" y="152" width="8" height="14" fill="#7a4221" ${S_INK}/>
+    <path d="M150 170l50-62 50 62z" fill="#ff7a2b" ${S_INK}/><path d="M200 120l-14 50h28z" fill="#7a4221" ${S_INK}/>
+    <rect x="348" y="120" width="8" height="50" fill="#7a4221" ${S_INK}/><rect x="318" y="98" width="68" height="30" rx="4" fill="#7a4221" ${S_INK}/>
+    <text x="352" y="120" ${BIG_TEXT} font-size="18" fill="#fffdf7">2027</text>`) },
+  n_bridge: { paper: "#ddf1f8", art: () => svg("#9ad8f0", `
+    <path d="M-10 124q70-56 150-14v90H-10z" fill="#7cc76f" ${S_INK}/><path d="M260 112q80-50 150 4v84H260z" fill="#7cc76f" ${S_INK}/>
+    <rect x="-6" y="148" width="412" height="48" fill="#5f5a52" ${S_INK}/>
+    <g fill="#fffdf7"><rect x="10" y="170" width="28" height="4"/><rect x="80" y="170" width="28" height="4"/><rect x="150" y="170" width="28" height="4"/><rect x="220" y="170" width="28" height="4"/><rect x="290" y="170" width="28" height="4"/><rect x="360" y="170" width="28" height="4"/></g>
+    <rect x="122" y="126" width="14" height="24" fill="#c9b79c" ${S_INK}/><rect x="264" y="126" width="14" height="24" fill="#c9b79c" ${S_INK}/>
+    <rect x="96" y="106" width="208" height="22" fill="#c9b79c" ${S_INK}/>
+    <path d="M96 108q44-26 104-10t104 6v6H96z" fill="#4fae5c" ${S_INK}/>
+    <circle cx="120" cy="100" r="9" fill="#2f8f4a" ${S_INK}/><circle cx="286" cy="100" r="9" fill="#2f8f4a" ${S_INK}/>
+    <g class="bob"><path d="M180 96v10M190 98v9M208 98v9M218 96v10M172 92q-18-2-16-20" fill="none" ${S_INK}/><ellipse cx="198" cy="90" rx="26" ry="10" fill="#d9a06f" ${S_INK}/>
+    <path d="M222 70l4-8 5 8M232 70l5-7 3 9" fill="#d9a06f" ${S_INK}/><circle cx="230" cy="80" r="12" fill="#d9a06f" ${S_INK}/><circle cx="234" cy="78" r="2" fill="#17130f"/></g>
+    <rect x="34" y="156" width="46" height="20" rx="6" fill="#ffce3a" ${S_INK}/><rect x="316" y="156" width="46" height="20" rx="6" fill="#ff5c8a" ${S_INK}/>`) },
+  n_rain: { paper: "#e2e6ef", art: () => svg("#6f7fa0", `
+    <path d="M120 64c-8-30 40-40 50-16 18-18 52-4 44 18 22 6 16 32-6 32h-82c-24 0-28-30-6-34z" fill="#e6e9f0" ${S_INK}/>
+    <g class="twinkle" stroke="#dfe8ff" stroke-width="4" stroke-linecap="round"><path d="M130 112l-8 16M160 112l-8 16M190 112l-8 16M220 112l-8 16M145 136l-8 16M175 136l-8 16M205 136l-8 16"/></g>
+    <rect x="-6" y="166" width="412" height="30" fill="#4e6b4a" ${S_INK}/><ellipse cx="200" cy="176" rx="40" ry="6" fill="#9fb3d6"/>
+    <path d="M40 168l46-54 46 54z" fill="#ffce3a" ${S_INK}/><path d="M86 124l-10 44h20z" fill="#7a4221" ${S_INK}/>
+    <rect x="306" y="136" width="8" height="32" fill="#7a4221" ${S_INK}/><rect x="262" y="104" width="96" height="34" rx="4" fill="#ff4f5e" ${S_INK}/>
+    <text x="310" y="128" ${BIG_TEXT} font-size="19" fill="#fffdf7">CLOSED</text>`) },
+  n_library: { paper: "#fff2cc", art: () => svg("#ffce3a", `
+    <rect x="-6" y="174" width="412" height="22" fill="#e8d4a8" ${S_INK}/>
+    <rect x="40" y="24" width="180" height="152" fill="#a8673a" ${S_INK}/><path d="M40 76h180M40 126h180" ${S_INK}/>
+    <g ${S_INK}><rect x="52" y="38" width="14" height="38" fill="#ff5c8a"/><rect x="66" y="42" width="14" height="34" fill="#5cc8f2"/><rect x="80" y="36" width="14" height="40" fill="#fffdf7"/><rect x="94" y="44" width="14" height="32" fill="#12a58c"/><rect x="160" y="40" width="14" height="36" fill="#7b5cff"/><rect x="174" y="36" width="14" height="40" fill="#ff7a2b"/><rect x="188" y="42" width="14" height="34" fill="#fffdf7"/>
+    <rect x="52" y="90" width="14" height="36" fill="#ffce3a"/><rect x="66" y="94" width="14" height="32" fill="#ff5c8a"/><rect x="190" y="88" width="14" height="38" fill="#5cc8f2"/>
+    <rect x="52" y="140" width="14" height="36" fill="#12a58c"/><rect x="66" y="136" width="14" height="40" fill="#fffdf7"/><rect x="80" y="142" width="14" height="34" fill="#ff7a2b"/><rect x="168" y="140" width="14" height="36" fill="#ff5c8a"/><rect x="182" y="144" width="14" height="32" fill="#7b5cff"/></g>
+    <path d="M100 126l34-40 34 40z" fill="#12a58c" ${S_INK}/><path d="M134 98l-8 28h16z" fill="#17130f"/>
+    <rect x="112" y="150" width="34" height="24" rx="4" fill="#d6d0c8" ${S_INK}/><circle cx="129" cy="146" r="6" fill="#ff7a2b" class="flame"/>
+    ${camper(304, "#5cc8f2", "#f1c6a2", "hair", "#7a4221", .82)}${bubble(330, 30, "Free!")}`) },
+  n_grandma: { paper: "#ffe6d6", art: () => svg("#ff9a5c", `
+    ${camper(120, "#7b5cff", "#f1c6a2", "bun", "#d6d0c8", .95)}
+    <rect x="-6" y="150" width="412" height="46" fill="#fffdf7" ${S_INK}/>
+    <ellipse cx="226" cy="150" rx="42" ry="9" fill="#fffdf7" ${S_INK}/>
+    <path d="M196 148q10-18 20 0zM216 148q10-18 20 0zM236 148q10-18 20 0z" fill="#fff3c4" ${S_INK}/>
+    <path d="M328 136l-16 14M328 136l16 14M328 128v8" ${S_INK}/>
+    <rect x="300" y="36" width="56" height="94" rx="10" fill="#17130f" ${S_INK}/><rect x="306" y="46" width="44" height="72" rx="3" fill="#ff4f5e"/><path d="M320 70l16 12-16 12z" fill="#fffdf7"/>
+    <path class="twinkle" d="M378 52c-12-9-16-18-9-22 4-3 9 0 9 3 0-3 5-6 9-3 7 4 3 13-9 22z" fill="#ff4f8b" ${S_INK}/>`) },
+  n_bus: { paper: "#e3e6f3", art: () => svg("#1f2a5c", `
+    <circle cx="44" cy="38" r="16" fill="#fff3c4"/><circle cx="52" cy="32" r="14" fill="#1f2a5c"/>
+    <g class="twinkle" fill="#fff3c4"><circle cx="120" cy="30" r="2.5"/><circle cx="200" cy="18" r="2"/><circle cx="270" cy="40" r="2.5"/><circle cx="380" cy="26" r="2"/></g>
+    <rect x="-6" y="168" width="412" height="28" fill="#3a3f55" ${S_INK}/>
+    <rect x="60" y="86" width="230" height="74" rx="14" fill="#ffce3a" ${S_INK}/>
+    <g ${S_INK} fill="#fff3c4"><rect x="74" y="98" width="36" height="26" rx="3"/><rect x="118" y="98" width="36" height="26" rx="3"/><rect x="162" y="98" width="36" height="26" rx="3"/><rect x="206" y="98" width="36" height="26" rx="3"/></g>
+    <rect x="252" y="98" width="28" height="36" rx="3" fill="#9ad8f0" ${S_INK}/><rect x="60" y="134" width="230" height="8" fill="#ff4f5e"/>
+    <circle cx="284" cy="148" r="5" fill="#fffdf7"/>
+    <circle cx="104" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="104" cy="162" r="5" fill="#d6d0c8"/><circle cx="246" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="246" cy="162" r="5" fill="#d6d0c8"/>
+    <circle cx="352" cy="110" r="28" fill="#fffdf7" ${S_INK}/><path d="M352 110l11-6M352 110V90" ${S_INK}/><circle cx="352" cy="110" r="3" fill="#17130f"/>`) },
 };
 const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", 여행: "travel", 캠핑: "camp", 편집: "edit", 유튜브: "yt" };
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
+// News items get their own picture; the key is the title before " ·".
+const ITEM_SCENE = {
+  "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",
+  "A Bridge for Wildlife": "n_bridge", "Rain Closes Campsites": "n_rain", "A Library That Lends Tents": "n_library",
+  "Grandmother's Kitchen Goes Viral": "n_grandma", "Night Buses Are Coming": "n_bus",
+};
 const STICKER = { listen: "잘 들어 봐요", turn: "이제 따라 해요!" };
 
 function putScene(el, key) {
@@ -418,9 +495,9 @@ function paintRepeat() {
   if (state.mode === "repeat") document.documentElement.style.setProperty("--paper", SCENES[key].paper);
 }
 function paintListen() {
-  const key = LISTEN_SCENE[currentListen().cat];
+  const item = currentListen();
+  const key = ITEM_SCENE[item.title.split(" \u00b7")[0]] || LISTEN_SCENE[item.cat];
   putScene($("lscene"), key);
-  $("lstage").classList.toggle("compact", revealed);
   if (state.mode === "listen") document.documentElement.style.setProperty("--paper", SCENES[key].paper);
 }
 function setStage(phase) {
