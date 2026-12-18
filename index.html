@@ -199,7 +199,7 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
         <button class="opt" id="lrate" type="button"></button>
         <button class="opt" id="lshow" type="button"></button>
       </div>
-      <p class="note">듣기 글은 이 앱을 위해 새로 썼어요. 날짜가 붙은 글만 실제 소식을 바탕으로 했어요.</p>
+      <p class="note">듣기 글은 이 앱을 위해 새로 썼어요. 날짜가 붙은 글은 실제 소식, '이야기'는 드라마 「천천히 강렬하게」 줄거리를 바탕으로 했어요.</p>
     </div>
   </div>
 </main>
@@ -403,6 +403,28 @@ const SCENES = {
     ${camper(104, "#2b62f6", "#f1c6a2", "bucket", "#ff7a2b", .82)}${camper(296, "#ff5c8a", "#a86f46", "hair", "#17130f", .82)}${waves(176, 122)}`) },
 
   // One picture per news item, so the eight news stories don't all share the anchor desk.
+  t_dream: { paper: "#f3e3f2", art: () => svg("#3a1f4f", `
+    <path d="M120-10h40l50 170H70zM240-10h40l50 170H190z" fill="#ffe99a" opacity=".35"/>
+    <rect x="-6" y="120" width="412" height="20" fill="#e23d5b" ${S_INK}/><path d="M-5-5h70c-4 50-20 96-70 126zM405-5h-70c4 50 20 96 70 126z" fill="#e23d5b" ${S_INK}/>
+    <g transform="translate(0 -70)">${camper(200, "#fffdf7", "#e7b48c", "bun", "#17130f", .5)}</g><path d="M222 96v-26" ${S_INK}/><circle cx="222" cy="66" r="5" fill="#d6d0c8" ${S_INK}/>
+    <rect x="-6" y="140" width="412" height="56" fill="#17130f"/>
+    ${camper(300, "#ffce3a", "#f1c6a2", "hair", "#17130f", .62)}
+    <g class="twinkle">${burst(120, 40, 12, 5, 5, "#ffce3a")}${burst(290, 30, 9, 4, 5, "#fffdf7")}</g>`) },
+  t_fire: { paper: "#fbe4d8", art: () => svg("#2a2440", `
+    <g class="twinkle" fill="#fff3c4"><circle cx="40" cy="28" r="2"/><circle cx="110" cy="44" r="2.5"/><circle cx="360" cy="30" r="2"/></g>
+    <rect x="-6" y="164" width="412" height="32" fill="#3a3f55" ${S_INK}/>
+    <rect x="150" y="92" width="120" height="72" fill="#c9b79c" ${S_INK}/><path d="M136 96l74-46 74 46z" fill="#7a4221" ${S_INK}/>
+    <rect x="196" y="122" width="28" height="42" fill="#7a4221" ${S_INK}/><rect x="164" y="108" width="22" height="20" fill="#ffce3a" ${S_INK}/><rect x="234" y="108" width="22" height="20" fill="#ffce3a" ${S_INK}/>
+    <g class="flame"><path d="M240 80c-10-20 8-30 6-48 18 14 26 30 18 50 10-6 12-16 10-24 14 16 10 40-12 46-20 6-34-8-22-24z" fill="#ff7a2b" ${S_INK}/><path d="M252 84c-4-10 4-16 4-24 10 10 12 20 2 28z" fill="#ffce3a"/></g>
+    ${camper(70, "#ff5c8a", "#f1c6a2", "bun", "#17130f", .62)}`) },
+  t_club: { paper: "#fde6d6", art: () => svg("#7a1f3d", `
+    <g fill="#ffce3a" opacity=".9"><circle cx="40" cy="20" r="5"/><circle cx="100" cy="14" r="5"/><circle cx="160" cy="20" r="5"/><circle cx="240" cy="20" r="5"/><circle cx="300" cy="14" r="5"/><circle cx="360" cy="20" r="5"/></g>
+    <path d="M150 20h100l40 120H110z" fill="#ffe99a" opacity=".3"/>
+    <rect x="110" y="132" width="180" height="16" fill="#c98b4f" ${S_INK}/>
+    <g transform="translate(0 -58)">${camper(200, "#ff4f8b", "#f1c6a2", "hair", "#17130f", .5)}</g><path d="M224 132v-36" ${S_INK}/><circle cx="224" cy="92" r="5" fill="#d6d0c8" ${S_INK}/>
+    <rect x="-6" y="148" width="412" height="48" fill="#17130f"/>
+    ${camper(70, "#fffdf7", "#f1c6a2", "bun", "#17130f", .6)}${camper(334, "#2b62f6", "#e7b48c", "hair", "#2b1a10", .6)}
+    <g class="twinkle">${burst(150, 70, 8, 3, 4, "#fffdf7")}${burst(258, 60, 8, 3, 4, "#fffdf7")}</g>`) },
   n_altman: { paper: "#e6e4f7", art: () => svg("#2b2a5c", `
     <rect x="170" y="18" width="212" height="120" rx="8" fill="#17130f" ${S_INK}/>
     <rect x="180" y="28" width="192" height="100" fill="#ff9a5c"/><path d="M234 112a42 42 0 0 1 84 0z" fill="#ffce3a"/><rect x="180" y="110" width="192" height="18" fill="#7b5cff"/>
@@ -485,6 +507,7 @@ const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", �
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
+  "Tantara 1: A Girl's Dream": "t_dream", "Tantara 2: The Fire": "t_fire", "Tantara 3: Let's Work Together": "t_club",
   "Sam Altman: On the Eve": "n_altman", "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",
   "A Bridge for Wildlife": "n_bridge", "Rain Closes Campsites": "n_rain", "A Library That Lends Tents": "n_library",
   "Grandmother's Kitchen Goes Viral": "n_grandma", "Night Buses Are Coming": "n_bus",
@@ -552,7 +575,7 @@ let state = { cat: "전체", index: 0, slow: true, veiled: false, mode: "listen"
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
 if (!CATS.includes(state.cat)) state.cat = "전체";
 // New material sits at the front; send everyone back to item 1 once when it arrives.
-const CONTENT = 4;
+const CONTENT = 5;
 if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; state.content = CONTENT; }
 
 let run = 0;
@@ -826,33 +849,38 @@ const LISTENS = [
     ["A", "Thank you so much.", "정말 감사합니다."],
     ["B", "No problem. Enjoy your visit!", "천만에요. 즐거운 관람 되세요!"],
   ] },
-  { cat: "이야기", title: "The Brave Little Tent", q: "그날 밤 무엇이 불어왔나요?", a: "강한 바람", lines: [
-    n("There was a little yellow tent.", "작은 노란 텐트가 있었어요."),
-    n("The other tents were big and strong.", "다른 텐트들은 크고 튼튼했어요."),
-    n("One night, a strong wind came.", "어느 날 밤, 강한 바람이 불어왔어요."),
-    n("The big tents shook, but the little tent held on.", "큰 텐트들은 흔들렸지만 작은 텐트는 꽉 버텼어요."),
-    n("By morning, the whole family was sleeping inside it.", "아침이 되자 온 가족이 그 안에서 자고 있었어요."),
+  { cat: "이야기", title: "Tantara 1: A Girl's Dream", q: "", a: "", lines: [
+    n("In the 1960s, a girl named Minja grew up in a poor town near an American army camp.", "1960년대, 민자라는 소녀는 미군 부대 근처의 가난한 마을에서 자랐어요."),
+    n("To help her family, she sold things to the American soldiers.", "가족을 돕기 위해 민자는 미군들에게 물건을 팔았어요."),
+    n("Her two best friends were Dong-gu and Jae-gwan.", "가장 친한 친구는 동구와 재관이었어요."),
+    n("One day, her older sister Yang-ja took her to a show for the soldiers.", "어느 날 언니 양자가 민자를 미군 공연장에 데려갔어요."),
+    n("The music was loud, and the stage lights were bright.", "음악은 크게 울렸고 무대 조명은 눈부셨어요."),
+    n("Minja watched the singers, and she found her dream.", "민자는 가수들을 보며 꿈을 찾았어요."),
+    n("She didn't want to sing herself.", "직접 노래하고 싶은 건 아니었어요."),
+    n("She wanted to find great singers and put them on the stage.", "멋진 가수를 찾아내 무대에 세우고 싶었어요."),
+    n("In other words, she wanted to be a manager.", "그러니까 매니저가 되고 싶었던 거예요."),
   ] },
-  { cat: "이야기", title: "The Missing Marshmallows", q: "마시멜로를 먹은 건 누구였나요?", a: "너구리", lines: [
-    n("Dad put a bag of marshmallows on the table.", "아빠가 마시멜로 한 봉지를 탁자에 두었어요."),
-    n("When he came back, the bag was gone.", "돌아와 보니 봉지가 없어졌어요."),
-    n("Mom looked at Dad. Dad looked at the kids.", "엄마는 아빠를, 아빠는 아이들을 쳐다봤어요."),
-    n("Then they heard a sound behind the tent.", "그때 텐트 뒤에서 소리가 들렸어요."),
-    n("A raccoon was eating their marshmallows!", "너구리가 마시멜로를 먹고 있었어요!"),
+  { cat: "이야기", title: "Tantara 2: The Fire", q: "", a: "", lines: [
+    n("Life at home was never easy for Minja.", "민자에게 집안 사정은 늘 쉽지 않았어요."),
+    n("There was a family secret about how she was born.", "민자의 출생에는 가족의 비밀이 있었어요."),
+    n("Then one night, a fire broke out at Dong-gu's house.", "그러던 어느 날 밤, 동구네 집에 불이 났어요."),
+    n("People blamed Minja, but it wasn't her fault.", "사람들은 민자를 탓했지만, 민자의 잘못이 아니었어요."),
+    n("Because of the fire, she was kicked out of school.", "그 화재 때문에 민자는 학교에서 쫓겨났어요."),
+    n("The three friends went their separate ways.", "세 친구는 각자의 길로 흩어졌어요."),
+    n("Years later, Minja was working long hours at a sewing factory in Seoul.", "몇 년 뒤, 민자는 서울의 봉제 공장에서 긴 시간 일하고 있었어요."),
+    n("But deep inside, the dream was still there.", "하지만 마음 깊은 곳에는 그 꿈이 그대로 있었어요."),
   ] },
-  { cat: "이야기", title: "Stars Over the Lake", q: "딸은 별을 몇 개까지 셌나요?", a: "100개", lines: [
-    n("After dinner, we lay down by the lake.", "저녁을 먹고 우리는 호숫가에 누웠어요."),
-    n("The sky was full of stars.", "하늘에 별이 가득했어요."),
-    n("My daughter started to count them.", "딸이 별을 세기 시작했어요."),
-    n("She counted to one hundred and fell asleep.", "딸은 백까지 세고 잠들었어요."),
-    n("I carried her to the tent and smiled.", "나는 딸을 텐트로 안고 가며 웃었어요."),
-  ] },
-  { cat: "이야기", title: "The First Fish", q: "잡은 물고기는 어떻게 했나요?", a: "놓아주었어요", lines: [
-    n("Grandpa taught me how to fish.", "할아버지가 낚시하는 법을 가르쳐 주셨어요."),
-    n("I waited for a long time, but nothing happened.", "오래 기다렸지만 아무 일도 없었어요."),
-    n("Suddenly, my line moved.", "갑자기 낚싯줄이 움직였어요."),
-    n("I pulled hard and caught a small silver fish.", "힘껏 당겨서 작은 은빛 물고기를 잡았어요."),
-    n("We took a photo and let it go.", "우리는 사진을 찍고 물고기를 놓아주었어요."),
+  { cat: "이야기", title: "Tantara 3: Let's Work Together", q: "", a: "", lines: [
+    n("One day, Minja ran into Dong-gu again.", "어느 날 민자는 동구와 다시 마주쳤어요."),
+    n("They went to a nightclub to see a famous singer, Jane Kim.", "두 사람은 유명 가수 제인 킴을 보러 나이트클럽에 갔어요."),
+    n("The crowd went wild when she sang.", "그녀가 노래하자 관객들이 열광했어요."),
+    n("Minja looked around the room and saw a business chance.", "민자는 그곳을 둘러보며 사업 기회를 봤어요."),
+    n("She turned to Dong-gu and said, \"Let's work together.\"", "민자는 동구를 보며 말했어요. \"우리 같이 일하자.\""),
+    n("Soon, the two of them started working as managers.", "곧 두 사람은 매니저 일을 시작했어요."),
+    n("For their first new singer, Minja chose her half-sister, Minhee.", "첫 신인 가수로 민자는 배다른 동생 민희를 골랐어요."),
+    n("To get a hit song, they went to Seok Gil-yeo, the best composer of the time.", "히트곡을 얻으려고 두 사람은 당대 최고의 작곡가 석길여를 찾아갔어요."),
+    n("But working with him was not going to be easy.", "하지만 그와 일하는 건 쉽지 않을 터였어요."),
+    n("And their old friend Jae-gwan, now a radio producer, came back into their lives.", "그리고 이제 라디오 PD가 된 옛 친구 재관이 다시 두 사람 앞에 나타났어요."),
   ] },
   { cat: "장비", title: "A Lantern for Every Trip", q: "한 번 충전하면 몇 시간 쓸 수 있나요?", a: "20시간쯤", lines: [
     n("This is the lantern I take on every camping trip.", "이건 제가 캠핑 갈 때마다 챙기는 랜턴이에요."),
@@ -1018,12 +1046,12 @@ function renderListen() {
   const s = currentListen();
   $("lkind").textContent = s.cat;
   $("lcount").textContent = (state.lIndex + 1) + " / " + listenItems().length;
-  $("lq").textContent = s.q;
+  $("lq").textContent = s.q; $("lq").hidden = !s.q;
   $("ltitle").textContent = s.title;
   $("ltitle").hidden = !revealed;
   $("lwait").hidden = revealed;
   $("lscript").hidden = !revealed;
-  $("lans").hidden = !revealed;
+  $("lans").hidden = !revealed || !s.a;
   $("lans").textContent = "답: " + s.a;
   const box = $("lscript");
   box.replaceChildren();

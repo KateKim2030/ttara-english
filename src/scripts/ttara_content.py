@@ -4,7 +4,7 @@ NEW_SENTENCES and NEW_LISTENS go to the front of their lists so new material com
 Bump CONTENT_VERSION whenever new material is put at the front: it sends everyone back to item 1 once.
 """
 
-CONTENT_VERSION = 4
+CONTENT_VERSION = 5
 
 # Order = button order for the new categories (가족, 리액션), then additions to existing ones.
 NEW_SENTENCES = [
@@ -182,33 +182,40 @@ NEW_LISTENS = [
         ("A", "Thank you so much.", "정말 감사합니다."),
         ("B", "No problem. Enjoy your visit!", "천만에요. 즐거운 관람 되세요!"),
     ]),
-    ("이야기", "The Brave Little Tent", "그날 밤 무엇이 불어왔나요?", "강한 바람", [
-        ("", "There was a little yellow tent.", "작은 노란 텐트가 있었어요."),
-        ("", "The other tents were big and strong.", "다른 텐트들은 크고 튼튼했어요."),
-        ("", "One night, a strong wind came.", "어느 날 밤, 강한 바람이 불어왔어요."),
-        ("", "The big tents shook, but the little tent held on.", "큰 텐트들은 흔들렸지만 작은 텐트는 꽉 버텼어요."),
-        ("", "By morning, the whole family was sleeping inside it.", "아침이 되자 온 가족이 그 안에서 자고 있었어요."),
+    # Story: Netflix drama 천천히 강렬하게 (Tantara, Dec 2026), Part 1 and the start of Part 2.
+    # Plot points from Korean press summaries (topstarnews Dec 18, dailian); retold in my own simple English. No quiz.
+    ("이야기", "Tantara 1: A Girl's Dream", "", "", [
+        ("", "In the 1960s, a girl named Minja grew up in a poor town near an American army camp.", "1960년대, 민자라는 소녀는 미군 부대 근처의 가난한 마을에서 자랐어요."),
+        ("", "To help her family, she sold things to the American soldiers.", "가족을 돕기 위해 민자는 미군들에게 물건을 팔았어요."),
+        ("", "Her two best friends were Dong-gu and Jae-gwan.", "가장 친한 친구는 동구와 재관이었어요."),
+        ("", "One day, her older sister Yang-ja took her to a show for the soldiers.", "어느 날 언니 양자가 민자를 미군 공연장에 데려갔어요."),
+        ("", "The music was loud, and the stage lights were bright.", "음악은 크게 울렸고 무대 조명은 눈부셨어요."),
+        ("", "Minja watched the singers, and she found her dream.", "민자는 가수들을 보며 꿈을 찾았어요."),
+        ("", "She didn't want to sing herself.", "직접 노래하고 싶은 건 아니었어요."),
+        ("", "She wanted to find great singers and put them on the stage.", "멋진 가수를 찾아내 무대에 세우고 싶었어요."),
+        ("", "In other words, she wanted to be a manager.", "그러니까 매니저가 되고 싶었던 거예요."),
     ]),
-    ("이야기", "The Missing Marshmallows", "마시멜로를 먹은 건 누구였나요?", "너구리", [
-        ("", "Dad put a bag of marshmallows on the table.", "아빠가 마시멜로 한 봉지를 탁자에 두었어요."),
-        ("", "When he came back, the bag was gone.", "돌아와 보니 봉지가 없어졌어요."),
-        ("", "Mom looked at Dad. Dad looked at the kids.", "엄마는 아빠를, 아빠는 아이들을 쳐다봤어요."),
-        ("", "Then they heard a sound behind the tent.", "그때 텐트 뒤에서 소리가 들렸어요."),
-        ("", "A raccoon was eating their marshmallows!", "너구리가 마시멜로를 먹고 있었어요!"),
+    ("이야기", "Tantara 2: The Fire", "", "", [
+        ("", "Life at home was never easy for Minja.", "민자에게 집안 사정은 늘 쉽지 않았어요."),
+        ("", "There was a family secret about how she was born.", "민자의 출생에는 가족의 비밀이 있었어요."),
+        ("", "Then one night, a fire broke out at Dong-gu's house.", "그러던 어느 날 밤, 동구네 집에 불이 났어요."),
+        ("", "People blamed Minja, but it wasn't her fault.", "사람들은 민자를 탓했지만, 민자의 잘못이 아니었어요."),
+        ("", "Because of the fire, she was kicked out of school.", "그 화재 때문에 민자는 학교에서 쫓겨났어요."),
+        ("", "The three friends went their separate ways.", "세 친구는 각자의 길로 흩어졌어요."),
+        ("", "Years later, Minja was working long hours at a sewing factory in Seoul.", "몇 년 뒤, 민자는 서울의 봉제 공장에서 긴 시간 일하고 있었어요."),
+        ("", "But deep inside, the dream was still there.", "하지만 마음 깊은 곳에는 그 꿈이 그대로 있었어요."),
     ]),
-    ("이야기", "Stars Over the Lake", "딸은 별을 몇 개까지 셌나요?", "100개", [
-        ("", "After dinner, we lay down by the lake.", "저녁을 먹고 우리는 호숫가에 누웠어요."),
-        ("", "The sky was full of stars.", "하늘에 별이 가득했어요."),
-        ("", "My daughter started to count them.", "딸이 별을 세기 시작했어요."),
-        ("", "She counted to one hundred and fell asleep.", "딸은 백까지 세고 잠들었어요."),
-        ("", "I carried her to the tent and smiled.", "나는 딸을 텐트로 안고 가며 웃었어요."),
-    ]),
-    ("이야기", "The First Fish", "잡은 물고기는 어떻게 했나요?", "놓아주었어요", [
-        ("", "Grandpa taught me how to fish.", "할아버지가 낚시하는 법을 가르쳐 주셨어요."),
-        ("", "I waited for a long time, but nothing happened.", "오래 기다렸지만 아무 일도 없었어요."),
-        ("", "Suddenly, my line moved.", "갑자기 낚싯줄이 움직였어요."),
-        ("", "I pulled hard and caught a small silver fish.", "힘껏 당겨서 작은 은빛 물고기를 잡았어요."),
-        ("", "We took a photo and let it go.", "우리는 사진을 찍고 물고기를 놓아주었어요."),
+    ("이야기", "Tantara 3: Let's Work Together", "", "", [
+        ("", "One day, Minja ran into Dong-gu again.", "어느 날 민자는 동구와 다시 마주쳤어요."),
+        ("", "They went to a nightclub to see a famous singer, Jane Kim.", "두 사람은 유명 가수 제인 킴을 보러 나이트클럽에 갔어요."),
+        ("", "The crowd went wild when she sang.", "그녀가 노래하자 관객들이 열광했어요."),
+        ("", "Minja looked around the room and saw a business chance.", "민자는 그곳을 둘러보며 사업 기회를 봤어요."),
+        ("", "She turned to Dong-gu and said, \"Let's work together.\"", "민자는 동구를 보며 말했어요. \"우리 같이 일하자.\""),
+        ("", "Soon, the two of them started working as managers.", "곧 두 사람은 매니저 일을 시작했어요."),
+        ("", "For their first new singer, Minja chose her half-sister, Minhee.", "첫 신인 가수로 민자는 배다른 동생 민희를 골랐어요."),
+        ("", "To get a hit song, they went to Seok Gil-yeo, the best composer of the time.", "히트곡을 얻으려고 두 사람은 당대 최고의 작곡가 석길여를 찾아갔어요."),
+        ("", "But working with him was not going to be easy.", "하지만 그와 일하는 건 쉽지 않을 터였어요."),
+        ("", "And their old friend Jae-gwan, now a radio producer, came back into their lives.", "그리고 이제 라디오 PD가 된 옛 친구 재관이 다시 두 사람 앞에 나타났어요."),
     ]),
     ("장비", "A Lantern for Every Trip", "한 번 충전하면 몇 시간 쓸 수 있나요?", "20시간쯤", [
         ("", "This is the lantern I take on every camping trip.", "이건 제가 캠핑 갈 때마다 챙기는 랜턴이에요."),

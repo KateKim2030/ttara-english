@@ -99,6 +99,9 @@ script = script[:start] + '''async function playListen() {
 ''' + script[end:]
 
 PATCHES = [
+    # Items without a quiz (stories) hide the question and answer lines.
+    ('$("lq").textContent = s.q;', '$("lq").textContent = s.q; $("lq").hidden = !s.q;'),
+    ('$("lans").hidden = !revealed;', '$("lans").hidden = !revealed || !s.a;'),
     ("let revealed = false;", "let revealed = !state.lHide;"),
     ('const LISTEN_IDLE = "시작을 누르면 글자 없이 2번 들려 드려요";', 'const LISTEN_IDLE = "시작을 누르면 멈출 때까지 계속 들려 드려요";'),
     ("  state.lIndex += delta;\n  revealed = false;\n  renderListen();", "  state.lIndex += delta;\n  renderListen();"),

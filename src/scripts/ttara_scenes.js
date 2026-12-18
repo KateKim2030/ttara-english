@@ -102,6 +102,28 @@ const SCENES = {
     ${camper(104, "#2b62f6", "#f1c6a2", "bucket", "#ff7a2b", .82)}${camper(296, "#ff5c8a", "#a86f46", "hair", "#17130f", .82)}${waves(176, 122)}`) },
 
   // One picture per news item, so the eight news stories don't all share the anchor desk.
+  t_dream: { paper: "#f3e3f2", art: () => svg("#3a1f4f", `
+    <path d="M120-10h40l50 170H70zM240-10h40l50 170H190z" fill="#ffe99a" opacity=".35"/>
+    <rect x="-6" y="120" width="412" height="20" fill="#e23d5b" ${S_INK}/><path d="M-5-5h70c-4 50-20 96-70 126zM405-5h-70c4 50 20 96 70 126z" fill="#e23d5b" ${S_INK}/>
+    <g transform="translate(0 -70)">${camper(200, "#fffdf7", "#e7b48c", "bun", "#17130f", .5)}</g><path d="M222 96v-26" ${S_INK}/><circle cx="222" cy="66" r="5" fill="#d6d0c8" ${S_INK}/>
+    <rect x="-6" y="140" width="412" height="56" fill="#17130f"/>
+    ${camper(300, "#ffce3a", "#f1c6a2", "hair", "#17130f", .62)}
+    <g class="twinkle">${burst(120, 40, 12, 5, 5, "#ffce3a")}${burst(290, 30, 9, 4, 5, "#fffdf7")}</g>`) },
+  t_fire: { paper: "#fbe4d8", art: () => svg("#2a2440", `
+    <g class="twinkle" fill="#fff3c4"><circle cx="40" cy="28" r="2"/><circle cx="110" cy="44" r="2.5"/><circle cx="360" cy="30" r="2"/></g>
+    <rect x="-6" y="164" width="412" height="32" fill="#3a3f55" ${S_INK}/>
+    <rect x="150" y="92" width="120" height="72" fill="#c9b79c" ${S_INK}/><path d="M136 96l74-46 74 46z" fill="#7a4221" ${S_INK}/>
+    <rect x="196" y="122" width="28" height="42" fill="#7a4221" ${S_INK}/><rect x="164" y="108" width="22" height="20" fill="#ffce3a" ${S_INK}/><rect x="234" y="108" width="22" height="20" fill="#ffce3a" ${S_INK}/>
+    <g class="flame"><path d="M240 80c-10-20 8-30 6-48 18 14 26 30 18 50 10-6 12-16 10-24 14 16 10 40-12 46-20 6-34-8-22-24z" fill="#ff7a2b" ${S_INK}/><path d="M252 84c-4-10 4-16 4-24 10 10 12 20 2 28z" fill="#ffce3a"/></g>
+    ${camper(70, "#ff5c8a", "#f1c6a2", "bun", "#17130f", .62)}`) },
+  t_club: { paper: "#fde6d6", art: () => svg("#7a1f3d", `
+    <g fill="#ffce3a" opacity=".9"><circle cx="40" cy="20" r="5"/><circle cx="100" cy="14" r="5"/><circle cx="160" cy="20" r="5"/><circle cx="240" cy="20" r="5"/><circle cx="300" cy="14" r="5"/><circle cx="360" cy="20" r="5"/></g>
+    <path d="M150 20h100l40 120H110z" fill="#ffe99a" opacity=".3"/>
+    <rect x="110" y="132" width="180" height="16" fill="#c98b4f" ${S_INK}/>
+    <g transform="translate(0 -58)">${camper(200, "#ff4f8b", "#f1c6a2", "hair", "#17130f", .5)}</g><path d="M224 132v-36" ${S_INK}/><circle cx="224" cy="92" r="5" fill="#d6d0c8" ${S_INK}/>
+    <rect x="-6" y="148" width="412" height="48" fill="#17130f"/>
+    ${camper(70, "#fffdf7", "#f1c6a2", "bun", "#17130f", .6)}${camper(334, "#2b62f6", "#e7b48c", "hair", "#2b1a10", .6)}
+    <g class="twinkle">${burst(150, 70, 8, 3, 4, "#fffdf7")}${burst(258, 60, 8, 3, 4, "#fffdf7")}</g>`) },
   n_altman: { paper: "#e6e4f7", art: () => svg("#2b2a5c", `
     <rect x="170" y="18" width="212" height="120" rx="8" fill="#17130f" ${S_INK}/>
     <rect x="180" y="28" width="192" height="100" fill="#ff9a5c"/><path d="M234 112a42 42 0 0 1 84 0z" fill="#ffce3a"/><rect x="180" y="110" width="192" height="18" fill="#7b5cff"/>
@@ -184,6 +206,7 @@ const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", �
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
+  "Tantara 1: A Girl's Dream": "t_dream", "Tantara 2: The Fire": "t_fire", "Tantara 3: Let's Work Together": "t_club",
   "Sam Altman: On the Eve": "n_altman", "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",
   "A Bridge for Wildlife": "n_bridge", "Rain Closes Campsites": "n_rain", "A Library That Lends Tents": "n_library",
   "Grandmother's Kitchen Goes Viral": "n_grandma", "Night Buses Are Coming": "n_bus",
