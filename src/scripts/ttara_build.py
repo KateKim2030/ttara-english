@@ -66,6 +66,14 @@ reset = (f"\n// New material sits at the front; send everyone back to item 1 onc
          "if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; state.content = CONTENT; }")
 show_pressed = lambda box: f'\n  $("{box}").querySelector?.(\'[aria-pressed="true"]\')?.scrollIntoView?.({{ block: "nearest", inline: "nearest" }});'  # noqa: E731
 
+# Longer made-up news: extra lines go at the end of each item in the original list.
+for title, rows in C.NEWS_EXTRA.items():
+    at = script.index(f'title: "{title}"')
+    close = script.index("\n  ] },", at) + 1
+    script = script[:close] + "".join(
+        f"    n({json.dumps(en, ensure_ascii=False)}, {json.dumps(ko, ensure_ascii=False)}),\n" for en, ko in rows
+    ) + script[close:]
+
 # Listening: text shown unless the person hid it (remembered), and play loops until 멈춤.
 start = script.index("async function playListen() {")
 end_mark = '  setListenCue("문장을 누르면 다시 들을 수 있어요");\n}\n'
