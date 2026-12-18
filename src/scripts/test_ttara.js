@@ -74,7 +74,7 @@ const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') +
   $('modeListen').click();
   check('listen view shows', $('listenView').hidden === false && $('repeatView').hidden === true);
   check('text hidden first', $('lscript').hidden === true);
-  $('lcats').children[6].click();
+  $('lcats').children[5].click();
   check('dialogue category', $('lkind').textContent === '대화', $('lkind').textContent);
   $('lplay').click();
   await wait(9000);
