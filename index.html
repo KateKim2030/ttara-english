@@ -140,8 +140,8 @@ button:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 
 <main class="app">
   <div class="modes" role="group" aria-label="연습 종류">
-    <button class="mode" id="modeRepeat" type="button">따라 말하기</button>
-    <button class="mode" id="modeListen" type="button">듣기</button>
+    <button class="mode" id="modeListen" type="button" lang="en">Listening</button>
+    <button class="mode" id="modeRepeat" type="button" lang="en">Speaking</button>
   </div>
 
   <div class="view" id="repeatView">
@@ -468,7 +468,7 @@ async function sweep(len, ms, id, over) {
 }
 
 
-let state = { cat: "전체", index: 0, slow: true, veiled: false, mode: "repeat", lCat: "전체", lIndex: 0 };
+let state = { cat: "전체", index: 0, slow: true, veiled: false, mode: "listen", lCat: "전체", lIndex: 0 };
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
 if (!CATS.includes(state.cat)) state.cat = "전체";
 // New material sits at the front; send everyone back to item 1 once when it arrives.

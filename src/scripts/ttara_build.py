@@ -67,6 +67,8 @@ reset = (f"\n// New material sits at the front; send everyone back to item 1 onc
 show_pressed = lambda box: f'\n  $("{box}").querySelector?.(\'[aria-pressed="true"]\')?.scrollIntoView?.({{ block: "nearest", inline: "nearest" }});'  # noqa: E731
 
 PATCHES = [
+    # Listening is the first tab, so a first visit opens there; saved choices still win.
+    ('mode: "repeat", lCat: "전체"', 'mode: "listen", lCat: "전체"'),
     (last_daily, last_daily + travel_rows),
     ("const SENTENCES = [", "const SENTENCES = [" + new_rows),
     ("const LISTENS = [", "const LISTENS = [" + new_listens),

@@ -48,6 +48,9 @@ const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') +
 
 (async () => {
   check('hidden attribute wins over display rules', /\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(html));
+  check('Listening tab comes first', /id="modeListen"[^>]*>Listening<\/button>\s*<button[^>]*id="modeRepeat"[^>]*>Speaking</.test(html));
+  check('first visit opens Listening', $('listenView').hidden === false && $('repeatView').hidden === true);
+  $('modeRepeat').click();
   check('new sentences come first', /const SENTENCES = \[\s*\n  \["가족", "Good morning! Did you sleep well\?"/.test(html));
   check('new listening comes first', /const LISTENS = \[\s*\n  \{ cat: "여행", title: "Boarding Announcement"/.test(html));
   const missing = vm.runInContext('[...CATS.slice(1).filter((c) => !SCENES[REPEAT_SCENE[c]]), ...LCATS.slice(1).filter((c) => !SCENES[LISTEN_SCENE[c]])]', sandbox);
