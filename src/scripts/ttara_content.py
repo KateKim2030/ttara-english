@@ -4,7 +4,7 @@ NEW_SENTENCES and NEW_LISTENS go to the front of their lists so new material com
 Bump CONTENT_VERSION whenever new material is put at the front: it sends everyone back to item 1 once.
 """
 
-CONTENT_VERSION = 3
+CONTENT_VERSION = 4
 
 # Order = button order for the new categories (가족, 리액션), then additions to existing ones.
 NEW_SENTENCES = [
@@ -84,6 +84,20 @@ NEWS_EXTRA = {
 
 # Lines: (who, en, ko); who "" is a single narrator, "A"/"B" are two voices.
 NEW_LISTENS = [
+    # Speech, Dec 2026: ideas from Sam Altman's a16z podcast interview (released Dec 6), as reported by Al Jazeera (Dec 7).
+    # Paraphrased in simple first-person English for practice; not his exact words.
+    ("연설", "Sam Altman: On the Eve · Dec\u00a02026", "알트먼은 몇 년의 세상을 확신하지 못한다고 했나요?", "2029년", [
+        ("", "I believe we are on the eve of something huge.", "저는 우리가 엄청난 일이 시작되기 바로 전에 와 있다고 믿습니다."),
+        ("", "Some people call it the singularity.", "어떤 사람들은 그것을 특이점이라고 부릅니다."),
+        ("", "The next AI models may help us invent things that once seemed impossible.", "다음 AI 모델은 한때 불가능해 보이던 것을 발명하도록 도울지도 모릅니다."),
+        ("", "Think of tiny robots inside the body, or a cure for the common cold.", "몸속의 아주 작은 로봇이나 감기 치료제를 떠올려 보세요."),
+        ("", "For a long time, I could make good guesses about the future.", "오랫동안 저는 미래를 꽤 잘 예측할 수 있었습니다."),
+        ("", "But I am not sure what the world will look like in 2029.", "하지만 2029년의 세상이 어떤 모습일지는 확신하지 못합니다."),
+        ("", "Twenty or thirty years from now, people will look back at us in surprise.", "20~30년 뒤 사람들은 놀라며 우리를 돌아볼 겁니다."),
+        ("", "They won't believe we spent days in bed with the flu.", "우리가 독감으로 며칠씩 누워 지냈다는 걸 믿지 못할 거예요."),
+        ("", "Or that some of us spent three hours a day getting to work.", "하루 세 시간씩 출퇴근했다는 것도요."),
+        ("", "Some of these choices are not only for companies, so governments and AI labs must work closely together.", "이런 결정 중 일부는 기업만의 몫이 아니어서, 정부와 AI 연구소가 긴밀히 협력해야 합니다."),
+    ]),
     # Real news, Dec 2026: facts checked against the sources noted, sentences written for this app.
     # blog.youtube 2026 year-end lists (Dec 1); "six years" and LouisAyy details from Earlygame / PPC.land.
     ("뉴스", "YouTube's Top Creators · Dec\u00a02026", "미국 순위에서 MrBeast는 몇 위였나요?", "3위", [

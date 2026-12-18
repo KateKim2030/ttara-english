@@ -102,6 +102,14 @@ const SCENES = {
     ${camper(104, "#2b62f6", "#f1c6a2", "bucket", "#ff7a2b", .82)}${camper(296, "#ff5c8a", "#a86f46", "hair", "#17130f", .82)}${waves(176, 122)}`) },
 
   // One picture per news item, so the eight news stories don't all share the anchor desk.
+  n_altman: { paper: "#e6e4f7", art: () => svg("#2b2a5c", `
+    <rect x="170" y="18" width="212" height="120" rx="8" fill="#17130f" ${S_INK}/>
+    <rect x="180" y="28" width="192" height="100" fill="#ff9a5c"/><path d="M234 112a42 42 0 0 1 84 0z" fill="#ffce3a"/><rect x="180" y="110" width="192" height="18" fill="#7b5cff"/>
+    <text x="276" y="80" text-anchor="middle" font-family="Bricolage Grotesque, Segoe UI, sans-serif" font-weight="800" font-size="34" fill="#17130f">AI</text>
+    <g class="twinkle" fill="#fff3c4"><circle cx="40" cy="30" r="2.5"/><circle cx="120" cy="20" r="2"/><circle cx="150" cy="60" r="2"/></g>
+    <rect x="-6" y="162" width="412" height="34" fill="#4a3f8f" ${S_INK}/>
+    ${camper(92, "#17130f", "#f1c6a2", "hair", "#7a4221", .86)}
+    <path d="M150 196V112" ${S_INK}/><rect x="143" y="98" width="14" height="20" rx="7" fill="#d6d0c8" ${S_INK}/>${waves(164, 100)}`) },
   n_yt: { paper: "#fde3e5", art: () => svg("#ff4f5e", `
     <text x="62" y="104" ${BIG_TEXT} font-size="46" fill="#fffdf7">#1</text>
     <rect x="104" y="126" width="64" height="70" fill="#fffdf7" ${S_INK}/><text x="136" y="160" ${BIG_TEXT} font-size="24">2</text>
@@ -176,7 +184,7 @@ const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", �
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
-  "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",
+  "Sam Altman: On the Eve": "n_altman", "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",
   "A Bridge for Wildlife": "n_bridge", "Rain Closes Campsites": "n_rain", "A Library That Lends Tents": "n_library",
   "Grandmother's Kitchen Goes Viral": "n_grandma", "Night Buses Are Coming": "n_bus",
 };

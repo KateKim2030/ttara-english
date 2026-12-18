@@ -199,7 +199,7 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
         <button class="opt" id="lrate" type="button"></button>
         <button class="opt" id="lshow" type="button"></button>
       </div>
-      <p class="note">듣기 글은 이 앱을 위해 새로 썼어요. 날짜가 붙은 뉴스만 실제 소식이에요.</p>
+      <p class="note">듣기 글은 이 앱을 위해 새로 썼어요. 날짜가 붙은 글만 실제 소식을 바탕으로 했어요.</p>
     </div>
   </div>
 </main>
@@ -403,6 +403,14 @@ const SCENES = {
     ${camper(104, "#2b62f6", "#f1c6a2", "bucket", "#ff7a2b", .82)}${camper(296, "#ff5c8a", "#a86f46", "hair", "#17130f", .82)}${waves(176, 122)}`) },
 
   // One picture per news item, so the eight news stories don't all share the anchor desk.
+  n_altman: { paper: "#e6e4f7", art: () => svg("#2b2a5c", `
+    <rect x="170" y="18" width="212" height="120" rx="8" fill="#17130f" ${S_INK}/>
+    <rect x="180" y="28" width="192" height="100" fill="#ff9a5c"/><path d="M234 112a42 42 0 0 1 84 0z" fill="#ffce3a"/><rect x="180" y="110" width="192" height="18" fill="#7b5cff"/>
+    <text x="276" y="80" text-anchor="middle" font-family="Bricolage Grotesque, Segoe UI, sans-serif" font-weight="800" font-size="34" fill="#17130f">AI</text>
+    <g class="twinkle" fill="#fff3c4"><circle cx="40" cy="30" r="2.5"/><circle cx="120" cy="20" r="2"/><circle cx="150" cy="60" r="2"/></g>
+    <rect x="-6" y="162" width="412" height="34" fill="#4a3f8f" ${S_INK}/>
+    ${camper(92, "#17130f", "#f1c6a2", "hair", "#7a4221", .86)}
+    <path d="M150 196V112" ${S_INK}/><rect x="143" y="98" width="14" height="20" rx="7" fill="#d6d0c8" ${S_INK}/>${waves(164, 100)}`) },
   n_yt: { paper: "#fde3e5", art: () => svg("#ff4f5e", `
     <text x="62" y="104" ${BIG_TEXT} font-size="46" fill="#fffdf7">#1</text>
     <rect x="104" y="126" width="64" height="70" fill="#fffdf7" ${S_INK}/><text x="136" y="160" ${BIG_TEXT} font-size="24">2</text>
@@ -477,7 +485,7 @@ const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", �
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
-  "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",
+  "Sam Altman: On the Eve": "n_altman", "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",
   "A Bridge for Wildlife": "n_bridge", "Rain Closes Campsites": "n_rain", "A Library That Lends Tents": "n_library",
   "Grandmother's Kitchen Goes Viral": "n_grandma", "Night Buses Are Coming": "n_bus",
 };
@@ -544,7 +552,7 @@ let state = { cat: "전체", index: 0, slow: true, veiled: false, mode: "listen"
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
 if (!CATS.includes(state.cat)) state.cat = "전체";
 // New material sits at the front; send everyone back to item 1 once when it arrives.
-const CONTENT = 3;
+const CONTENT = 4;
 if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; state.content = CONTENT; }
 
 let run = 0;
@@ -727,6 +735,18 @@ $("veil").addEventListener("click", () => { state.veiled = !state.veiled; render
 $("ko").addEventListener("click", () => { if (state.veiled) { state.veiled = false; render(); } });
 const n = (en, ko) => ["", en, ko];
 const LISTENS = [
+  { cat: "연설", title: "Sam Altman: On the Eve · Dec 2026", q: "알트먼은 몇 년의 세상을 확신하지 못한다고 했나요?", a: "2029년", lines: [
+    n("I believe we are on the eve of something huge.", "저는 우리가 엄청난 일이 시작되기 바로 전에 와 있다고 믿습니다."),
+    n("Some people call it the singularity.", "어떤 사람들은 그것을 특이점이라고 부릅니다."),
+    n("The next AI models may help us invent things that once seemed impossible.", "다음 AI 모델은 한때 불가능해 보이던 것을 발명하도록 도울지도 모릅니다."),
+    n("Think of tiny robots inside the body, or a cure for the common cold.", "몸속의 아주 작은 로봇이나 감기 치료제를 떠올려 보세요."),
+    n("For a long time, I could make good guesses about the future.", "오랫동안 저는 미래를 꽤 잘 예측할 수 있었습니다."),
+    n("But I am not sure what the world will look like in 2029.", "하지만 2029년의 세상이 어떤 모습일지는 확신하지 못합니다."),
+    n("Twenty or thirty years from now, people will look back at us in surprise.", "20~30년 뒤 사람들은 놀라며 우리를 돌아볼 겁니다."),
+    n("They won't believe we spent days in bed with the flu.", "우리가 독감으로 며칠씩 누워 지냈다는 걸 믿지 못할 거예요."),
+    n("Or that some of us spent three hours a day getting to work.", "하루 세 시간씩 출퇴근했다는 것도요."),
+    n("Some of these choices are not only for companies, so governments and AI labs must work closely together.", "이런 결정 중 일부는 기업만의 몫이 아니어서, 정부와 AI 연구소가 긴밀히 협력해야 합니다."),
+  ] },
   { cat: "뉴스", title: "YouTube's Top Creators · Dec 2026", q: "미국 순위에서 MrBeast는 몇 위였나요?", a: "3위", lines: [
     n("YouTube released its list of top creators for 2026 on December first.", "유튜브가 12월 1일 2026년 인기 크리에이터 목록을 발표했습니다."),
     n("In the United States, MrBeast finished third.", "미국에서 MrBeast는 3위를 차지했습니다."),
