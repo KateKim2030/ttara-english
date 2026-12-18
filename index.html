@@ -188,7 +188,7 @@ button:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
     <section class="card">
       <h1 class="ltitle" id="ltitle" lang="en" hidden></h1>
       <p class="q" id="lq"></p>
-      <p class="wait" id="lwait">글자를 보지 말고 들어 보세요.<br>끝나면 글과 뜻이 나와요.</p>
+      <p class="wait" id="lwait">글자를 숨겼어요.<br>'글자 보기'를 누르면 다시 나와요.</p>
       <div class="script" id="lscript" hidden></div>
       <p class="ans" id="lans" hidden></p>
       <p class="err" id="lerr" hidden></p>
@@ -861,9 +861,9 @@ const LISTENS = [
   ] },
 ];
 const LCATS = ["전체", "뉴스", "연설", "이야기", "여행", "대화", "장비"];
-const LISTEN_IDLE = "시작을 누르면 글자 없이 2번 들려 드려요";
+const LISTEN_IDLE = "시작을 누르면 멈출 때까지 계속 들려 드려요";
 if (!LCATS.includes(state.lCat)) state.lCat = "전체";
-let revealed = false;
+let revealed = !state.lHide;
 var nowLine = -1;
 
 function listenItems() { return state.lCat === "전체" ? LISTENS : LISTENS.filter((x) => x.cat === state.lCat); }
@@ -934,28 +934,18 @@ async function playListen() {
   $("lerr").hidden = true;
   const id = ++run;
   running = true;
-  revealed = false;
   nowLine = -1;
   renderListen();
   try { wake = await navigator.wakeLock?.request("screen"); } catch (e) { wake = null; }
   await sleep(150, id);
   const item = currentListen();
-  for (let round = 1; round <= 2 && live(id); round++) {
-    setListenCue("글자 없이 듣기 " + round + " / 2");
+  for (let round = 1; live(id); round++) {
+    setListenCue(round + "번째 듣는 중 · 멈출 때까지 반복");
     setStage("listen");
-    await speakAll(item, id, false);
+    await speakAll(item, id, true);
     if (!live(id)) return;
     await sleep(1200, id);
   }
-  if (!live(id)) return;
-  revealed = true;
-  renderListen();
-  setListenCue("글을 보며 듣기");
-  setStage("listen");
-  await speakAll(item, id, true);
-  if (!live(id)) return;
-  stop();
-  setListenCue("문장을 누르면 다시 들을 수 있어요");
 }
 async function sayLine(i) {
   stop();
@@ -970,7 +960,6 @@ async function sayLine(i) {
 function moveListen(delta) {
   stop();
   state.lIndex += delta;
-  revealed = false;
   renderListen();
 }
 function setMode(mode) { stop(); state.mode = mode; render(); renderListen(); }
@@ -978,7 +967,7 @@ function setMode(mode) { stop(); state.mode = mode; render(); renderListen(); }
 LCATS.forEach((cat) => {
   const b = document.createElement("button");
   b.className = "cat"; b.type = "button"; b.textContent = cat; b.dataset.cat = cat;
-  b.addEventListener("click", () => { stop(); state.lCat = cat; state.lIndex = 0; revealed = false; renderListen(); });
+  b.addEventListener("click", () => { stop(); state.lCat = cat; state.lIndex = 0; renderListen(); });
   $("lcats").appendChild(b);
 });
 $("modeRepeat").addEventListener("click", () => setMode("repeat"));
@@ -987,7 +976,7 @@ $("lplay").addEventListener("click", () => running ? stop() : playListen());
 $("lprev").addEventListener("click", () => moveListen(-1));
 $("lnext").addEventListener("click", () => moveListen(1));
 $("lrate").addEventListener("click", () => { state.slow = !state.slow; render(); renderListen(); });
-$("lshow").addEventListener("click", () => { revealed = !revealed; nowLine = -1; renderListen(); });
+$("lshow").addEventListener("click", () => { revealed = !revealed; state.lHide = !revealed; renderListen(); });
 setListenCue(LISTEN_IDLE);
 renderListen();
 

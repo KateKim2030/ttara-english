@@ -66,7 +66,37 @@ reset = (f"\n// New material sits at the front; send everyone back to item 1 onc
          "if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; state.content = CONTENT; }")
 show_pressed = lambda box: f'\n  $("{box}").querySelector?.(\'[aria-pressed="true"]\')?.scrollIntoView?.({{ block: "nearest", inline: "nearest" }});'  # noqa: E731
 
+# Listening: text shown unless the person hid it (remembered), and play loops until 멈춤.
+start = script.index("async function playListen() {")
+end_mark = '  setListenCue("문장을 누르면 다시 들을 수 있어요");\n}\n'
+end = script.index(end_mark, start) + len(end_mark)
+script = script[:start] + '''async function playListen() {
+  if (!synth) { $("lerr").textContent = "이 브라우저는 음성 읽기를 지원하지 않아요. 휴대폰의 Chrome에서 열어 주세요."; $("lerr").hidden = false; return; }
+  $("lerr").hidden = true;
+  const id = ++run;
+  running = true;
+  nowLine = -1;
+  renderListen();
+  try { wake = await navigator.wakeLock?.request("screen"); } catch (e) { wake = null; }
+  await sleep(150, id);
+  const item = currentListen();
+  for (let round = 1; live(id); round++) {
+    setListenCue(round + "번째 듣는 중 · 멈출 때까지 반복");
+    setStage("listen");
+    await speakAll(item, id, true);
+    if (!live(id)) return;
+    await sleep(1200, id);
+  }
+}
+''' + script[end:]
+
 PATCHES = [
+    ("let revealed = false;", "let revealed = !state.lHide;"),
+    ('const LISTEN_IDLE = "시작을 누르면 글자 없이 2번 들려 드려요";', 'const LISTEN_IDLE = "시작을 누르면 멈출 때까지 계속 들려 드려요";'),
+    ("  state.lIndex += delta;\n  revealed = false;\n  renderListen();", "  state.lIndex += delta;\n  renderListen();"),
+    ("state.lIndex = 0; revealed = false; renderListen();", "state.lIndex = 0; renderListen();"),
+    ('$("lshow").addEventListener("click", () => { revealed = !revealed; nowLine = -1; renderListen(); });',
+     '$("lshow").addEventListener("click", () => { revealed = !revealed; state.lHide = !revealed; renderListen(); });'),
     # Listening is the first tab, so a first visit opens there; saved choices still win.
     ('mode: "repeat", lCat: "전체"', 'mode: "listen", lCat: "전체"'),
     (last_daily, last_daily + travel_rows),
@@ -91,8 +121,6 @@ PATCHES = [
      '      setCue("잘 들어 보세요", false);\n      setStage("listen");\n      let heard = false, over = false;\n      const span = known || estimate(s.en);\n      const spoken = await speak(s.en, id, {\n        onChar: (c) => { heard = true; markChar(c); },\n        onStart: () => sweep(s.en.length, span, id, () => over || heard),\n      });\n      over = true;\n      known = spoken || known;\n      clearWords();'),
     ('      setCue("이제 따라 말해 보세요", true);', '      setCue("이제 따라 말해 보세요", true);\n      setStage("turn");'),
     ("  setListenCue(LISTEN_IDLE);\n  renderListen();\n  wake = null;", '  setListenCue(LISTEN_IDLE);\n  setStage("idle");\n  clearWords();\n  renderListen();\n  wake = null;'),
-    ('    setListenCue("글자 없이 듣기 " + round + " / 2");', '    setListenCue("글자 없이 듣기 " + round + " / 2");\n    setStage("listen");'),
-    ('  setListenCue("글을 보며 듣기");', '  setListenCue("글을 보며 듣기");\n  setStage("listen");'),
 ]
 for before, after in PATCHES:
     assert script.count(before) == 1, (script.count(before), before)
