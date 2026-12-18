@@ -102,6 +102,41 @@ const SCENES = {
     ${camper(104, "#2b62f6", "#f1c6a2", "bucket", "#ff7a2b", .82)}${camper(296, "#ff5c8a", "#a86f46", "hair", "#17130f", .82)}${waves(176, 122)}`) },
 
   // One picture per news item, so the eight news stories don't all share the anchor desk.
+  d_sunshine: { paper: "#fbe8d6", art: () => svg("#e8875a", `
+    <circle cx="330" cy="44" r="22" fill="#fff3c4" ${S_INK}/>
+    <path d="M-10 92q60-20 120-4t120-6 180 2v116H-10z" fill="#5a3a5e" ${S_INK}/>
+    <path d="M30 96q120-40 240 0l-12 14H42z" fill="#3a2a2a" ${S_INK}/><rect x="56" y="108" width="196" height="58" fill="#c9b79c" ${S_INK}/><rect x="136" y="118" width="36" height="48" fill="#7a4221" ${S_INK}/>
+    <rect x="-6" y="164" width="412" height="32" fill="#7a5a3a" ${S_INK}/>
+    ${camper(92, "#17130f", "#f1c6a2", "bucket", "#17130f", .62)}${camper(300, "#fffdf7", "#f1c6a2", "bun", "#17130f", .62)}
+    <path d="M336 196l30-74" stroke="#17130f" stroke-width="6" stroke-linecap="round"/>`) },
+  d_glory: { paper: "#e9e6e2", art: () => svg("#2a2a33", `
+    <g class="twinkle" fill="#fff3c4"><circle cx="30" cy="26" r="2"/><circle cx="380" cy="40" r="2"/></g>
+    <rect x="170" y="60" width="200" height="110" rx="6" fill="#d9a35a" ${S_INK}/>
+    <g stroke="#7a4221" stroke-width="2"><path d="M190 76h160M190 96h160M190 116h160M190 136h160M190 156h160M190 76v80M230 76v80M270 76v80M310 76v80M350 76v80"/></g>
+    <g ${S_INK}><circle cx="230" cy="96" r="9" fill="#17130f"/><circle cx="270" cy="116" r="9" fill="#fffdf7"/><circle cx="310" cy="96" r="9" fill="#17130f"/><circle cx="270" cy="136" r="9" fill="#17130f"/><circle cx="310" cy="136" r="9" fill="#fffdf7"/></g>
+    ${camper(86, "#17130f", "#efd4c0", "hair", "#17130f", .86)}`) },
+  d_signal: { paper: "#dfe4f2", art: () => svg("#1d2b55", `
+    <rect x="236" y="30" width="130" height="54" rx="8" fill="#17130f" ${S_INK}/><text x="301" y="70" text-anchor="middle" font-family="Space Mono, Consolas, monospace" font-weight="700" font-size="34" fill="#ff4f5e">11:23</text>
+    <path d="M150 20v44" ${S_INK}/><rect x="120" y="60" width="60" height="118" rx="10" fill="#3a3f55" ${S_INK}/>
+    <rect x="132" y="74" width="36" height="22" rx="3" fill="#9fe08a" ${S_INK}/><g fill="#17130f"><circle cx="140" cy="116" r="3"/><circle cx="150" cy="116" r="3"/><circle cx="160" cy="116" r="3"/><circle cx="140" cy="128" r="3"/><circle cx="150" cy="128" r="3"/><circle cx="160" cy="128" r="3"/></g>
+    <rect x="138" y="146" width="24" height="12" rx="3" fill="#ffce3a" ${S_INK}/>
+    ${waves(190, 96)}<g transform="translate(110 96) scale(-1 1)">${waves(0, 0)}</g>`) },
+  d_forest: { paper: "#dde9dd", art: () => svg("#24493a", `
+    <g ${S_INK}><path d="M40 60l-30 80h60z" fill="#1e6a4c"/><path d="M110 40l-36 100h72z" fill="#2f8f5a"/><path d="M300 50l-34 90h68z" fill="#2f8f5a"/><path d="M370 66l-28 74h56z" fill="#1e6a4c"/></g>
+    <rect x="-6" y="140" width="412" height="56" fill="#1a3329" ${S_INK}/>
+    ${camper(200, "#17130f", "#f1c6a2", "hair", "#17130f", .86)}<path d="M200 130l-8 14 8 30 8-30z" fill="#8a8f9a" ${S_INK}/>
+    <circle cx="300" cy="150" r="18" fill="#9ad8f0" opacity=".8" ${S_INK}/><path d="M313 163l20 20" stroke="#17130f" stroke-width="7" stroke-linecap="round"/>`) },
+  d_goblin: { paper: "#e2e8f2", art: () => svg("#7f9cc7", `
+    <g class="twinkle" fill="#fffdf7"><circle cx="30" cy="30" r="3"/><circle cx="90" cy="60" r="2.5"/><circle cx="160" cy="24" r="3"/><circle cx="240" cy="50" r="2.5"/><circle cx="320" cy="20" r="3"/><circle cx="380" cy="70" r="2.5"/></g>
+    <rect x="-6" y="160" width="412" height="36" fill="#fffdf7" ${S_INK}/>
+    ${camper(110, "#17130f", "#f1c6a2", "hair", "#17130f", .9)}
+    <rect x="250" y="130" width="80" height="34" rx="6" fill="#ff8fb0" ${S_INK}/><rect x="250" y="130" width="80" height="10" rx="5" fill="#fffdf7" ${S_INK}/>
+    <rect x="286" y="104" width="8" height="26" fill="#ffce3a" ${S_INK}/><path class="flame" d="M290 102c-8-8-2-18 0-22 4 6 8 14 0 22z" fill="#ff7a2b" ${S_INK}/>`) },
+  d_emily: { paper: "#fde4ec", art: () => svg("#ff8fb0", `
+    <path d="M300 18l-8 50h16zM292 68l-20 60h56l-20-60zM272 128l-30 50h28l30-24 30 24h28l-30-50z" fill="#7a5a3a" ${S_INK}/><rect x="282" y="64" width="36" height="8" fill="#7a5a3a" ${S_INK}/><rect x="264" y="124" width="72" height="8" fill="#7a5a3a" ${S_INK}/>
+    <rect x="-6" y="170" width="412" height="26" fill="#fff3c4" ${S_INK}/>
+    ${camper(120, "#ff4f5e", "#f1c6a2", "hair", "#c98b4f", .9)}<ellipse cx="128" cy="62" rx="30" ry="9" transform="rotate(-10 128 62)" fill="#ff4f5e" ${S_INK}/><path d="M130 53v-6" ${S_INK}/>
+    <rect x="186" y="96" width="40" height="64" rx="7" fill="#17130f" ${S_INK}/><path class="twinkle" d="M206 116c-7-6-10-12-5-15 3-2 5 0 5 2 0-2 3-4 5-2 5 3 2 9-5 15z" fill="#ff4f8b"/>`) },
   t_dream: { paper: "#f3e3f2", art: () => svg("#3a1f4f", `
     <path d="M120-10h40l50 170H70zM240-10h40l50 170H190z" fill="#ffe99a" opacity=".35"/>
     <rect x="-6" y="120" width="412" height="20" fill="#e23d5b" ${S_INK}/><path d="M-5-5h70c-4 50-20 96-70 126zM405-5h-70c4 50 20 96 70 126z" fill="#e23d5b" ${S_INK}/>
@@ -206,6 +241,7 @@ const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", �
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
+  "Mr. Sunshine": "d_sunshine", "The Glory": "d_glory", "Signal": "d_signal", "Stranger": "d_forest", "Goblin": "d_goblin", "Emily in Paris": "d_emily",
   "Tantara 1: A Girl's Dream": "t_dream", "Tantara 2: The Fire": "t_fire", "Tantara 3: Let's Work Together": "t_club",
   "Sam Altman: On the Eve": "n_altman", "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",
   "A Bridge for Wildlife": "n_bridge", "Rain Closes Campsites": "n_rain", "A Library That Lends Tents": "n_library",
@@ -226,7 +262,7 @@ function paintRepeat() {
 }
 function paintListen() {
   const item = currentListen();
-  const key = ITEM_SCENE[item.title.split(" \u00b7")[0]] || LISTEN_SCENE[item.cat];
+  const key = ITEM_SCENE[item.title.split(" \u00b7")[0]] || ITEM_SCENE[item.title.split(/ \d/)[0]] || LISTEN_SCENE[item.cat];
   putScene($("lscene"), key);
   if (state.mode === "listen") document.documentElement.style.setProperty("--paper", SCENES[key].paper);
 }
