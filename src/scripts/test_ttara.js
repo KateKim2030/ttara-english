@@ -25,7 +25,7 @@ const document = {
   createElement: () => new El(),
   addEventListener() {},
   hidden: false,
-  documentElement: { style: { setProperty() {} } },
+  documentElement: { style: { setProperty() {} }, classList: { toggle() {} } },
 };
 const spoken = [];
 const speechSynthesis = {
@@ -51,8 +51,8 @@ const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') +
   check('Listening tab comes first', /id="modeListen"[^>]*>Listening<\/button>\s*<button[^>]*id="modeRepeat"[^>]*>Speaking</.test(html));
   check('first visit opens Listening', $('listenView').hidden === false && $('repeatView').hidden === true);
   $('modeRepeat').click();
-  check('new sentences come first', /const SENTENCES = \[\s*\n  \["가족", "Good morning! Did you sleep well\?"/.test(html));
-  check('new listening comes first', /const LISTENS = \[\s*\n  \{ cat: "연설", title: "Sam Altman: On the Eve · Dec\u00a02026"/.test(html));
+  check('new sentences come first', /let SENTENCES = \[\s*\n  \["가족", "Good morning! Did you sleep well\?"/.test(html));
+  check('new listening comes first', /let LISTENS = \[\s*\n  \{ cat: "연설", title: "Sam Altman: On the Eve · Dec\u00a02026"/.test(html));
   check('eight news items', vm.runInContext('LISTENS.filter((x) => x.cat === "뉴스").length', sandbox) === 8);
   const missing = vm.runInContext('[...CATS.slice(1).filter((c) => !SCENES[REPEAT_SCENE[c]]), ...LCATS.slice(1).filter((c) => !SCENES[LISTEN_SCENE[c]])]', sandbox);
   check('every topic has a picture', missing.length === 0, missing.join(','));

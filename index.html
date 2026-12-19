@@ -117,6 +117,12 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 .script { display: flex; flex-direction: column; gap: 2px; }
 .line { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; text-align: left; }
 .line-en { display: block; font-family: var(--en); font-size: 18px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.langs { display: flex; justify-content: flex-end; gap: 4px; margin-bottom: -4px; }
+.lang { min-height: 28px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; font-weight: 800; font-size: 12px; }
+.lang[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.zh .en, .zh .line-en, .zh .ltitle { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+.py { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: var(--purple); }
+.line-py { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--purple); }
 .line-ko { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--soft); }
 .line.now { background: var(--hl); }
 .line.now .line-ko { color: var(--ink); }
@@ -134,6 +140,10 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 </style>
 
 <main class="app">
+  <div class="langs" role="group" aria-label="언어">
+    <button class="lang" id="langEn" type="button" lang="en">English</button>
+    <button class="lang" id="langZh" type="button" lang="zh-CN">中文</button>
+  </div>
   <div class="modes" role="group" aria-label="연습 종류">
     <button class="mode" id="modeListen" type="button" lang="en">Listening</button>
     <button class="mode" id="modeRepeat" type="button" lang="en">Speaking</button>
@@ -150,6 +160,7 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
     <section class="card">
       <div class="text">
         <p class="en" id="en" lang="en"></p>
+        <p class="py" id="py" hidden></p>
         <p class="ko" id="ko"></p>
       </div>
       <p class="err" id="err" hidden></p>
@@ -199,13 +210,13 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
         <button class="opt" id="lrate" type="button"></button>
         <button class="opt" id="lshow" type="button"></button>
       </div>
-      <p class="note">듣기 글은 이 앱을 위해 새로 썼어요. 날짜가 붙은 글은 실제 소식, '이야기'는 드라마 줄거리를 바탕으로 했어요.</p>
+      <p class="note" id="lnote">듣기 글은 이 앱을 위해 새로 썼어요. 날짜가 붙은 글은 실제 소식, '이야기'는 드라마 줄거리를 바탕으로 했어요.</p>
     </div>
   </div>
 </main>
 
 <script>
-const SENTENCES = [
+let SENTENCES = [
   ["가족", "Good morning! Did you sleep well?", "좋은 아침! 잘 잤어?"],
   ["가족", "Breakfast is ready.", "아침 준비됐어."],
   ["가족", "Hurry up, or you'll be late.", "서둘러, 안 그러면 늦어."],
@@ -295,7 +306,7 @@ const SENTENCES = [
 ].map(([cat, en, ko]) => ({ cat, en, ko }));
 
 const REPEATS = 3;
-const CATS = ["전체", "가족", "리액션", "일상", "여행", "캠핑", "편집", "유튜브"];
+let CATS = ["전체", "가족", "리액션", "일상", "여행", "캠핑", "편집", "유튜브"];
 const $ = (id) => document.getElementById(id);
 const KEY = "ttara-v1";
 
@@ -538,7 +549,7 @@ const SCENES = {
     <circle cx="104" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="104" cy="162" r="5" fill="#d6d0c8"/><circle cx="246" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="246" cy="162" r="5" fill="#d6d0c8"/>
     <circle cx="352" cy="110" r="28" fill="#fffdf7" ${S_INK}/><path d="M352 110l11-6M352 110V90" ${S_INK}/><circle cx="352" cy="110" r="3" fill="#17130f"/>`) },
 };
-const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", 여행: "travel", 캠핑: "camp", 편집: "edit", 유튜브: "yt" };
+const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", 여행: "travel", 캠핑: "camp", 편집: "edit", 유튜브: "yt", 인사: "react", 식당: "family", 쇼핑: "travel" };
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
@@ -580,12 +591,14 @@ function paintWords(text) {
   let pos = 0;
   const box = $("en");
   box.replaceChildren();
-  wordSpans = text.split(" ").map((w) => {
+  // Chinese has no spaces, so each character is its own highlight step.
+  const gap = ZH ? "" : " ";
+  wordSpans = (ZH ? Array.from(text) : text.split(" ")).map((w) => {
     const s = document.createElement("span");
     s.className = "w";
-    s.textContent = w + " ";
+    s.textContent = w + gap;
     s.dataset.start = pos;
-    pos += w.length + 1;
+    pos += w.length + gap.length;
     box.appendChild(s);
     return s;
   });
@@ -609,6 +622,157 @@ async function sweep(len, ms, id, over) {
 
 let state = { cat: "전체", index: 0, slow: true, veiled: false, mode: "listen", lCat: "전체", lIndex: 0 };
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
+const ZH = state.lang === "zh";
+const LANG_ATTR = ZH ? "zh-CN" : "en";
+const VOICE_RE = ZH ? /^(zh[-_](CN|Hans)|cmn)/i : /^en[-_]US/i;
+const ZH_SENTENCES = [
+  { cat: "인사", en: "你好！", py: "nǐ hǎo!", ko: "안녕하세요!" },
+  { cat: "인사", en: "很高兴认识你。", py: "hěn gāoxìng rènshi nǐ.", ko: "만나서 반가워요." },
+  { cat: "인사", en: "我是韩国人。", py: "wǒ shì Hánguó rén.", ko: "저는 한국 사람이에요." },
+  { cat: "인사", en: "我会说一点儿中文。", py: "wǒ huì shuō yìdiǎnr Zhōngwén.", ko: "중국어를 조금 할 줄 알아요." },
+  { cat: "인사", en: "请再说一遍。", py: "qǐng zài shuō yí biàn.", ko: "다시 한번 말해 주세요." },
+  { cat: "인사", en: "请说慢一点儿。", py: "qǐng shuō màn yìdiǎnr.", ko: "좀 천천히 말해 주세요." },
+  { cat: "인사", en: "谢谢你的帮助。", py: "xièxie nǐ de bāngzhù.", ko: "도와줘서 고마워요." },
+  { cat: "인사", en: "不客气。", py: "bú kèqi.", ko: "천만에요." },
+  { cat: "인사", en: "对不起。", py: "duìbuqǐ.", ko: "미안해요." },
+  { cat: "인사", en: "没关系。", py: "méi guānxi.", ko: "괜찮아요." },
+  { cat: "인사", en: "再见！", py: "zàijiàn!", ko: "안녕히 가세요!" },
+  { cat: "일상", en: "你吃饭了吗？", py: "nǐ chī fàn le ma?", ko: "밥 먹었어요?" },
+  { cat: "일상", en: "今天天气很好。", py: "jīntiān tiānqì hěn hǎo.", ko: "오늘 날씨가 좋아요." },
+  { cat: "일상", en: "我有点儿累。", py: "wǒ yǒudiǎnr lèi.", ko: "조금 피곤해요." },
+  { cat: "일상", en: "你在做什么？", py: "nǐ zài zuò shénme?", ko: "뭐 하고 있어요?" },
+  { cat: "일상", en: "我在拍视频。", py: "wǒ zài pāi shìpín.", ko: "영상을 찍고 있어요." },
+  { cat: "일상", en: "现在几点？", py: "xiànzài jǐ diǎn?", ko: "지금 몇 시예요?" },
+  { cat: "일상", en: "我们一起去吧。", py: "wǒmen yìqǐ qù ba.", ko: "우리 같이 가요." },
+  { cat: "일상", en: "没问题。", py: "méi wèntí.", ko: "문제없어요." },
+  { cat: "식당", en: "服务员，请给我菜单。", py: "fúwùyuán, qǐng gěi wǒ càidān.", ko: "저기요, 메뉴판 주세요." },
+  { cat: "식당", en: "有什么推荐的？", py: "yǒu shénme tuījiàn de?", ko: "추천할 만한 게 있나요?" },
+  { cat: "식당", en: "我要这个。", py: "wǒ yào zhège.", ko: "이거 주세요." },
+  { cat: "식당", en: "不要香菜。", py: "bú yào xiāngcài.", ko: "고수는 빼 주세요." },
+  { cat: "식당", en: "不要太辣。", py: "bú yào tài là.", ko: "너무 맵지 않게 해 주세요." },
+  { cat: "식당", en: "再来一瓶啤酒。", py: "zài lái yì píng píjiǔ.", ko: "맥주 한 병 더 주세요." },
+  { cat: "식당", en: "很好吃！", py: "hěn hǎochī!", ko: "정말 맛있어요!" },
+  { cat: "식당", en: "可以打包吗？", py: "kěyǐ dǎbāo ma?", ko: "포장 되나요?" },
+  { cat: "식당", en: "买单。", py: "mǎidān.", ko: "계산할게요." },
+  { cat: "쇼핑", en: "这个多少钱？", py: "zhège duōshao qián?", ko: "이거 얼마예요?" },
+  { cat: "쇼핑", en: "太贵了。", py: "tài guì le.", ko: "너무 비싸요." },
+  { cat: "쇼핑", en: "能便宜一点儿吗？", py: "néng piányi yìdiǎnr ma?", ko: "좀 싸게 해 주실 수 있어요?" },
+  { cat: "쇼핑", en: "我只是看看。", py: "wǒ zhǐshì kànkan.", ko: "그냥 구경하는 거예요." },
+  { cat: "쇼핑", en: "可以试试吗？", py: "kěyǐ shìshi ma?", ko: "한번 해 봐도(입어 봐도) 돼요?" },
+  { cat: "쇼핑", en: "有大一点儿的吗？", py: "yǒu dà yìdiǎnr de ma?", ko: "좀 더 큰 거 있어요?" },
+  { cat: "쇼핑", en: "我要两个。", py: "wǒ yào liǎng ge.", ko: "두 개 주세요." },
+  { cat: "쇼핑", en: "可以用支付宝吗？", py: "kěyǐ yòng Zhīfùbǎo ma?", ko: "알리페이 돼요?" },
+  { cat: "여행", en: "地铁站在哪儿？", py: "dìtiě zhàn zài nǎr?", ko: "지하철역이 어디예요?" },
+  { cat: "여행", en: "洗手间在哪儿？", py: "xǐshǒujiān zài nǎr?", ko: "화장실이 어디예요?" },
+  { cat: "여행", en: "请到这个地址。", py: "qǐng dào zhège dìzhǐ.", ko: "이 주소로 가 주세요." },
+  { cat: "여행", en: "离这儿远吗？", py: "lí zhèr yuǎn ma?", ko: "여기서 멀어요?" },
+  { cat: "여행", en: "我想去西湖。", py: "wǒ xiǎng qù Xī Hú.", ko: "서호에 가고 싶어요." },
+  { cat: "여행", en: "我预订了房间。", py: "wǒ yùdìng le fángjiān.", ko: "방을 예약했어요." },
+  { cat: "여행", en: "可以帮我们拍张照吗？", py: "kěyǐ bāng wǒmen pāi zhāng zhào ma?", ko: "저희 사진 좀 찍어 주실 수 있어요?" },
+  { cat: "여행", en: "我迷路了。", py: "wǒ mí lù le.", ko: "길을 잃었어요." },
+  { cat: "여행", en: "我的护照丢了。", py: "wǒ de hùzhào diū le.", ko: "여권을 잃어버렸어요." },
+  { cat: "캠핑", en: "这里可以露营吗？", py: "zhèlǐ kěyǐ lùyíng ma?", ko: "여기서 캠핑해도 돼요?" },
+  { cat: "캠핑", en: "我们一起搭帐篷吧。", py: "wǒmen yìqǐ dā zhàngpeng ba.", ko: "같이 텐트 쳐요." },
+  { cat: "캠핑", en: "这里可以生火吗？", py: "zhèlǐ kěyǐ shēng huǒ ma?", ko: "여기서 불 피워도 돼요?" },
+  { cat: "캠핑", en: "晚上很冷。", py: "wǎnshang hěn lěng.", ko: "밤에 추워요." },
+  { cat: "캠핑", en: "这个睡袋很暖和。", py: "zhège shuìdài hěn nuǎnhuo.", ko: "이 침낭은 정말 따뜻해요." },
+  { cat: "캠핑", en: "风景太美了！", py: "fēngjǐng tài měi le!", ko: "풍경이 정말 아름다워요!" },
+  { cat: "캠핑", en: "便宜又好用。", py: "piányi yòu hǎoyòng.", ko: "싸고 쓰기 좋아요." },
+  { cat: "캠핑", en: "我们明天早上收帐篷。", py: "wǒmen míngtiān zǎoshang shōu zhàngpeng.", ko: "내일 아침에 텐트를 걷어요." },
+];
+const ZH_CATS = ["전체", "인사", "일상", "식당", "쇼핑", "여행", "캠핑"];
+const ZH_LISTENS = [
+  { cat: "대화", title: "在咖啡店 · 카페에서", q: "손님은 어떤 크기를 골랐나요?", a: "큰 컵", lines: [
+    ["A", "你好，我要一杯冰美式。", "안녕하세요, 아이스 아메리카노 한 잔 주세요.", "nǐ hǎo, wǒ yào yì bēi bīng měishì."],
+    ["B", "要大杯还是中杯？", "큰 컵으로 드릴까요, 중간 컵으로 드릴까요?", "yào dà bēi háishi zhōng bēi?"],
+    ["A", "大杯，谢谢。", "큰 컵이요, 고마워요.", "dà bēi, xièxie."],
+    ["B", "在这儿喝还是带走？", "여기서 드세요, 가져가세요?", "zài zhèr hē háishi dàizǒu?"],
+    ["A", "带走。", "가져갈게요.", "dàizǒu."],
+    ["B", "好的，一共二十八块。", "네, 모두 28위안입니다.", "hǎo de, yígòng èrshíbā kuài."],
+  ] },
+  { cat: "대화", title: "打车 · 택시 타기", q: "서호까지 얼마나 걸리나요?", a: "20분쯤", lines: [
+    ["A", "师傅，去西湖。", "기사님, 서호로 가 주세요.", "shīfu, qù Xī Hú."],
+    ["B", "好的。你是第一次来杭州吗？", "네. 항저우는 처음 오셨어요?", "hǎo de. nǐ shì dì yī cì lái Hángzhōu ma?"],
+    ["A", "对，我从韩国来。", "네, 한국에서 왔어요.", "duì, wǒ cóng Hánguó lái."],
+    ["B", "欢迎欢迎！", "환영합니다!", "huānyíng huānyíng!"],
+    ["A", "到西湖要多长时间？", "서호까지 얼마나 걸려요?", "dào Xī Hú yào duō cháng shíjiān?"],
+    ["B", "不堵车的话，二十分钟左右。", "차가 안 막히면 20분쯤이요.", "bù dǔchē de huà, èrshí fēnzhōng zuǒyòu."],
+  ] },
+  { cat: "대화", title: "在饭店点菜 · 식당에서 주문", q: "손님이 빼 달라고 한 것은?", a: "고수", lines: [
+    ["B", "您好，几位？", "안녕하세요, 몇 분이세요?", "nín hǎo, jǐ wèi?"],
+    ["A", "两位。", "두 명이요.", "liǎng wèi."],
+    ["B", "这是菜单。", "메뉴판 여기 있습니다.", "zhè shì càidān."],
+    ["A", "我要一碗牛肉面，不要香菜。", "소고기면 한 그릇 주세요, 고수는 빼고요.", "wǒ yào yì wǎn niúròu miàn, bú yào xiāngcài."],
+    ["B", "好的，还要别的吗？", "네, 다른 건 더 필요하세요?", "hǎo de, hái yào bié de ma?"],
+    ["A", "再来两瓶水。", "물 두 병 더 주세요.", "zài lái liǎng píng shuǐ."],
+  ] },
+  { cat: "대화", title: "酒店入住 · 호텔 체크인", q: "아침 식사는 몇 시부터인가요?", a: "아침 7시", lines: [
+    ["A", "你好，我预订了两个晚上。", "안녕하세요, 2박 예약했어요.", "nǐ hǎo, wǒ yùdìng le liǎng ge wǎnshang."],
+    ["B", "请给我您的护照。", "여권 주세요.", "qǐng gěi wǒ nín de hùzhào."],
+    ["A", "给你。早饭几点开始？", "여기요. 아침은 몇 시에 시작해요?", "gěi nǐ. zǎofàn jǐ diǎn kāishǐ?"],
+    ["B", "早上七点到十点。", "아침 7시부터 10시까지요.", "zǎoshang qī diǎn dào shí diǎn."],
+    ["A", "无线网密码是多少？", "와이파이 비밀번호가 뭐예요?", "wúxiànwǎng mìmǎ shì duōshao?"],
+    ["B", "密码在房卡上。", "비밀번호는 객실 카드에 있어요.", "mìmǎ zài fángkǎ shang."],
+  ] },
+  { cat: "대화", title: "讲价 · 가게에서 흥정", q: "결국 얼마에 샀나요?", a: "80위안", lines: [
+    ["A", "这个包多少钱？", "이 가방 얼마예요?", "zhège bāo duōshao qián?"],
+    ["B", "一百二十块。", "120위안이요.", "yìbǎi èrshí kuài."],
+    ["A", "太贵了，八十块可以吗？", "너무 비싸요, 80위안 돼요?", "tài guì le, bāshí kuài kěyǐ ma?"],
+    ["B", "一百块吧。", "100위안 하죠.", "yìbǎi kuài ba."],
+    ["A", "那我再看看。", "그럼 좀 더 둘러볼게요.", "nà wǒ zài kànkan."],
+    ["B", "好好好，八十就八十！", "알았어요, 80위안에 드릴게요!", "hǎo hǎo hǎo, bāshí jiù bāshí!"],
+  ] },
+  { cat: "대화", title: "在露营地 · 캠핑장에서", q: "샤워실은 몇 시까지 여나요?", a: "밤 10시", lines: [
+    ["A", "你好，我们预订了一个营位。", "안녕하세요, 사이트 하나 예약했어요.", "nǐ hǎo, wǒmen yùdìng le yí ge yíngwèi."],
+    ["B", "好的，你们在十二号营位。", "네, 12번 사이트예요.", "hǎo de, nǐmen zài shí'èr hào yíngwèi."],
+    ["A", "这里可以生火吗？", "여기서 불 피워도 돼요?", "zhèlǐ kěyǐ shēng huǒ ma?"],
+    ["B", "可以，但是要用火盆。", "돼요, 하지만 화로대를 써야 해요.", "kěyǐ, dànshì yào yòng huǒpén."],
+    ["A", "有热水吗？", "온수 나와요?", "yǒu rèshuǐ ma?"],
+    ["B", "有，淋浴间开到晚上十点。", "네, 샤워실은 밤 10시까지 열어요.", "yǒu, línyùjiān kāi dào wǎnshang shí diǎn."],
+  ] },
+  { cat: "이야기", title: "第一次去杭州 · 처음 간 항저우", q: "", a: "", lines: [
+    ["", "去年秋天，我第一次去了杭州。", "작년 가을, 처음으로 항저우에 갔어요.", "qùnián qiūtiān, wǒ dì yī cì qù le Hángzhōu."],
+    ["", "我和家人一起去西湖散步。", "가족과 함께 서호에 산책하러 갔어요.", "wǒ hé jiārén yìqǐ qù Xī Hú sànbù."],
+    ["", "湖边的风景非常美。", "호숫가 풍경이 정말 아름다웠어요.", "húbiān de fēngjǐng fēicháng měi."],
+    ["", "我们在一家小店吃了小笼包。", "작은 가게에서 샤오룽바오를 먹었어요.", "wǒmen zài yì jiā xiǎo diàn chī le xiǎolóngbāo."],
+    ["", "晚上，我们坐船看了夜景。", "밤에는 배를 타고 야경을 봤어요.", "wǎnshang, wǒmen zuò chuán kàn le yèjǐng."],
+    ["", "我很想再去一次。", "꼭 한 번 더 가고 싶어요.", "wǒ hěn xiǎng zài qù yí cì."],
+  ] },
+  { cat: "이야기", title: "下雨的露营 · 비 오는 캠핑", q: "", a: "", lines: [
+    ["", "周末我们去山里露营。", "주말에 산으로 캠핑을 갔어요.", "zhōumò wǒmen qù shān lǐ lùyíng."],
+    ["", "刚搭好帐篷，就开始下雨了。", "텐트를 치자마자 비가 오기 시작했어요.", "gāng dā hǎo zhàngpeng, jiù kāishǐ xià yǔ le."],
+    ["", "我们在天幕下面煮了泡面。", "타프 아래에서 라면을 끓였어요.", "wǒmen zài tiānmù xiàmian zhǔ le pàomiàn."],
+    ["", "听着雨声，我们聊了很久。", "빗소리를 들으며 오래 이야기했어요.", "tīngzhe yǔshēng, wǒmen liáo le hěn jiǔ."],
+    ["", "第二天早上，天晴了。", "다음 날 아침, 날이 갰어요.", "dì èr tiān zǎoshang, tiān qíng le."],
+    ["", "这是一次难忘的露营。", "잊지 못할 캠핑이었어요.", "zhè shì yí cì nánwàng de lùyíng."],
+  ] },
+  { cat: "이야기", title: "我的中文学习 · 나의 중국어 공부", q: "", a: "", lines: [
+    ["", "我每天学十分钟中文。", "매일 10분씩 중국어를 공부해요.", "wǒ měitiān xué shí fēnzhōng Zhōngwén."],
+    ["", "一开始，声调很难。", "처음엔 성조가 어려웠어요.", "yì kāishǐ, shēngdiào hěn nán."],
+    ["", "我常常说错，但是没关系。", "자주 틀리지만 괜찮아요.", "wǒ chángcháng shuō cuò, dànshì méi guānxi."],
+    ["", "现在我能在饭店点菜了。", "이제는 식당에서 주문할 수 있어요.", "xiànzài wǒ néng zài fàndiàn diǎn cài le."],
+    ["", "下次去中国，我想多说中文。", "다음에 중국에 가면 중국어를 더 많이 하고 싶어요.", "xià cì qù Zhōngguó, wǒ xiǎng duō shuō Zhōngwén."],
+    ["", "慢慢来，一定会进步的。", "천천히 하면 꼭 늘 거예요.", "mànmàn lái, yídìng huì jìnbù de."],
+  ] },
+];
+const ZH_LCATS = ["전체", "대화", "이야기"];
+if (ZH) { SENTENCES = ZH_SENTENCES; CATS = ZH_CATS; }
+document.documentElement.classList?.toggle("zh", ZH);
+$("en").lang = LANG_ATTR; $("ltitle").lang = LANG_ATTR;
+$("langEn").setAttribute("aria-pressed", String(!ZH));
+$("langZh").setAttribute("aria-pressed", String(ZH));
+if (ZH) $("lnote").textContent = "중국어 문장은 이 앱을 위해 새로 썼어요. 휴대폰에 중국어 음성(TTS)이 있어야 소리가 나요.";
+function setLang(lang) {
+  const was = state.lang === "zh" ? "zh" : "en";
+  if (lang === was) return;
+  stop();
+  state["pos_" + was] = { cat: state.cat, index: state.index, lCat: state.lCat, lIndex: state.lIndex };
+  Object.assign(state, state["pos_" + lang] || { cat: "전체", index: 0, lCat: "전체", lIndex: 0 }, { lang });
+  save();
+  location.reload();
+}
+$("langEn").addEventListener("click", () => setLang("en"));
+$("langZh").addEventListener("click", () => setLang("zh"));
 if (!CATS.includes(state.cat)) state.cat = "전체";
 // New material sits at the front; send everyone back to item 1 once when it arrives.
 const CONTENT = 6;
@@ -628,7 +792,7 @@ function live(id) { return id === run; }
 
 function pickVoice() {
   if (!synth) return;
-  const voices = synth.getVoices().filter((v) => /^en[-_]US/i.test(v.lang));
+  const voices = synth.getVoices().filter((v) => VOICE_RE.test(v.lang));
   englishVoice = voices.find((v) => /google/i.test(v.name)) || voices[0] || null;
 }
 if (synth) { pickVoice(); synth.addEventListener?.("voiceschanged", pickVoice); }
@@ -648,6 +812,7 @@ function render() {
   const s = current(), l = list();
   paintWords(s.en);
   $("ko").textContent = s.ko;
+  $("py").textContent = s.py || ""; $("py").hidden = !s.py;
   $("ko").classList.toggle("veiled", state.veiled);
   $("count").textContent = (state.index + 1) + " / " + l.length;
   $("rate").textContent = state.slow ? "속도: 천천히" : "속도: 보통";
@@ -669,7 +834,7 @@ function sleep(ms, id) {
   });
 }
 
-function estimate(text) { return (text.split(/\s+/).length * 380 + 500) / rate(); }
+function estimate(text) { return ((ZH ? text.length * 260 : text.split(/\s+/).length * 380) + 500) / rate(); }
 
 function speak(text, id, opts = {}) {
   return new Promise((resolve) => {
@@ -679,7 +844,7 @@ function speak(text, id, opts = {}) {
     // Some Android speech engines never report the end of an utterance.
     const guard = setTimeout(() => finish(guess), guess * 2.5 + 4000);
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
+    u.lang = ZH ? "zh-CN" : "en-US";
     u.rate = rate();
     const chosen = opts.voice || englishVoice;
     if (chosen) u.voice = chosen;
@@ -692,7 +857,7 @@ function speak(text, id, opts = {}) {
     };
     u.onerror = (ev) => {
       if (live(id) && ev.error !== "canceled" && ev.error !== "interrupted") {
-        showError("영어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진과 영어 음성이 켜져 있는지 확인해 주세요.");
+        showError(ZH ? "중국어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진에 중국어(중국 본토) 음성을 내려받아 주세요." : "영어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진과 영어 음성이 켜져 있는지 확인해 주세요.");
         stop();
       }
       finish(0);
@@ -793,7 +958,7 @@ $("rate").addEventListener("click", () => { state.slow = !state.slow; render(); 
 $("veil").addEventListener("click", () => { state.veiled = !state.veiled; render(); });
 $("ko").addEventListener("click", () => { if (state.veiled) { state.veiled = false; render(); } });
 const n = (en, ko) => ["", en, ko];
-const LISTENS = [
+let LISTENS = [
   { cat: "연설", title: "Sam Altman: On the Eve · Dec 2026", q: "알트먼은 몇 년의 세상을 확신하지 못한다고 했나요?", a: "2029년", lines: [
     n("I believe we are on the eve of something huge.", "저는 우리가 엄청난 일이 시작되기 바로 전에 와 있다고 믿습니다."),
     n("Some people call it the singularity.", "어떤 사람들은 그것을 특이점이라고 부릅니다."),
@@ -1186,8 +1351,9 @@ const LISTENS = [
     ["B", "Perfect. See you then.", "좋아. 그때 봐."],
   ] },
 ];
-const LCATS = ["전체", "뉴스", "연설", "이야기", "여행", "대화", "장비"];
+let LCATS = ["전체", "뉴스", "연설", "이야기", "여행", "대화", "장비"];
 const LISTEN_IDLE = "시작을 누르면 멈출 때까지 계속 들려 드려요";
+if (ZH) { LISTENS = ZH_LISTENS; LCATS = ZH_LCATS; }
 if (!LCATS.includes(state.lCat)) state.lCat = "전체";
 let revealed = !state.lHide;
 var nowLine = -1;
@@ -1205,7 +1371,7 @@ function markLine(i) {
 function voiceFor(who) {
   if (who === "A") return { pitch: 0.92 };
   if (who !== "B") return {};
-  const other = synth ? synth.getVoices().find((v) => /^en[-_]US/i.test(v.lang) && v !== englishVoice) : null;
+  const other = synth ? synth.getVoices().find((v) => VOICE_RE.test(v.lang) && v !== englishVoice) : null;
   return { pitch: 1.18, voice: other || undefined };
 }
 function renderListen() {
@@ -1221,15 +1387,15 @@ function renderListen() {
   $("lans").textContent = "답: " + s.a;
   const box = $("lscript");
   box.replaceChildren();
-  s.lines.forEach(([who, en, ko], i) => {
+  s.lines.forEach(([who, en, ko, py], i) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "line" + (i === nowLine ? " now" : "");
     const eng = document.createElement("span");
-    eng.className = "line-en"; eng.lang = "en"; eng.textContent = (who ? who + ": " : "") + en;
+    eng.className = "line-en"; eng.lang = LANG_ATTR; eng.textContent = (who ? who + ": " : "") + en;
     const kor = document.createElement("span");
     kor.className = "line-ko"; kor.textContent = ko;
-    b.append(eng, kor);
+    if (py) { const p = document.createElement("span"); p.className = "line-py"; p.textContent = py; b.append(eng, p, kor); } else b.append(eng, kor);
     b.addEventListener("click", () => sayLine(i));
     box.appendChild(b);
   });

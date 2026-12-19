@@ -1,4 +1,4 @@
-"""Phone-size screenshots of ttara.html states. Usage: ttara_shots.py <scratchpad> <out.png> [height]"""
+"""Phone-size screenshots of ttara.html states. Usage: ttara_shots.py <scratchpad> <out.png> [height] [zh]"""
 import pathlib
 import subprocess
 import sys
@@ -20,12 +20,21 @@ STATES = {
     'speech': 'document.getElementById("modeListen").click();document.getElementById("lcats").children[2].click();',
     'news_text': 'document.getElementById("modeListen").click();document.getElementById("lcats").children[1].click();',
 }
+ZH = len(sys.argv) > 4 and sys.argv[4] == "zh"
+if ZH:
+    STATES = {
+        'zh_greet': 'document.getElementById("modeRepeat").click();document.getElementById("cats").children[1].click();',
+        'zh_food': 'document.getElementById("modeRepeat").click();document.getElementById("cats").children[3].click();',
+        'zh_talk': 'document.getElementById("modeListen").click();document.getElementById("lcats").children[1].click();',
+        'zh_story': 'document.getElementById("modeListen").click();document.getElementById("lcats").children[2].click();',
+    }
+PRESET = '<script>localStorage.setItem("ttara-v1", JSON.stringify({lang: "zh"}))</script>' if ZH else '<script>localStorage.removeItem("ttara-v1")</script>'
 # Report anything still clipped straight onto the screenshot.
 PROBE = """setTimeout(()=>{const c=[...document.querySelectorAll('.card')].find(e=>e.offsetParent);
 const b=document.createElement('div');b.style='position:fixed;left:0;top:0;background:#000;color:#0f0;font:11px monospace;z-index:9;padding:1px 3px';
 b.textContent=c.clientHeight+'/'+c.scrollHeight;document.body.append(b);},700);"""
 for name, code in STATES.items():
-    (shots / f"{name}.html").write_text(SKELETON + page + f"<script>{code}{PROBE}</script></body></html>", encoding="utf-8")
+    (shots / f"{name}.html").write_text(SKELETON + PRESET + page + f"<script>{code}{PROBE}</script></body></html>", encoding="utf-8")
 
 frames = "".join(
     f'<iframe src="{name}.html" width="360" height="{height}" style="border:1px solid #888;margin:4px"></iframe>' for name in STATES

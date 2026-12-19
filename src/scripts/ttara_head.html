@@ -103,6 +103,12 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 .script { display: flex; flex-direction: column; gap: 2px; }
 .line { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; text-align: left; }
 .line-en { display: block; font-family: var(--en); font-size: 18px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.langs { display: flex; justify-content: flex-end; gap: 4px; margin-bottom: -4px; }
+.lang { min-height: 28px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; font-weight: 800; font-size: 12px; }
+.lang[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.zh .en, .zh .line-en, .zh .ltitle { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+.py { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: var(--purple); }
+.line-py { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--purple); }
 .line-ko { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--soft); }
 .line.now { background: var(--hl); }
 .line.now .line-ko { color: var(--ink); }
@@ -120,6 +126,10 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 </style>
 
 <main class="app">
+  <div class="langs" role="group" aria-label="언어">
+    <button class="lang" id="langEn" type="button" lang="en">English</button>
+    <button class="lang" id="langZh" type="button" lang="zh-CN">中文</button>
+  </div>
   <div class="modes" role="group" aria-label="연습 종류">
     <button class="mode" id="modeListen" type="button" lang="en">Listening</button>
     <button class="mode" id="modeRepeat" type="button" lang="en">Speaking</button>
@@ -136,6 +146,7 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
     <section class="card">
       <div class="text">
         <p class="en" id="en" lang="en"></p>
+        <p class="py" id="py" hidden></p>
         <p class="ko" id="ko"></p>
       </div>
       <p class="err" id="err" hidden></p>
@@ -185,7 +196,7 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
         <button class="opt" id="lrate" type="button"></button>
         <button class="opt" id="lshow" type="button"></button>
       </div>
-      <p class="note">듣기 글은 이 앱을 위해 새로 썼어요. 날짜가 붙은 글은 실제 소식, '이야기'는 드라마 줄거리를 바탕으로 했어요.</p>
+      <p class="note" id="lnote">듣기 글은 이 앱을 위해 새로 썼어요. 날짜가 붙은 글은 실제 소식, '이야기'는 드라마 줄거리를 바탕으로 했어요.</p>
     </div>
   </div>
 </main>

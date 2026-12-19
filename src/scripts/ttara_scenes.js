@@ -237,7 +237,7 @@ const SCENES = {
     <circle cx="104" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="104" cy="162" r="5" fill="#d6d0c8"/><circle cx="246" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="246" cy="162" r="5" fill="#d6d0c8"/>
     <circle cx="352" cy="110" r="28" fill="#fffdf7" ${S_INK}/><path d="M352 110l11-6M352 110V90" ${S_INK}/><circle cx="352" cy="110" r="3" fill="#17130f"/>`) },
 };
-const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", 여행: "travel", 캠핑: "camp", 편집: "edit", 유튜브: "yt" };
+const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", 여행: "travel", 캠핑: "camp", 편집: "edit", 유튜브: "yt", 인사: "react", 식당: "family", 쇼핑: "travel" };
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
@@ -279,12 +279,14 @@ function paintWords(text) {
   let pos = 0;
   const box = $("en");
   box.replaceChildren();
-  wordSpans = text.split(" ").map((w) => {
+  // Chinese has no spaces, so each character is its own highlight step.
+  const gap = ZH ? "" : " ";
+  wordSpans = (ZH ? Array.from(text) : text.split(" ")).map((w) => {
     const s = document.createElement("span");
     s.className = "w";
-    s.textContent = w + " ";
+    s.textContent = w + gap;
     s.dataset.start = pos;
-    pos += w.length + 1;
+    pos += w.length + gap.length;
     box.appendChild(s);
     return s;
   });
