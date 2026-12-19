@@ -3,7 +3,7 @@ import json
 import pathlib
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 base = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2])
@@ -42,7 +42,7 @@ manifest = {
     "icons": [
         {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
         {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
     ],
 }
 (out / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -50,7 +50,7 @@ manifest = {
 # Network first for the app's own files, so a new version shows up on the next online launch;
 # the cache only answers when the phone is offline. Fonts rarely change, so they come from the cache.
 SW = """const CACHE = "ttara";
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
@@ -106,7 +106,23 @@ def icon(size: int) -> Image.Image:
     return im.resize((size, size), Image.LANCZOS)
 
 
-icon(512).save(out / "icon-512.png")
-icon(192).save(out / "icon-192.png")
-icon(180).save(out / "apple-touch-icon.png")
+# The drawn icon (scripts/icon.svg, rendered to scripts/icon.png with Edge) replaces the old bubble when present.
+art_png = pathlib.Path(__file__).with_name("icon.png")
+if art_png.exists():
+    art = Image.open(art_png).convert("RGB")
+    art.resize((512, 512), Image.LANCZOS).save(out / "icon-512.png")
+    art.resize((192, 192), Image.LANCZOS).save(out / "icon-192.png")
+    art.resize((180, 180), Image.LANCZOS).save(out / "apple-touch-icon.png")
+    # Android crops maskable icons to a circle or squircle: shrink the art onto the same yellow so the bubbles stay inside.
+    yellow = art.crop((0, 500, 120, 1000)).resize((1, 1), Image.BOX).getpixel((0, 0))  # empty grainy yellow, averaged
+    tile = Image.new("RGB", (512, 512), yellow)
+    edge = Image.new("L", (410, 410), 0)
+    ImageDraw.Draw(edge).rectangle((14, 14, 395, 430), fill=255)  # fade the sides and top, keep the bottom
+    tile.paste(art.resize((410, 410), Image.LANCZOS), (51, 102), edge.filter(ImageFilter.GaussianBlur(7)))  # body runs to the bottom edge
+    tile.save(out / "icon-maskable-512.png")
+else:
+    icon(512).save(out / "icon-512.png")
+    icon(192).save(out / "icon-192.png")
+    icon(180).save(out / "apple-touch-icon.png")
+    icon(512).save(out / "icon-maskable-512.png")
 print("app written to", out, sorted(p.name for p in out.iterdir()))
