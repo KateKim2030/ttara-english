@@ -106,7 +106,7 @@ def icon(size: int) -> Image.Image:
     return im.resize((size, size), Image.LANCZOS)
 
 
-# The drawn icon (scripts/icon.svg, rendered to scripts/icon.png with Edge) replaces the old bubble when present.
+# scripts/icon.png: a businesswoman saying hello in two languages, in the workout app icon style (made with ChatGPT). The bubble above is the fallback.
 art_png = pathlib.Path(__file__).with_name("icon.png")
 if art_png.exists():
     art = Image.open(art_png).convert("RGB")
@@ -114,11 +114,11 @@ if art_png.exists():
     art.resize((192, 192), Image.LANCZOS).save(out / "icon-192.png")
     art.resize((180, 180), Image.LANCZOS).save(out / "apple-touch-icon.png")
     # Android crops maskable icons to a circle or squircle: shrink the art onto the same yellow so the bubbles stay inside.
-    yellow = art.crop((0, 500, 120, 1000)).resize((1, 1), Image.BOX).getpixel((0, 0))  # empty grainy yellow, averaged
+    yellow = art.crop((0, art.height // 2, art.width // 20, art.height)).resize((1, 1), Image.BOX).getpixel((0, 0))  # empty left edge, averaged
     tile = Image.new("RGB", (512, 512), yellow)
     edge = Image.new("L", (410, 410), 0)
-    ImageDraw.Draw(edge).rectangle((14, 14, 395, 430), fill=255)  # fade the sides and top, keep the bottom
-    tile.paste(art.resize((410, 410), Image.LANCZOS), (51, 102), edge.filter(ImageFilter.GaussianBlur(7)))  # body runs to the bottom edge
+    ImageDraw.Draw(edge).rectangle((5, 5, 404, 430), fill=255)  # fade the sides and top, keep the bottom
+    tile.paste(art.resize((410, 410), Image.LANCZOS), (51, 102), edge.filter(ImageFilter.GaussianBlur(2)))  # body runs to the bottom edge
     tile.save(out / "icon-maskable-512.png")
 else:
     icon(512).save(out / "icon-512.png")
