@@ -101,6 +101,43 @@ const SCENES = {
     ${bubble(132, 40, "Hi!")}${bubble(278, 42, "Hey!", "#ffce3a")}
     ${camper(104, "#2b62f6", "#f1c6a2", "bucket", "#ff7a2b", .82)}${camper(296, "#ff5c8a", "#a86f46", "hair", "#17130f", .82)}${waves(176, 122)}`) },
 
+  biz: { paper: "#e3e9f3", art: () => svg("#3f7fd6", `
+    <rect x="124" y="14" width="152" height="84" rx="6" fill="#fffdf7" ${S_INK}/><path d="M140 82V62h18v20M168 82V50h18v32M196 82V40h18v42" fill="#ffce3a" ${S_INK}/><path d="M136 82h128" ${S_INK}/><path d="M226 66l14-14 10 8 14-20" fill="none" stroke="#ff5c5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${camper(74, "#17233f", "#f1c6a2", "hair", "#4a2c17", .9)}<path d="M74 138l-14-14 14 34 14-34z" fill="#fffdf7" ${S_INK}/>
+    ${camper(326, "#5f5a52", "#d9a06f", "hair", "#17130f", .9)}<path d="M326 138l-14-14 14 34 14-34z" fill="#fffdf7" ${S_INK}/><path d="M326 142l-5 9 5 18 5-18z" fill="#ff5c5c" ${S_INK}/>
+    <rect x="-6" y="168" width="412" height="28" fill="#a8673a" ${S_INK}/>
+    <rect x="170" y="138" width="60" height="34" rx="3" fill="#fffdf7" ${S_INK}/><path d="M180 149h26M180 159h38" ${S_INK}/>${waves(136, 98)}`) },
+  z_visa: { paper: "#fde6df", art: () => svg("#ff8a5c", `
+    <circle cx="52" cy="42" r="20" fill="#ffce3a" ${S_INK}/>
+    <path d="M250 60c-4-18 24-24 30-10 12-10 32-2 26 12 14 4 10 18-4 18h-50c-14 0-16-18-2-20z" fill="#fffdf7" ${S_INK}/>
+    <g transform="rotate(-6 200 110)"><rect x="136" y="34" width="104" height="138" rx="9" fill="#1f3f7a" ${S_INK}/><circle cx="188" cy="88" r="25" fill="none" stroke="#ffce3a" stroke-width="4"/><path d="M163 88h50M188 63c-15 15-15 35 0 50M188 63c15 15 15 35 0 50" fill="none" stroke="#ffce3a" stroke-width="3"/><path d="M164 134h48M172 146h32" stroke="#ffce3a" stroke-width="5" stroke-linecap="round"/></g>
+    <g transform="rotate(9 300 126)"><rect x="252" y="100" width="104" height="54" rx="8" fill="#fffdf7" ${S_INK}/><text x="304" y="136" ${BIG_TEXT} font-size="25">2028</text></g>
+    <rect x="-6" y="176" width="412" height="20" fill="#7a4221" ${S_INK}/>
+    <g class="twinkle">${burst(82, 128, 17, 7, 5, "#fffdf7")}</g>`) },
+  z_ice: { paper: "#e0eefa", art: () => svg("#24306e", `
+    <g fill="#fffdf7"><circle class="twinkle" cx="40" cy="28" r="3"/><circle cx="110" cy="46" r="2.5"/><circle class="twinkle" cx="290" cy="24" r="3"/><circle cx="366" cy="50" r="2.5"/><circle cx="330" cy="92" r="2.5"/></g>
+    <path d="M96 170V84h34V56l26-30 26 30v28h36V56l26-30 26 30v114z" fill="#9fdcf7" ${S_INK}/>
+    <path d="M96 112h174M96 140h174M130 84v86M182 84v28M218 84v28" fill="none" stroke="#fffdf7" stroke-width="3"/>
+    <path d="M160 170v-28a23 23 0 0 1 46 0v28z" fill="#ff8fc0" ${S_INK}/><circle cx="156" cy="66" r="7" fill="#ffce3a" ${S_INK}/><circle cx="244" cy="66" r="7" fill="#ffce3a" ${S_INK}/>
+    <path d="M270 92c40 10 50 60 136 70v16H270z" fill="#d9f3ff" ${S_INK}/>
+    <rect x="-6" y="168" width="412" height="28" fill="#fffdf7" ${S_INK}/>
+    ${camper(48, "#ff5c5c", "#f1c6a2", "beanie", "#ffce3a", .56)}`) },
+  z_camp: { paper: "#e3e8f4", art: () => svg("#33457f", `
+    <g fill="#fffdf7"><circle cx="30" cy="30" r="4"/><circle cx="92" cy="58" r="4"/><circle cx="160" cy="26" r="4"/><circle cx="232" cy="52" r="4"/><circle cx="300" cy="22" r="4"/><circle cx="282" cy="96" r="4"/><circle cx="128" cy="96" r="4"/></g>
+    <path d="M44 150l28-62 28 62z" fill="#2f6f62" ${S_INK}/><path d="M58 112l14-30 14 30z" fill="#fffdf7" ${S_INK}/>
+    <path d="M-10 156q100-20 210-4t210-6v50H-10z" fill="#fffdf7" ${S_INK}/>
+    <path d="M124 168l66-84 66 84z" fill="#ff8a3d" ${S_INK}/><path d="M190 84l-18 84h36z" fill="#7a4221" ${S_INK}/><path d="M170 109l20-25 20 25q-10 8-20 0-10 8-20 0z" fill="#fffdf7" ${S_INK}/>
+    <rect x="334" y="30" width="22" height="98" rx="11" fill="#fffdf7" ${S_INK}/><circle cx="345" cy="136" r="19" fill="#5cc8f2" ${S_INK}/><rect x="340" y="98" width="10" height="34" fill="#5cc8f2"/><path d="M356 52h9M356 70h9M356 88h9" ${S_INK}/>
+    <text x="282" y="140" ${BIG_TEXT} font-size="26" fill="#ff5c5c">-36°</text>`) },
+  z_train: { paper: "#def1ea", art: () => svg("#7fd1c0", `
+    <circle cx="352" cy="38" r="18" fill="#ffce3a" ${S_INK}/>
+    <path d="M30 136V74h26v62M66 136V48l15-22 15 22v88M106 136V84h30v52" fill="#fffdf7" ${S_INK}/><circle cx="81" cy="70" r="9" fill="#ff8fb0" ${S_INK}/>
+    <path d="M268 136V106h52v30zM258 106l36-24 36 24zM276 82l18-16 18 16z" fill="#ff8a5c" ${S_INK}/>
+    <path d="M-6 136h412v60H-6z" fill="#4c9f78" ${S_INK}/>
+    <path d="M-10 116h280c52 0 92 24 106 48q2 8-8 8H-10z" fill="#fffdf7" ${S_INK}/><path d="M282 124c26 4 48 14 62 26h-54q-8 0-8-8z" fill="#17233f" ${S_INK}/>
+    <g fill="#5cc8f2" ${S_INK}><rect x="14" y="128" width="36" height="16" rx="4"/><rect x="64" y="128" width="36" height="16" rx="4"/><rect x="114" y="128" width="36" height="16" rx="4"/><rect x="164" y="128" width="36" height="16" rx="4"/><rect x="214" y="128" width="36" height="16" rx="4"/></g>
+    <path d="M-10 156h380" stroke="#ff5c5c" stroke-width="6"/><path d="M-6 180h412" stroke="#17130f" stroke-width="5"/>`) },
+
   // One picture per news item, so the eight news stories don't all share the anchor desk.
   d_sunshine: { paper: "#fbe8d6", art: () => svg("#e8875a", `
     <circle cx="330" cy="44" r="22" fill="#fff3c4" ${S_INK}/>
@@ -237,10 +274,13 @@ const SCENES = {
     <circle cx="104" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="104" cy="162" r="5" fill="#d6d0c8"/><circle cx="246" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="246" cy="162" r="5" fill="#d6d0c8"/>
     <circle cx="352" cy="110" r="28" fill="#fffdf7" ${S_INK}/><path d="M352 110l11-6M352 110V90" ${S_INK}/><circle cx="352" cy="110" r="3" fill="#17130f"/>`) },
 };
-const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", 여행: "travel", 캠핑: "camp", 편집: "edit", 유튜브: "yt", 인사: "react", 식당: "family", 쇼핑: "travel" };
+const REPEAT_SCENE = { 비즈니스: "biz", 가족: "family", 리액션: "react", 일상: "daily", 여행: "travel", 캠핑: "camp", 편집: "edit", 유튜브: "yt", 인사: "react", 식당: "family", 쇼핑: "travel" };
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
+  "First Meeting with a Brand": "biz", "Talking About the Deal": "biz", "At a Trade Show Booth": "biz", "A Video Call with the Team": "biz",
+  "参观工厂": "biz", "谈价格": "biz", "在展会上": "biz",
+  "免签延长了": "z_visa", "哈尔滨冰雪大世界": "z_ice", "零下三十六度的露营": "z_camp", "上海到杭州的新高铁": "z_train",
   "Mr. Sunshine": "d_sunshine", "The Glory": "d_glory", "Signal": "d_signal", "Stranger": "d_forest", "Goblin": "d_goblin", "Emily in Paris": "d_emily",
   "Tantara 1: A Girl's Dream": "t_dream", "Tantara 2: The Fire": "t_fire", "Tantara 3: Let's Work Together": "t_club",
   "Sam Altman: On the Eve": "n_altman", "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",

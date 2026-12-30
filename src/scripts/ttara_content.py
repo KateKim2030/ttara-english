@@ -4,10 +4,30 @@ NEW_SENTENCES and NEW_LISTENS go to the front of their lists so new material com
 Bump CONTENT_VERSION whenever new material is put at the front: it sends everyone back to item 1 once.
 """
 
-CONTENT_VERSION = 6
+CONTENT_VERSION = 7
 
-# Order = button order for the new categories (가족, 리액션), then additions to existing ones.
+# Order = button order for the new categories (비즈니스, 가족, 리액션), then additions to existing ones.
 NEW_SENTENCES = [
+    ("비즈니스", "Nice to meet you. Here's my card.", "만나서 반갑습니다. 제 명함이에요."),
+    ("비즈니스", "Most of my viewers are campers in Korea.", "제 시청자는 대부분 한국 캠퍼예요."),
+    ("비즈니스", "I've been following your brand for a while.", "귀사 브랜드를 한동안 지켜봐 왔어요."),
+    ("비즈니스", "Thank you for reaching out.", "먼저 연락 주셔서 감사합니다."),
+    ("비즈니스", "I'd love to work with you.", "꼭 함께 일하고 싶어요."),
+    ("비즈니스", "Could you tell me more about the product?", "제품에 대해 더 알려 주시겠어요?"),
+    ("비즈니스", "Could you send me a sample first?", "먼저 샘플을 보내 주시겠어요?"),
+    ("비즈니스", "I only recommend products I've used myself.", "저는 직접 써 본 제품만 추천해요."),
+    ("비즈니스", "What's your budget for this project?", "이번 프로젝트 예산이 어떻게 되나요?"),
+    ("비즈니스", "My rate depends on the length of the video.", "제 단가는 영상 길이에 따라 달라요."),
+    ("비즈니스", "That's a little lower than I expected.", "생각했던 것보다 조금 낮네요."),
+    ("비즈니스", "Can we meet in the middle?", "중간쯤에서 맞출 수 있을까요?"),
+    ("비즈니스", "When do you need it by?", "언제까지 필요하세요?"),
+    ("비즈니스", "I need about two weeks to finish the video.", "영상을 완성하려면 2주쯤 필요해요."),
+    ("비즈니스", "Could you put that in writing?", "그 내용을 글로 남겨 주시겠어요?"),
+    ("비즈니스", "Let me check and get back to you tomorrow.", "확인해 보고 내일 다시 연락드릴게요."),
+    ("비즈니스", "I think you're on mute.", "음소거 상태이신 것 같아요."),
+    ("비즈니스", "Can everyone see my screen?", "다들 제 화면 보이시나요?"),
+    ("비즈니스", "Let's go over the main points again.", "핵심 내용을 다시 한번 짚어 볼게요."),
+    ("비즈니스", "I look forward to working with you.", "함께 일할 날을 기대할게요."),
     ("가족", "Good morning! Did you sleep well?", "좋은 아침! 잘 잤어?"),
     ("가족", "Breakfast is ready.", "아침 준비됐어."),
     ("가족", "Hurry up, or you'll be late.", "서둘러, 안 그러면 늦어."),
@@ -84,6 +104,56 @@ NEWS_EXTRA = {
 
 # Lines: (who, en, ko); who "" is a single narrator, "A"/"B" are two voices.
 NEW_LISTENS = [
+    # Business dialogues: made up for practice, no real companies.
+    ("대화", "First Meeting with a Brand", "브랜드가 먼저 보내기로 한 것은 무엇인가요?", "텐트 샘플", [
+        ("A", "Hi, thanks for making time today.", "안녕하세요, 오늘 시간 내 주셔서 감사해요."),
+        ("B", "My pleasure. I've been following your brand for a while.", "별말씀을요. 귀사 브랜드를 한동안 지켜봐 왔어요."),
+        ("A", "That's great to hear. What kind of videos do you make?", "반가운 말씀이네요. 어떤 영상을 만드세요?"),
+        ("B", "I review tents, chairs, and cooking gear for campers in Korea.", "한국 캠퍼들을 위해 텐트, 의자, 조리 도구를 리뷰해요."),
+        ("A", "We're launching a new tent this spring. Would you like to try it?", "올봄에 새 텐트를 출시해요. 한번 써 보시겠어요?"),
+        ("B", "I'd love to, but I only recommend products I've used myself.", "좋아요. 다만 저는 직접 써 본 제품만 추천해요."),
+        ("A", "That's exactly why we contacted you. We'll send a sample first.", "그래서 연락드린 거예요. 먼저 샘플을 보내 드릴게요."),
+        ("B", "Perfect. I'll take it on two trips and tell you what I think.", "좋습니다. 두 번 캠핑에 가져가 보고 의견을 드릴게요."),
+        ("A", "Good or bad, we want your honest opinion.", "좋든 나쁘든 솔직한 의견을 듣고 싶어요."),
+        ("B", "You'll get it. I look forward to working with you.", "그렇게 할게요. 함께 일할 날을 기대할게요."),
+    ]),
+    ("대화", "Talking About the Deal", "영상은 언제까지 완성하기로 했나요?", "3월 10일", [
+        ("A", "Did you have a chance to read our offer?", "저희 제안서 읽어 보셨나요?"),
+        ("B", "Yes, I did. Thank you. I have a few questions.", "네, 읽었어요. 감사합니다. 몇 가지 여쭤볼게요."),
+        ("A", "Of course. Go ahead.", "그럼요. 말씀하세요."),
+        ("B", "You asked for one long video and three Shorts. That's a lot of editing.", "긴 영상 하나와 쇼츠 세 개를 요청하셨는데, 편집할 게 많아요."),
+        ("A", "I see. Would two Shorts be better?", "그렇군요. 쇼츠 두 개면 괜찮을까요?"),
+        ("B", "Yes, that works. And the budget is a little lower than I expected.", "네, 좋아요. 그리고 예산이 생각보다 조금 낮아요."),
+        ("A", "Can we meet in the middle?", "중간쯤에서 맞출 수 있을까요?"),
+        ("B", "That sounds fair. When do you need the video by?", "그게 합리적이네요. 영상은 언제까지 필요하세요?"),
+        ("A", "By March tenth, if possible.", "가능하면 3월 10일까지요."),
+        ("B", "I can do that. Could you put everything in writing?", "할 수 있어요. 전부 글로 정리해 주시겠어요?"),
+        ("A", "Sure. I'll email you the contract tomorrow.", "물론이죠. 내일 계약서를 이메일로 보낼게요."),
+    ]),
+    ("대화", "At a Trade Show Booth", "의자는 몇 kg까지 버티나요?", "150kg", [
+        ("A", "Welcome! Feel free to sit down and try the chair.", "어서 오세요! 편하게 앉아 보세요."),
+        ("B", "Wow, it's really comfortable. How much does it weigh?", "와, 정말 편하네요. 무게가 얼마나 되나요?"),
+        ("A", "Just over one kilogram, and it holds up to 150 kilograms.", "1kg이 조금 넘고, 150kg까지 버텨요."),
+        ("B", "Is it already on sale in Korea?", "한국에서도 이미 팔고 있나요?"),
+        ("A", "Not yet. We're looking for a partner there.", "아직이요. 한국 파트너를 찾고 있어요."),
+        ("B", "I run a camping channel. Is it okay if I film your booth?", "저는 캠핑 채널을 운영해요. 부스를 촬영해도 될까요?"),
+        ("A", "Please do! Here's my card.", "얼마든지요! 제 명함이에요."),
+        ("B", "Thank you. Here's mine. Do you have a catalog?", "감사합니다. 제 것도 드릴게요. 카탈로그 있으세요?"),
+        ("A", "Yes, just scan this code.", "네, 이 코드를 찍으시면 돼요."),
+        ("B", "Great. I'll get in touch next week.", "좋아요. 다음 주에 연락드릴게요."),
+    ]),
+    ("대화", "A Video Call with the Team", "영상에서 앞으로 옮기기로 한 장면은 무엇인가요?", "비 오는 장면", [
+        ("A", "Good morning, everyone. Can you hear me?", "여러분 좋은 아침이에요. 제 말 들리세요?"),
+        ("B", "Yes, but your video is frozen.", "네, 그런데 화면이 멈췄어요."),
+        ("A", "Sorry about that. How about now?", "죄송해요. 지금은 어때요?"),
+        ("B", "Much better. Let me share my screen.", "훨씬 나아요. 제 화면을 공유할게요."),
+        ("B", "This is the first cut of the video.", "이게 영상의 1차 편집본이에요."),
+        ("A", "I love the rain scene. Could we move it to the beginning?", "비 오는 장면이 정말 좋네요. 앞쪽으로 옮길 수 있을까요?"),
+        ("B", "Good idea. It will catch people's attention.", "좋은 생각이에요. 사람들의 눈길을 끌 거예요."),
+        ("A", "Also, please make the subtitles a little bigger.", "그리고 자막을 조금 더 크게 해 주세요."),
+        ("B", "No problem. I'll send you a new version by Friday.", "문제없어요. 금요일까지 새 버전을 보낼게요."),
+        ("A", "Perfect. Let's talk again next week.", "좋아요. 다음 주에 다시 이야기해요."),
+    ]),
     # Speech, Dec 2026: ideas from Sam Altman's a16z podcast interview (released Dec 6), as reported by Al Jazeera (Dec 7).
     # Paraphrased in simple first-person English for practice; not his exact words.
     ("연설", "Sam Altman: On the Eve · Dec\u00a02026", "알트먼은 몇 년의 세상을 확신하지 못한다고 했나요?", "2029년", [
@@ -378,5 +448,5 @@ NEW_LISTENS = [
     ]),
 ]
 
-CATS = ["전체", "가족", "리액션", "일상", "여행", "캠핑", "편집", "유튜브"]
+CATS = ["전체", "비즈니스", "가족", "리액션", "일상", "여행", "캠핑", "편집", "유튜브"]
 LCATS = ["전체", "뉴스", "연설", "이야기", "여행", "대화", "장비"]

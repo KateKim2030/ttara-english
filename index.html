@@ -217,6 +217,26 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 
 <script>
 let SENTENCES = [
+  ["비즈니스", "Nice to meet you. Here's my card.", "만나서 반갑습니다. 제 명함이에요."],
+  ["비즈니스", "Most of my viewers are campers in Korea.", "제 시청자는 대부분 한국 캠퍼예요."],
+  ["비즈니스", "I've been following your brand for a while.", "귀사 브랜드를 한동안 지켜봐 왔어요."],
+  ["비즈니스", "Thank you for reaching out.", "먼저 연락 주셔서 감사합니다."],
+  ["비즈니스", "I'd love to work with you.", "꼭 함께 일하고 싶어요."],
+  ["비즈니스", "Could you tell me more about the product?", "제품에 대해 더 알려 주시겠어요?"],
+  ["비즈니스", "Could you send me a sample first?", "먼저 샘플을 보내 주시겠어요?"],
+  ["비즈니스", "I only recommend products I've used myself.", "저는 직접 써 본 제품만 추천해요."],
+  ["비즈니스", "What's your budget for this project?", "이번 프로젝트 예산이 어떻게 되나요?"],
+  ["비즈니스", "My rate depends on the length of the video.", "제 단가는 영상 길이에 따라 달라요."],
+  ["비즈니스", "That's a little lower than I expected.", "생각했던 것보다 조금 낮네요."],
+  ["비즈니스", "Can we meet in the middle?", "중간쯤에서 맞출 수 있을까요?"],
+  ["비즈니스", "When do you need it by?", "언제까지 필요하세요?"],
+  ["비즈니스", "I need about two weeks to finish the video.", "영상을 완성하려면 2주쯤 필요해요."],
+  ["비즈니스", "Could you put that in writing?", "그 내용을 글로 남겨 주시겠어요?"],
+  ["비즈니스", "Let me check and get back to you tomorrow.", "확인해 보고 내일 다시 연락드릴게요."],
+  ["비즈니스", "I think you're on mute.", "음소거 상태이신 것 같아요."],
+  ["비즈니스", "Can everyone see my screen?", "다들 제 화면 보이시나요?"],
+  ["비즈니스", "Let's go over the main points again.", "핵심 내용을 다시 한번 짚어 볼게요."],
+  ["비즈니스", "I look forward to working with you.", "함께 일할 날을 기대할게요."],
   ["가족", "Good morning! Did you sleep well?", "좋은 아침! 잘 잤어?"],
   ["가족", "Breakfast is ready.", "아침 준비됐어."],
   ["가족", "Hurry up, or you'll be late.", "서둘러, 안 그러면 늦어."],
@@ -306,7 +326,7 @@ let SENTENCES = [
 ].map(([cat, en, ko]) => ({ cat, en, ko }));
 
 const REPEATS = 3;
-let CATS = ["전체", "가족", "리액션", "일상", "여행", "캠핑", "편집", "유튜브"];
+let CATS = ["전체", "비즈니스", "가족", "리액션", "일상", "여행", "캠핑", "편집", "유튜브"];
 const $ = (id) => document.getElementById(id);
 const KEY = "ttara-v1";
 
@@ -412,6 +432,43 @@ const SCENES = {
     <rect x="0" y="162" width="400" height="30" fill="#2f7d52" ${S_INK}/>
     ${bubble(132, 40, "Hi!")}${bubble(278, 42, "Hey!", "#ffce3a")}
     ${camper(104, "#2b62f6", "#f1c6a2", "bucket", "#ff7a2b", .82)}${camper(296, "#ff5c8a", "#a86f46", "hair", "#17130f", .82)}${waves(176, 122)}`) },
+
+  biz: { paper: "#e3e9f3", art: () => svg("#3f7fd6", `
+    <rect x="124" y="14" width="152" height="84" rx="6" fill="#fffdf7" ${S_INK}/><path d="M140 82V62h18v20M168 82V50h18v32M196 82V40h18v42" fill="#ffce3a" ${S_INK}/><path d="M136 82h128" ${S_INK}/><path d="M226 66l14-14 10 8 14-20" fill="none" stroke="#ff5c5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${camper(74, "#17233f", "#f1c6a2", "hair", "#4a2c17", .9)}<path d="M74 138l-14-14 14 34 14-34z" fill="#fffdf7" ${S_INK}/>
+    ${camper(326, "#5f5a52", "#d9a06f", "hair", "#17130f", .9)}<path d="M326 138l-14-14 14 34 14-34z" fill="#fffdf7" ${S_INK}/><path d="M326 142l-5 9 5 18 5-18z" fill="#ff5c5c" ${S_INK}/>
+    <rect x="-6" y="168" width="412" height="28" fill="#a8673a" ${S_INK}/>
+    <rect x="170" y="138" width="60" height="34" rx="3" fill="#fffdf7" ${S_INK}/><path d="M180 149h26M180 159h38" ${S_INK}/>${waves(136, 98)}`) },
+  z_visa: { paper: "#fde6df", art: () => svg("#ff8a5c", `
+    <circle cx="52" cy="42" r="20" fill="#ffce3a" ${S_INK}/>
+    <path d="M250 60c-4-18 24-24 30-10 12-10 32-2 26 12 14 4 10 18-4 18h-50c-14 0-16-18-2-20z" fill="#fffdf7" ${S_INK}/>
+    <g transform="rotate(-6 200 110)"><rect x="136" y="34" width="104" height="138" rx="9" fill="#1f3f7a" ${S_INK}/><circle cx="188" cy="88" r="25" fill="none" stroke="#ffce3a" stroke-width="4"/><path d="M163 88h50M188 63c-15 15-15 35 0 50M188 63c15 15 15 35 0 50" fill="none" stroke="#ffce3a" stroke-width="3"/><path d="M164 134h48M172 146h32" stroke="#ffce3a" stroke-width="5" stroke-linecap="round"/></g>
+    <g transform="rotate(9 300 126)"><rect x="252" y="100" width="104" height="54" rx="8" fill="#fffdf7" ${S_INK}/><text x="304" y="136" ${BIG_TEXT} font-size="25">2028</text></g>
+    <rect x="-6" y="176" width="412" height="20" fill="#7a4221" ${S_INK}/>
+    <g class="twinkle">${burst(82, 128, 17, 7, 5, "#fffdf7")}</g>`) },
+  z_ice: { paper: "#e0eefa", art: () => svg("#24306e", `
+    <g fill="#fffdf7"><circle class="twinkle" cx="40" cy="28" r="3"/><circle cx="110" cy="46" r="2.5"/><circle class="twinkle" cx="290" cy="24" r="3"/><circle cx="366" cy="50" r="2.5"/><circle cx="330" cy="92" r="2.5"/></g>
+    <path d="M96 170V84h34V56l26-30 26 30v28h36V56l26-30 26 30v114z" fill="#9fdcf7" ${S_INK}/>
+    <path d="M96 112h174M96 140h174M130 84v86M182 84v28M218 84v28" fill="none" stroke="#fffdf7" stroke-width="3"/>
+    <path d="M160 170v-28a23 23 0 0 1 46 0v28z" fill="#ff8fc0" ${S_INK}/><circle cx="156" cy="66" r="7" fill="#ffce3a" ${S_INK}/><circle cx="244" cy="66" r="7" fill="#ffce3a" ${S_INK}/>
+    <path d="M270 92c40 10 50 60 136 70v16H270z" fill="#d9f3ff" ${S_INK}/>
+    <rect x="-6" y="168" width="412" height="28" fill="#fffdf7" ${S_INK}/>
+    ${camper(48, "#ff5c5c", "#f1c6a2", "beanie", "#ffce3a", .56)}`) },
+  z_camp: { paper: "#e3e8f4", art: () => svg("#33457f", `
+    <g fill="#fffdf7"><circle cx="30" cy="30" r="4"/><circle cx="92" cy="58" r="4"/><circle cx="160" cy="26" r="4"/><circle cx="232" cy="52" r="4"/><circle cx="300" cy="22" r="4"/><circle cx="282" cy="96" r="4"/><circle cx="128" cy="96" r="4"/></g>
+    <path d="M44 150l28-62 28 62z" fill="#2f6f62" ${S_INK}/><path d="M58 112l14-30 14 30z" fill="#fffdf7" ${S_INK}/>
+    <path d="M-10 156q100-20 210-4t210-6v50H-10z" fill="#fffdf7" ${S_INK}/>
+    <path d="M124 168l66-84 66 84z" fill="#ff8a3d" ${S_INK}/><path d="M190 84l-18 84h36z" fill="#7a4221" ${S_INK}/><path d="M170 109l20-25 20 25q-10 8-20 0-10 8-20 0z" fill="#fffdf7" ${S_INK}/>
+    <rect x="334" y="30" width="22" height="98" rx="11" fill="#fffdf7" ${S_INK}/><circle cx="345" cy="136" r="19" fill="#5cc8f2" ${S_INK}/><rect x="340" y="98" width="10" height="34" fill="#5cc8f2"/><path d="M356 52h9M356 70h9M356 88h9" ${S_INK}/>
+    <text x="282" y="140" ${BIG_TEXT} font-size="26" fill="#ff5c5c">-36°</text>`) },
+  z_train: { paper: "#def1ea", art: () => svg("#7fd1c0", `
+    <circle cx="352" cy="38" r="18" fill="#ffce3a" ${S_INK}/>
+    <path d="M30 136V74h26v62M66 136V48l15-22 15 22v88M106 136V84h30v52" fill="#fffdf7" ${S_INK}/><circle cx="81" cy="70" r="9" fill="#ff8fb0" ${S_INK}/>
+    <path d="M268 136V106h52v30zM258 106l36-24 36 24zM276 82l18-16 18 16z" fill="#ff8a5c" ${S_INK}/>
+    <path d="M-6 136h412v60H-6z" fill="#4c9f78" ${S_INK}/>
+    <path d="M-10 116h280c52 0 92 24 106 48q2 8-8 8H-10z" fill="#fffdf7" ${S_INK}/><path d="M282 124c26 4 48 14 62 26h-54q-8 0-8-8z" fill="#17233f" ${S_INK}/>
+    <g fill="#5cc8f2" ${S_INK}><rect x="14" y="128" width="36" height="16" rx="4"/><rect x="64" y="128" width="36" height="16" rx="4"/><rect x="114" y="128" width="36" height="16" rx="4"/><rect x="164" y="128" width="36" height="16" rx="4"/><rect x="214" y="128" width="36" height="16" rx="4"/></g>
+    <path d="M-10 156h380" stroke="#ff5c5c" stroke-width="6"/><path d="M-6 180h412" stroke="#17130f" stroke-width="5"/>`) },
 
   // One picture per news item, so the eight news stories don't all share the anchor desk.
   d_sunshine: { paper: "#fbe8d6", art: () => svg("#e8875a", `
@@ -549,10 +606,13 @@ const SCENES = {
     <circle cx="104" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="104" cy="162" r="5" fill="#d6d0c8"/><circle cx="246" cy="162" r="14" fill="#17130f" ${S_INK}/><circle cx="246" cy="162" r="5" fill="#d6d0c8"/>
     <circle cx="352" cy="110" r="28" fill="#fffdf7" ${S_INK}/><path d="M352 110l11-6M352 110V90" ${S_INK}/><circle cx="352" cy="110" r="3" fill="#17130f"/>`) },
 };
-const REPEAT_SCENE = { 가족: "family", 리액션: "react", 일상: "daily", 여행: "travel", 캠핑: "camp", 편집: "edit", 유튜브: "yt", 인사: "react", 식당: "family", 쇼핑: "travel" };
+const REPEAT_SCENE = { 비즈니스: "biz", 가족: "family", 리액션: "react", 일상: "daily", 여행: "travel", 캠핑: "camp", 편집: "edit", 유튜브: "yt", 인사: "react", 식당: "family", 쇼핑: "travel" };
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
+  "First Meeting with a Brand": "biz", "Talking About the Deal": "biz", "At a Trade Show Booth": "biz", "A Video Call with the Team": "biz",
+  "参观工厂": "biz", "谈价格": "biz", "在展会上": "biz",
+  "免签延长了": "z_visa", "哈尔滨冰雪大世界": "z_ice", "零下三十六度的露营": "z_camp", "上海到杭州的新高铁": "z_train",
   "Mr. Sunshine": "d_sunshine", "The Glory": "d_glory", "Signal": "d_signal", "Stranger": "d_forest", "Goblin": "d_goblin", "Emily in Paris": "d_emily",
   "Tantara 1: A Girl's Dream": "t_dream", "Tantara 2: The Fire": "t_fire", "Tantara 3: Let's Work Together": "t_club",
   "Sam Altman: On the Eve": "n_altman", "YouTube's Top Creators": "n_yt", "Google's New Video Agent": "n_flow", "Shenandoah Campgrounds Change Hands": "n_park",
@@ -626,6 +686,21 @@ const ZH = state.lang === "zh";
 const LANG_ATTR = ZH ? "zh-CN" : "en";
 const VOICE_RE = ZH ? /^(zh[-_](CN|Hans)|cmn)/i : /^en[-_]US/i;
 const ZH_SENTENCES = [
+  { cat: "비즈니스", en: "这是我的名片。", py: "zhè shì wǒ de míngpiàn.", ko: "제 명함입니다." },
+  { cat: "비즈니스", en: "很高兴跟您合作。", py: "hěn gāoxìng gēn nín hézuò.", ko: "함께 일하게 되어 기뻐요." },
+  { cat: "비즈니스", en: "我在做一个露营频道。", py: "wǒ zài zuò yí ge lùyíng píndào.", ko: "저는 캠핑 채널을 운영하고 있어요." },
+  { cat: "비즈니스", en: "可以介绍一下这个产品吗？", py: "kěyǐ jièshào yíxià zhège chǎnpǐn ma?", ko: "이 제품을 소개해 주시겠어요?" },
+  { cat: "비즈니스", en: "能先寄一个样品吗？", py: "néng xiān jì yí ge yàngpǐn ma?", ko: "먼저 샘플을 하나 보내 주실 수 있나요?" },
+  { cat: "비즈니스", en: "单价是多少？", py: "dānjià shì duōshao?", ko: "단가가 얼마예요?" },
+  { cat: "비즈니스", en: "最少要订多少个？", py: "zuì shǎo yào dìng duōshao ge?", ko: "최소 몇 개를 주문해야 하나요?" },
+  { cat: "비즈니스", en: "多订的话，能便宜一点儿吗？", py: "duō dìng dehuà, néng piányi yìdiǎnr ma?", ko: "많이 주문하면 좀 싸게 해 주실 수 있나요?" },
+  { cat: "비즈니스", en: "什么时候可以交货？", py: "shénme shíhou kěyǐ jiāohuò?", ko: "언제 납품할 수 있나요?" },
+  { cat: "비즈니스", en: "可以换别的颜色吗？", py: "kěyǐ huàn bié de yánsè ma?", ko: "다른 색으로 바꿀 수 있나요?" },
+  { cat: "비즈니스", en: "质量怎么样？", py: "zhìliàng zěnmeyàng?", ko: "품질은 어떤가요?" },
+  { cat: "비즈니스", en: "请把报价单发给我。", py: "qǐng bǎ bàojiàdān fā gěi wǒ.", ko: "견적서를 보내 주세요." },
+  { cat: "비즈니스", en: "可以加您的微信吗？", py: "kěyǐ jiā nín de Wēixìn ma?", ko: "위챗 추가해도 될까요?" },
+  { cat: "비즈니스", en: "我考虑一下，再联系您。", py: "wǒ kǎolǜ yíxià, zài liánxì nín.", ko: "생각해 보고 다시 연락드릴게요." },
+  { cat: "비즈니스", en: "合作愉快！", py: "hézuò yúkuài!", ko: "잘 부탁드립니다! (함께 일하게 됐을 때)" },
   { cat: "인사", en: "你好！", py: "nǐ hǎo!", ko: "안녕하세요!" },
   { cat: "인사", en: "很高兴认识你。", py: "hěn gāoxìng rènshi nǐ.", ko: "만나서 반가워요." },
   { cat: "인사", en: "我是韩国人。", py: "wǒ shì Hánguó rén.", ko: "저는 한국 사람이에요." },
@@ -680,8 +755,80 @@ const ZH_SENTENCES = [
   { cat: "캠핑", en: "便宜又好用。", py: "piányi yòu hǎoyòng.", ko: "싸고 쓰기 좋아요." },
   { cat: "캠핑", en: "我们明天早上收帐篷。", py: "wǒmen míngtiān zǎoshang shōu zhàngpeng.", ko: "내일 아침에 텐트를 걷어요." },
 ];
-const ZH_CATS = ["전체", "인사", "일상", "식당", "쇼핑", "여행", "캠핑"];
+const ZH_CATS = ["전체", "비즈니스", "인사", "일상", "식당", "쇼핑", "여행", "캠핑"];
 const ZH_LISTENS = [
+  { cat: "뉴스", title: "免签延长了 · 중국 무비자 연장", q: "무비자는 언제까지 연장됐나요?", a: "2028년 12월 31일", lines: [
+    ["", "十二月一日，中国宣布延长免签政策。", "12월 1일, 중국이 무비자 정책을 연장한다고 발표했어요.", "shí'èr yuè yī rì, Zhōngguó xuānbù yáncháng miǎnqiān zhèngcè."],
+    ["", "这个政策包括韩国等四十九个国家。", "이 정책에는 한국 등 49개 나라가 포함돼요.", "zhège zhèngcè bāokuò Hánguó děng sìshíjiǔ ge guójiā."],
+    ["", "原来的政策到今年年底结束。", "원래 정책은 올해 말에 끝날 예정이었어요.", "yuánlái de zhèngcè dào jīnnián niándǐ jiéshù."],
+    ["", "现在延长到2028年12月31日。", "이제 2028년 12월 31일까지 연장됐어요.", "xiànzài yáncháng dào èr líng èr bā nián shí'èr yuè sānshíyī rì."],
+    ["", "韩国人每次最多可以停留三十天。", "한국인은 한 번에 최대 30일까지 머물 수 있어요.", "Hánguó rén měi cì zuì duō kěyǐ tíngliú sānshí tiān."],
+    ["", "旅游、出差和探亲都不需要签证。", "여행, 출장, 친척 방문은 모두 비자가 필요 없어요.", "lǚyóu, chūchāi hé tànqīn dōu bù xūyào qiānzhèng."],
+    ["", "但是，工作和留学还是需要签证。", "하지만 취업과 유학은 여전히 비자가 필요해요.", "dànshì, gōngzuò hé liúxué háishi xūyào qiānzhèng."],
+    ["", "韩国人从2024年11月开始可以免签去中国。", "한국인은 2024년 11월부터 무비자로 중국에 갈 수 있게 됐어요.", "Hánguó rén cóng èr líng èr sì nián shíyī yuè kāishǐ kěyǐ miǎnqiān qù Zhōngguó."],
+  ] },
+  { cat: "뉴스", title: "哈尔滨冰雪大世界 · 하얼빈 빙설대세계 개장", q: "새로 생긴 얼음 미끄럼틀은 몇 미터인가요?", a: "400미터", lines: [
+    ["", "十二月十六日，哈尔滨冰雪大世界开园了。", "12월 16일, 하얼빈 빙설대세계가 문을 열었어요.", "shí'èr yuè shíliù rì, Hā'ěrbīn Bīngxuě Dàshìjiè kāiyuán le."],
+    ["", "今年是第二十八届。", "올해로 28회째예요.", "jīnnián shì dì èrshíbā jiè."],
+    ["", "园区面积有一百二十五万平方米，比以前都大。", "면적은 125만 제곱미터로, 역대 가장 넓어요.", "yuánqū miànjī yǒu yìbǎi èrshíwǔ wàn píngfāngmǐ, bǐ yǐqián dōu dà."],
+    ["", "一共用了四十万立方米的冰和雪。", "얼음과 눈을 모두 40만 세제곱미터 썼어요.", "yígòng yòng le sìshí wàn lìfāngmǐ de bīng hé xuě."],
+    ["", "今年新建了一条四百米长的冰滑梯。", "올해는 400미터 길이의 얼음 미끄럼틀을 새로 만들었어요.", "jīnnián xīn jiàn le yì tiáo sìbǎi mǐ cháng de bīng huátī."],
+    ["", "游客还可以滑冰、滑雪、走冰迷宫。", "관광객은 스케이트와 스키를 타고, 얼음 미로도 걸을 수 있어요.", "yóukè hái kěyǐ huábīng, huáxuě, zǒu bīng mígōng."],
+    ["", "成人票是三百二十八块。", "어른 표는 328위안이에요.", "chéngrén piào shì sānbǎi èrshíbā kuài."],
+    ["", "那里非常冷，一定要多穿衣服。", "그곳은 아주 추우니 옷을 꼭 많이 입으세요.", "nàli fēicháng lěng, yídìng yào duō chuān yīfu."],
+  ] },
+  { cat: "뉴스", title: "零下三十六度的露营 · 영하 36도의 캠핑", q: "그 사람은 결국 어디에서 밤을 보냈나요?", a: "실내", lines: [
+    ["", "十二月二十一日，一位广东游客在漠河北极村露营。", "12월 21일, 광둥에서 온 한 관광객이 모허 북극촌에서 캠핑을 했어요.", "shí'èr yuè èrshíyī rì, yí wèi Guǎngdōng yóukè zài Mòhé Běijí Cūn lùyíng."],
+    ["", "他在室外搭了帐篷，想在那里过夜。", "그는 야외에 텐트를 치고 거기서 밤을 보내려고 했어요.", "tā zài shìwài dā le zhàngpeng, xiǎng zài nàli guòyè."],
+    ["", "可是，那天最低气温是零下三十六度。", "하지만 그날 최저 기온은 영하 36도였어요.", "kěshì, nà tiān zuì dī qìwēn shì língxià sānshíliù dù."],
+    ["", "有人担心他，就报了警。", "누군가 그를 걱정해서 경찰에 신고했어요.", "yǒu rén dānxīn tā, jiù bào le jǐng."],
+    ["", "警察来了以后，劝他不要睡在外面。", "경찰이 와서 밖에서 자지 말라고 설득했어요.", "jǐngchá lái le yǐhòu, quàn tā bú yào shuì zài wàimiàn."],
+    ["", "最后，他回到室内过夜。", "결국 그는 실내로 돌아와 밤을 보냈어요.", "zuìhòu, tā huí dào shìnèi guòyè."],
+    ["", "警方提醒大家，太冷的时候露营很容易失温。", "경찰은 너무 추울 때 캠핑하면 저체온증에 걸리기 쉽다고 당부했어요.", "jǐngfāng tíxǐng dàjiā, tài lěng de shíhou lùyíng hěn róngyì shīwēn."],
+    ["", "冬天露营，安全最重要。", "겨울 캠핑은 안전이 가장 중요해요.", "dōngtiān lùyíng, ānquán zuì zhòngyào."],
+  ] },
+  { cat: "뉴스", title: "上海到杭州的新高铁 · 상하이–항저우 새 고속철", q: "가장 빠르면 몇 분 걸리나요?", a: "약 40분", lines: [
+    ["", "上海和杭州之间要建一条新高铁。", "상하이와 항저우 사이에 새 고속철을 지을 예정이에요.", "Shànghǎi hé Hángzhōu zhījiān yào jiàn yì tiáo xīn gāotiě."],
+    ["", "十一月下旬，新高铁的初步设计得到了批准。", "11월 하순, 새 고속철의 기본 설계가 승인을 받았어요.", "shíyī yuè xiàxún, xīn gāotiě de chūbù shèjì dédào le pīzhǔn."],
+    ["", "这条铁路大约二百二十四公里长。", "이 철도는 길이가 약 224킬로미터예요.", "zhè tiáo tiělù dàyuē èrbǎi èrshísì gōnglǐ cháng."],
+    ["", "一共有八个车站，其中三个是新车站。", "역은 모두 8개이고, 그중 3개가 새 역이에요.", "yígòng yǒu bā ge chēzhàn, qízhōng sān ge shì xīn chēzhàn."],
+    ["", "设计时速是三百五十公里。", "설계 속도는 시속 350킬로미터예요.", "shèjì shísù shì sānbǎi wǔshí gōnglǐ."],
+    ["", "从上海东站到杭州西站，最快大约四十分钟。", "상하이동역에서 항저우서역까지 가장 빠르면 40분쯤 걸려요.", "cóng Shànghǎi Dōng Zhàn dào Hángzhōu Xī Zhàn, zuì kuài dàyuē sìshí fēnzhōng."],
+    ["", "新高铁预计2029年开通。", "새 고속철은 2029년에 개통할 예정이에요.", "xīn gāotiě yùjì èr líng èr jiǔ nián kāitōng."],
+    ["", "以后去杭州会更方便。", "앞으로 항저우에 가기가 더 편해질 거예요.", "yǐhòu qù Hángzhōu huì gèng fāngbiàn."],
+  ] },
+  { cat: "대화", title: "参观工厂 · 공장 방문", q: "샘플은 며칠이면 되나요?", a: "일주일", lines: [
+    ["A", "欢迎来我们工厂！", "저희 공장에 오신 걸 환영해요!", "huānyíng lái wǒmen gōngchǎng!"],
+    ["B", "谢谢。我想看看露营椅。", "감사합니다. 캠핑 의자를 좀 보고 싶어요.", "xièxie. wǒ xiǎng kànkan lùyíng yǐ."],
+    ["A", "这是我们的新产品，又轻又结实。", "이건 저희 신제품인데, 가볍고 튼튼해요.", "zhè shì wǒmen de xīn chǎnpǐn, yòu qīng yòu jiēshi."],
+    ["B", "可以换别的颜色吗？", "다른 색으로 바꿀 수 있나요?", "kěyǐ huàn bié de yánsè ma?"],
+    ["A", "可以，有黑色、绿色和米色。", "네, 검은색, 초록색, 베이지색이 있어요.", "kěyǐ, yǒu hēisè, lǜsè hé mǐsè."],
+    ["B", "我想先看样品。要等多久？", "먼저 샘플을 보고 싶어요. 얼마나 기다려야 하나요?", "wǒ xiǎng xiān kàn yàngpǐn. yào děng duō jiǔ?"],
+    ["A", "一个星期就可以。", "일주일이면 돼요.", "yí ge xīngqī jiù kěyǐ."],
+    ["B", "太好了，那我先要两个。", "잘됐네요. 그럼 먼저 두 개 부탁해요.", "tài hǎo le, nà wǒ xiān yào liǎng ge."],
+  ] },
+  { cat: "대화", title: "谈价格 · 가격 상의", q: "단가는 얼마로 정했나요?", a: "85위안", lines: [
+    ["A", "这个帐篷灯，单价是多少？", "이 텐트 조명은 단가가 얼마예요?", "zhège zhàngpeng dēng, dānjià shì duōshao?"],
+    ["B", "一个九十五块。", "하나에 95위안이에요.", "yí ge jiǔshíwǔ kuài."],
+    ["A", "有点儿贵。多订的话，能便宜一点儿吗？", "조금 비싸네요. 많이 주문하면 좀 싸게 되나요?", "yǒudiǎnr guì. duō dìng dehuà, néng piányi yìdiǎnr ma?"],
+    ["B", "您想订多少个？", "몇 개 주문하실 건가요?", "nín xiǎng dìng duōshao ge?"],
+    ["A", "五百个。", "500개요.", "wǔbǎi ge."],
+    ["B", "那每个八十五块，怎么样？", "그럼 하나에 85위안, 어떠세요?", "nà měi ge bāshíwǔ kuài, zěnmeyàng?"],
+    ["A", "好的。什么时候可以交货？", "좋아요. 언제 납품할 수 있나요?", "hǎo de. shénme shíhou kěyǐ jiāohuò?"],
+    ["B", "付款以后三十天。", "결제 후 30일이에요.", "fùkuǎn yǐhòu sānshí tiān."],
+    ["A", "没问题。请把报价单发给我。", "문제없어요. 견적서를 보내 주세요.", "méi wèntí. qǐng bǎ bàojiàdān fā gěi wǒ."],
+  ] },
+  { cat: "대화", title: "在展会上 · 박람회에서", q: "두 사람은 무엇으로 연락하기로 했나요?", a: "위챗", lines: [
+    ["A", "您好，请随便看看。", "안녕하세요, 편하게 둘러보세요.", "nín hǎo, qǐng suíbiàn kànkan."],
+    ["B", "您好，我是从韩国来的。", "안녕하세요, 저는 한국에서 왔어요.", "nín hǎo, wǒ shì cóng Hánguó lái de."],
+    ["A", "您的中文说得真好！", "중국어를 정말 잘하시네요!", "nín de Zhōngwén shuō de zhēn hǎo!"],
+    ["B", "哪里哪里，我还在学习。", "아니에요, 아직 배우는 중이에요.", "nǎli nǎli, wǒ hái zài xuéxí."],
+    ["B", "我在做一个露营频道，可以拍视频吗？", "캠핑 채널을 운영하는데, 영상을 찍어도 될까요?", "wǒ zài zuò yí ge lùyíng píndào, kěyǐ pāi shìpín ma?"],
+    ["A", "当然可以！这是我的名片。", "그럼요! 제 명함이에요.", "dāngrán kěyǐ! zhè shì wǒ de míngpiàn."],
+    ["B", "谢谢。可以加您的微信吗？", "감사합니다. 위챗 추가해도 될까요?", "xièxie. kěyǐ jiā nín de Wēixìn ma?"],
+    ["A", "好的，我扫您。", "네, 제가 스캔할게요.", "hǎo de, wǒ sǎo nín."],
+    ["B", "我回韩国以后联系您。", "한국에 돌아가서 연락드릴게요.", "wǒ huí Hánguó yǐhòu liánxì nín."],
+  ] },
   { cat: "대화", title: "在咖啡店 · 카페에서", q: "손님은 어떤 크기를 골랐나요?", a: "큰 컵", lines: [
     ["A", "你好，我要一杯冰美式。", "안녕하세요, 아이스 아메리카노 한 잔 주세요.", "nǐ hǎo, wǒ yào yì bēi bīng měishì."],
     ["B", "要大杯还是中杯？", "큰 컵으로 드릴까요, 중간 컵으로 드릴까요?", "yào dà bēi háishi zhōng bēi?"],
@@ -755,13 +902,13 @@ const ZH_LISTENS = [
     ["", "慢慢来，一定会进步的。", "천천히 하면 꼭 늘 거예요.", "mànmàn lái, yídìng huì jìnbù de."],
   ] },
 ];
-const ZH_LCATS = ["전체", "대화", "이야기"];
+const ZH_LCATS = ["전체", "뉴스", "대화", "이야기"];
 if (ZH) { SENTENCES = ZH_SENTENCES; CATS = ZH_CATS; }
 document.documentElement.classList?.toggle("zh", ZH);
 $("en").lang = LANG_ATTR; $("ltitle").lang = LANG_ATTR;
 $("langEn").setAttribute("aria-pressed", String(!ZH));
 $("langZh").setAttribute("aria-pressed", String(ZH));
-if (ZH) $("lnote").textContent = "중국어 문장은 이 앱을 위해 새로 썼어요. 휴대폰에 중국어 음성(TTS)이 있어야 소리가 나요.";
+if (ZH) $("lnote").textContent = "중국어 글은 이 앱을 위해 새로 썼고, '뉴스'는 실제 소식을 바탕으로 했어요. 휴대폰에 중국어 음성(TTS)이 있어야 소리가 나요.";
 function setLang(lang) {
   const was = state.lang === "zh" ? "zh" : "en";
   if (lang === was) return;
@@ -775,8 +922,8 @@ $("langEn").addEventListener("click", () => setLang("en"));
 $("langZh").addEventListener("click", () => setLang("zh"));
 if (!CATS.includes(state.cat)) state.cat = "전체";
 // New material sits at the front; send everyone back to item 1 once when it arrives.
-const CONTENT = 6;
-if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; state.content = CONTENT; }
+const CONTENT = 7;
+if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; delete state.pos_en; delete state.pos_zh; state.content = CONTENT; }
 
 let run = 0;
 let running = false;
@@ -959,6 +1106,55 @@ $("veil").addEventListener("click", () => { state.veiled = !state.veiled; render
 $("ko").addEventListener("click", () => { if (state.veiled) { state.veiled = false; render(); } });
 const n = (en, ko) => ["", en, ko];
 let LISTENS = [
+  { cat: "대화", title: "First Meeting with a Brand", q: "브랜드가 먼저 보내기로 한 것은 무엇인가요?", a: "텐트 샘플", lines: [
+    ["A", "Hi, thanks for making time today.", "안녕하세요, 오늘 시간 내 주셔서 감사해요."],
+    ["B", "My pleasure. I've been following your brand for a while.", "별말씀을요. 귀사 브랜드를 한동안 지켜봐 왔어요."],
+    ["A", "That's great to hear. What kind of videos do you make?", "반가운 말씀이네요. 어떤 영상을 만드세요?"],
+    ["B", "I review tents, chairs, and cooking gear for campers in Korea.", "한국 캠퍼들을 위해 텐트, 의자, 조리 도구를 리뷰해요."],
+    ["A", "We're launching a new tent this spring. Would you like to try it?", "올봄에 새 텐트를 출시해요. 한번 써 보시겠어요?"],
+    ["B", "I'd love to, but I only recommend products I've used myself.", "좋아요. 다만 저는 직접 써 본 제품만 추천해요."],
+    ["A", "That's exactly why we contacted you. We'll send a sample first.", "그래서 연락드린 거예요. 먼저 샘플을 보내 드릴게요."],
+    ["B", "Perfect. I'll take it on two trips and tell you what I think.", "좋습니다. 두 번 캠핑에 가져가 보고 의견을 드릴게요."],
+    ["A", "Good or bad, we want your honest opinion.", "좋든 나쁘든 솔직한 의견을 듣고 싶어요."],
+    ["B", "You'll get it. I look forward to working with you.", "그렇게 할게요. 함께 일할 날을 기대할게요."],
+  ] },
+  { cat: "대화", title: "Talking About the Deal", q: "영상은 언제까지 완성하기로 했나요?", a: "3월 10일", lines: [
+    ["A", "Did you have a chance to read our offer?", "저희 제안서 읽어 보셨나요?"],
+    ["B", "Yes, I did. Thank you. I have a few questions.", "네, 읽었어요. 감사합니다. 몇 가지 여쭤볼게요."],
+    ["A", "Of course. Go ahead.", "그럼요. 말씀하세요."],
+    ["B", "You asked for one long video and three Shorts. That's a lot of editing.", "긴 영상 하나와 쇼츠 세 개를 요청하셨는데, 편집할 게 많아요."],
+    ["A", "I see. Would two Shorts be better?", "그렇군요. 쇼츠 두 개면 괜찮을까요?"],
+    ["B", "Yes, that works. And the budget is a little lower than I expected.", "네, 좋아요. 그리고 예산이 생각보다 조금 낮아요."],
+    ["A", "Can we meet in the middle?", "중간쯤에서 맞출 수 있을까요?"],
+    ["B", "That sounds fair. When do you need the video by?", "그게 합리적이네요. 영상은 언제까지 필요하세요?"],
+    ["A", "By March tenth, if possible.", "가능하면 3월 10일까지요."],
+    ["B", "I can do that. Could you put everything in writing?", "할 수 있어요. 전부 글로 정리해 주시겠어요?"],
+    ["A", "Sure. I'll email you the contract tomorrow.", "물론이죠. 내일 계약서를 이메일로 보낼게요."],
+  ] },
+  { cat: "대화", title: "At a Trade Show Booth", q: "의자는 몇 kg까지 버티나요?", a: "150kg", lines: [
+    ["A", "Welcome! Feel free to sit down and try the chair.", "어서 오세요! 편하게 앉아 보세요."],
+    ["B", "Wow, it's really comfortable. How much does it weigh?", "와, 정말 편하네요. 무게가 얼마나 되나요?"],
+    ["A", "Just over one kilogram, and it holds up to 150 kilograms.", "1kg이 조금 넘고, 150kg까지 버텨요."],
+    ["B", "Is it already on sale in Korea?", "한국에서도 이미 팔고 있나요?"],
+    ["A", "Not yet. We're looking for a partner there.", "아직이요. 한국 파트너를 찾고 있어요."],
+    ["B", "I run a camping channel. Is it okay if I film your booth?", "저는 캠핑 채널을 운영해요. 부스를 촬영해도 될까요?"],
+    ["A", "Please do! Here's my card.", "얼마든지요! 제 명함이에요."],
+    ["B", "Thank you. Here's mine. Do you have a catalog?", "감사합니다. 제 것도 드릴게요. 카탈로그 있으세요?"],
+    ["A", "Yes, just scan this code.", "네, 이 코드를 찍으시면 돼요."],
+    ["B", "Great. I'll get in touch next week.", "좋아요. 다음 주에 연락드릴게요."],
+  ] },
+  { cat: "대화", title: "A Video Call with the Team", q: "영상에서 앞으로 옮기기로 한 장면은 무엇인가요?", a: "비 오는 장면", lines: [
+    ["A", "Good morning, everyone. Can you hear me?", "여러분 좋은 아침이에요. 제 말 들리세요?"],
+    ["B", "Yes, but your video is frozen.", "네, 그런데 화면이 멈췄어요."],
+    ["A", "Sorry about that. How about now?", "죄송해요. 지금은 어때요?"],
+    ["B", "Much better. Let me share my screen.", "훨씬 나아요. 제 화면을 공유할게요."],
+    ["B", "This is the first cut of the video.", "이게 영상의 1차 편집본이에요."],
+    ["A", "I love the rain scene. Could we move it to the beginning?", "비 오는 장면이 정말 좋네요. 앞쪽으로 옮길 수 있을까요?"],
+    ["B", "Good idea. It will catch people's attention.", "좋은 생각이에요. 사람들의 눈길을 끌 거예요."],
+    ["A", "Also, please make the subtitles a little bigger.", "그리고 자막을 조금 더 크게 해 주세요."],
+    ["B", "No problem. I'll send you a new version by Friday.", "문제없어요. 금요일까지 새 버전을 보낼게요."],
+    ["A", "Perfect. Let's talk again next week.", "좋아요. 다음 주에 다시 이야기해요."],
+  ] },
   { cat: "연설", title: "Sam Altman: On the Eve · Dec 2026", q: "알트먼은 몇 년의 세상을 확신하지 못한다고 했나요?", a: "2029년", lines: [
     n("I believe we are on the eve of something huge.", "저는 우리가 엄청난 일이 시작되기 바로 전에 와 있다고 믿습니다."),
     n("Some people call it the singularity.", "어떤 사람들은 그것을 특이점이라고 부릅니다."),

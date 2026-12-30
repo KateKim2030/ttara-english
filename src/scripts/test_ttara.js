@@ -51,23 +51,23 @@ const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') +
   check('Listening tab comes first', /id="modeListen"[^>]*>Listening<\/button>\s*<button[^>]*id="modeRepeat"[^>]*>Speaking</.test(html));
   check('first visit opens Listening', $('listenView').hidden === false && $('repeatView').hidden === true);
   $('modeRepeat').click();
-  check('new sentences come first', /let SENTENCES = \[\s*\n  \["가족", "Good morning! Did you sleep well\?"/.test(html));
-  check('new listening comes first', /let LISTENS = \[\s*\n  \{ cat: "연설", title: "Sam Altman: On the Eve · Dec\u00a02026"/.test(html));
+  check('new sentences come first', /let SENTENCES = \[\s*\n  \["비즈니스", "Nice to meet you\. Here's my card\."/.test(html));
+  check('new listening comes first', /let LISTENS = \[\s*\n  \{ cat: "대화", title: "First Meeting with a Brand"/.test(html));
   check('eight news items', vm.runInContext('LISTENS.filter((x) => x.cat === "뉴스").length', sandbox) === 8);
   const missing = vm.runInContext('[...CATS.slice(1).filter((c) => !SCENES[REPEAT_SCENE[c]]), ...LCATS.slice(1).filter((c) => !SCENES[LISTEN_SCENE[c]])]', sandbox);
   check('every topic has a picture', missing.length === 0, missing.join(','));
-  check('starts on 1/86', $('count').textContent === '1 / 86', $('count').textContent);
+  check('starts on 1/106', $('count').textContent === '1 / 106', $('count').textContent);
   $('play').click();
-  await wait(16500);
-  const first = spoken.filter((s) => s.text === 'Good morning! Did you sleep well?').length;
+  await wait(19500);
+  const first = spoken.filter((s) => s.text === "Nice to meet you. Here's my card.").length;
   check('sentence read 3 times', first === 3, 'times=' + first);
-  check('advanced to sentence 2', $('count').textContent === '2 / 86', $('count').textContent);
+  check('advanced to sentence 2', $('count').textContent === '2 / 106', $('count').textContent);
   $('play').click();
   check('stop returns to idle', $('play').textContent === '시작');
   $('next').click();
-  check('next moves on', $('count').textContent === '3 / 86', $('count').textContent);
+  check('next moves on', $('count').textContent === '3 / 106', $('count').textContent);
 
-  $('cats').children[4].click();
+  $('cats').children[5].click();
   check('travel category', $('count').textContent === '1 / 24' && $('tag').textContent === '여행 표현', $('count').textContent + ' ' + $('tag').textContent);
   check('new travel sentence first', $('en').children.map((w) => w.textContent).join('').trim() === 'A table for three, please.');
 
@@ -78,8 +78,8 @@ const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') +
   $('lcats').children[5].click();
   check('dialogue category', $('lkind').textContent === '대화', $('lkind').textContent);
   $('lplay').click();
-  await wait(14000);
-  check('keeps repeating past three rounds', spoken.length > 18, 'lines=' + spoken.length);
+  await wait(17000);
+  check('keeps repeating past three rounds', spoken.length > 30, 'lines=' + spoken.length);
   check('still playing until stopped', $('lplay').textContent !== '시작', $('lcue').textContent);
   check('speakers have different pitch', spoken[0].pitch === 0.92 && spoken[1].pitch === 1.18);
   $('lplay').click();
@@ -90,11 +90,11 @@ const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') +
   spoken.length = 0;
   $('lscript').children[4].click();
   await wait(400);
-  check('tap line replays it', spoken.length === 1 && spoken[0].text === 'Is there hot water?', spoken[0] && spoken[0].text);
+  check('tap line replays it', spoken.length === 1 && spoken[0].text === "We're launching a new tent this spring. Would you like to try it?", spoken[0] && spoken[0].text);
   $('lshow').click();
   check('hide button hides text', $('lscript').hidden === true && $('lshow').textContent === '글자 보기');
   $('lnext').click();
-  check('stays hidden on next item', $('lscript').hidden === true && $('lcount').textContent === '2 / 4', $('lcount').textContent);
+  check('stays hidden on next item', $('lscript').hidden === true && $('lcount').textContent === '2 / 8', $('lcount').textContent);
   $('lshow').click();
   check('show button brings text back', $('lscript').hidden === false);
   process.exit(process.exitCode || 0);

@@ -3,10 +3,25 @@
 Rows: (category, hanzi, pinyin, Korean). Listening lines: (speaker, hanzi, pinyin, Korean); speaker "" = narration.
 """
 
-ZH_CATS = ["전체", "인사", "일상", "식당", "쇼핑", "여행", "캠핑"]
-ZH_LCATS = ["전체", "대화", "이야기"]
+ZH_CATS = ["전체", "비즈니스", "인사", "일상", "식당", "쇼핑", "여행", "캠핑"]
+ZH_LCATS = ["전체", "뉴스", "대화", "이야기"]
 
 ZH_SENTENCES = [
+    ("비즈니스", "这是我的名片。", "zhè shì wǒ de míngpiàn.", "제 명함입니다."),
+    ("비즈니스", "很高兴跟您合作。", "hěn gāoxìng gēn nín hézuò.", "함께 일하게 되어 기뻐요."),
+    ("비즈니스", "我在做一个露营频道。", "wǒ zài zuò yí ge lùyíng píndào.", "저는 캠핑 채널을 운영하고 있어요."),
+    ("비즈니스", "可以介绍一下这个产品吗？", "kěyǐ jièshào yíxià zhège chǎnpǐn ma?", "이 제품을 소개해 주시겠어요?"),
+    ("비즈니스", "能先寄一个样品吗？", "néng xiān jì yí ge yàngpǐn ma?", "먼저 샘플을 하나 보내 주실 수 있나요?"),
+    ("비즈니스", "单价是多少？", "dānjià shì duōshao?", "단가가 얼마예요?"),
+    ("비즈니스", "最少要订多少个？", "zuì shǎo yào dìng duōshao ge?", "최소 몇 개를 주문해야 하나요?"),
+    ("비즈니스", "多订的话，能便宜一点儿吗？", "duō dìng dehuà, néng piányi yìdiǎnr ma?", "많이 주문하면 좀 싸게 해 주실 수 있나요?"),
+    ("비즈니스", "什么时候可以交货？", "shénme shíhou kěyǐ jiāohuò?", "언제 납품할 수 있나요?"),
+    ("비즈니스", "可以换别的颜色吗？", "kěyǐ huàn bié de yánsè ma?", "다른 색으로 바꿀 수 있나요?"),
+    ("비즈니스", "质量怎么样？", "zhìliàng zěnmeyàng?", "품질은 어떤가요?"),
+    ("비즈니스", "请把报价单发给我。", "qǐng bǎ bàojiàdān fā gěi wǒ.", "견적서를 보내 주세요."),
+    ("비즈니스", "可以加您的微信吗？", "kěyǐ jiā nín de Wēixìn ma?", "위챗 추가해도 될까요?"),
+    ("비즈니스", "我考虑一下，再联系您。", "wǒ kǎolǜ yíxià, zài liánxì nín.", "생각해 보고 다시 연락드릴게요."),
+    ("비즈니스", "合作愉快！", "hézuò yúkuài!", "잘 부탁드립니다! (함께 일하게 됐을 때)"),
     ("인사", "你好！", "nǐ hǎo!", "안녕하세요!"),
     ("인사", "很高兴认识你。", "hěn gāoxìng rènshi nǐ.", "만나서 반가워요."),
     ("인사", "我是韩国人。", "wǒ shì Hánguó rén.", "저는 한국 사람이에요."),
@@ -63,6 +78,84 @@ ZH_SENTENCES = [
 ]
 
 ZH_LISTENS = [
+    # Real news, Dec 2026: facts checked against the sources noted, sentences written for this app.
+    # en.sedaily.com (Dec 1) and JKN: announced Dec 1, 49 countries, to Dec 31 2028, 30 days, since Nov 2024.
+    ("뉴스", "免签延长了 · 중국 무비자 연장", "무비자는 언제까지 연장됐나요?", "2028년 12월 31일", [
+        ("", "十二月一日，中国宣布延长免签政策。", "shí'èr yuè yī rì, Zhōngguó xuānbù yáncháng miǎnqiān zhèngcè.", "12월 1일, 중국이 무비자 정책을 연장한다고 발표했어요."),
+        ("", "这个政策包括韩国等四十九个国家。", "zhège zhèngcè bāokuò Hánguó děng sìshíjiǔ ge guójiā.", "이 정책에는 한국 등 49개 나라가 포함돼요."),
+        ("", "原来的政策到今年年底结束。", "yuánlái de zhèngcè dào jīnnián niándǐ jiéshù.", "원래 정책은 올해 말에 끝날 예정이었어요."),
+        ("", "现在延长到2028年12月31日。", "xiànzài yáncháng dào èr líng èr bā nián shí'èr yuè sānshíyī rì.", "이제 2028년 12월 31일까지 연장됐어요."),
+        ("", "韩国人每次最多可以停留三十天。", "Hánguó rén měi cì zuì duō kěyǐ tíngliú sānshí tiān.", "한국인은 한 번에 최대 30일까지 머물 수 있어요."),
+        ("", "旅游、出差和探亲都不需要签证。", "lǚyóu, chūchāi hé tànqīn dōu bù xūyào qiānzhèng.", "여행, 출장, 친척 방문은 모두 비자가 필요 없어요."),
+        ("", "但是，工作和留学还是需要签证。", "dànshì, gōngzuò hé liúxué háishi xūyào qiānzhèng.", "하지만 취업과 유학은 여전히 비자가 필요해요."),
+        ("", "韩国人从2024年11月开始可以免签去中国。", "Hánguó rén cóng èr líng èr sì nián shíyī yuè kāishǐ kěyǐ miǎnqiān qù Zhōngguó.", "한국인은 2024년 11월부터 무비자로 중국에 갈 수 있게 됐어요."),
+    ]),
+    # hlj.gov.cn (opening report, Dec 16) and wlt.hlj.gov.cn (hours, ticket prices).
+    ("뉴스", "哈尔滨冰雪大世界 · 하얼빈 빙설대세계 개장", "새로 생긴 얼음 미끄럼틀은 몇 미터인가요?", "400미터", [
+        ("", "十二月十六日，哈尔滨冰雪大世界开园了。", "shí'èr yuè shíliù rì, Hā'ěrbīn Bīngxuě Dàshìjiè kāiyuán le.", "12월 16일, 하얼빈 빙설대세계가 문을 열었어요."),
+        ("", "今年是第二十八届。", "jīnnián shì dì èrshíbā jiè.", "올해로 28회째예요."),
+        ("", "园区面积有一百二十五万平方米，比以前都大。", "yuánqū miànjī yǒu yìbǎi èrshíwǔ wàn píngfāngmǐ, bǐ yǐqián dōu dà.", "면적은 125만 제곱미터로, 역대 가장 넓어요."),
+        ("", "一共用了四十万立方米的冰和雪。", "yígòng yòng le sìshí wàn lìfāngmǐ de bīng hé xuě.", "얼음과 눈을 모두 40만 세제곱미터 썼어요."),
+        ("", "今年新建了一条四百米长的冰滑梯。", "jīnnián xīn jiàn le yì tiáo sìbǎi mǐ cháng de bīng huátī.", "올해는 400미터 길이의 얼음 미끄럼틀을 새로 만들었어요."),
+        ("", "游客还可以滑冰、滑雪、走冰迷宫。", "yóukè hái kěyǐ huábīng, huáxuě, zǒu bīng mígōng.", "관광객은 스케이트와 스키를 타고, 얼음 미로도 걸을 수 있어요."),
+        ("", "成人票是三百二十八块。", "chéngrén piào shì sānbǎi èrshíbā kuài.", "어른 표는 328위안이에요."),
+        ("", "那里非常冷，一定要多穿衣服。", "nàli fēicháng lěng, yídìng yào duō chuān yīfu.", "그곳은 아주 추우니 옷을 꼭 많이 입으세요."),
+    ]),
+    # news.qq.com 20261226A04QM200 (Longjiang border inspection notice, Dec 24). The camper is not named.
+    ("뉴스", "零下三十六度的露营 · 영하 36도의 캠핑", "그 사람은 결국 어디에서 밤을 보냈나요?", "실내", [
+        ("", "十二月二十一日，一位广东游客在漠河北极村露营。", "shí'èr yuè èrshíyī rì, yí wèi Guǎngdōng yóukè zài Mòhé Běijí Cūn lùyíng.", "12월 21일, 광둥에서 온 한 관광객이 모허 북극촌에서 캠핑을 했어요."),
+        ("", "他在室外搭了帐篷，想在那里过夜。", "tā zài shìwài dā le zhàngpeng, xiǎng zài nàli guòyè.", "그는 야외에 텐트를 치고 거기서 밤을 보내려고 했어요."),
+        ("", "可是，那天最低气温是零下三十六度。", "kěshì, nà tiān zuì dī qìwēn shì língxià sānshíliù dù.", "하지만 그날 최저 기온은 영하 36도였어요."),
+        ("", "有人担心他，就报了警。", "yǒu rén dānxīn tā, jiù bào le jǐng.", "누군가 그를 걱정해서 경찰에 신고했어요."),
+        ("", "警察来了以后，劝他不要睡在外面。", "jǐngchá lái le yǐhòu, quàn tā bú yào shuì zài wàimiàn.", "경찰이 와서 밖에서 자지 말라고 설득했어요."),
+        ("", "最后，他回到室内过夜。", "zuìhòu, tā huí dào shìnèi guòyè.", "결국 그는 실내로 돌아와 밤을 보냈어요."),
+        ("", "警方提醒大家，太冷的时候露营很容易失温。", "jǐngfāng tíxǐng dàjiā, tài lěng de shíhou lùyíng hěn róngyì shīwēn.", "경찰은 너무 추울 때 캠핑하면 저체온증에 걸리기 쉽다고 당부했어요."),
+        ("", "冬天露营，安全最重要。", "dōngtiān lùyíng, ānquán zuì zhòngyào.", "겨울 캠핑은 안전이 가장 중요해요."),
+    ]),
+    # news.qq.com 20261126A0B0CH00 and caiwennews.com 1717614 (Nov 25-26): design approved, 223.7 km, 8 stations, 350 km/h, 2029.
+    ("뉴스", "上海到杭州的新高铁 · 상하이–항저우 새 고속철", "가장 빠르면 몇 분 걸리나요?", "약 40분", [
+        ("", "上海和杭州之间要建一条新高铁。", "Shànghǎi hé Hángzhōu zhījiān yào jiàn yì tiáo xīn gāotiě.", "상하이와 항저우 사이에 새 고속철을 지을 예정이에요."),
+        ("", "十一月下旬，新高铁的初步设计得到了批准。", "shíyī yuè xiàxún, xīn gāotiě de chūbù shèjì dédào le pīzhǔn.", "11월 하순, 새 고속철의 기본 설계가 승인을 받았어요."),
+        ("", "这条铁路大约二百二十四公里长。", "zhè tiáo tiělù dàyuē èrbǎi èrshísì gōnglǐ cháng.", "이 철도는 길이가 약 224킬로미터예요."),
+        ("", "一共有八个车站，其中三个是新车站。", "yígòng yǒu bā ge chēzhàn, qízhōng sān ge shì xīn chēzhàn.", "역은 모두 8개이고, 그중 3개가 새 역이에요."),
+        ("", "设计时速是三百五十公里。", "shèjì shísù shì sānbǎi wǔshí gōnglǐ.", "설계 속도는 시속 350킬로미터예요."),
+        ("", "从上海东站到杭州西站，最快大约四十分钟。", "cóng Shànghǎi Dōng Zhàn dào Hángzhōu Xī Zhàn, zuì kuài dàyuē sìshí fēnzhōng.", "상하이동역에서 항저우서역까지 가장 빠르면 40분쯤 걸려요."),
+        ("", "新高铁预计2029年开通。", "xīn gāotiě yùjì èr líng èr jiǔ nián kāitōng.", "새 고속철은 2029년에 개통할 예정이에요."),
+        ("", "以后去杭州会更方便。", "yǐhòu qù Hángzhōu huì gèng fāngbiàn.", "앞으로 항저우에 가기가 더 편해질 거예요."),
+    ]),
+    # Business dialogues: made up for practice, no real companies.
+    ("대화", "参观工厂 · 공장 방문", "샘플은 며칠이면 되나요?", "일주일", [
+        ("A", "欢迎来我们工厂！", "huānyíng lái wǒmen gōngchǎng!", "저희 공장에 오신 걸 환영해요!"),
+        ("B", "谢谢。我想看看露营椅。", "xièxie. wǒ xiǎng kànkan lùyíng yǐ.", "감사합니다. 캠핑 의자를 좀 보고 싶어요."),
+        ("A", "这是我们的新产品，又轻又结实。", "zhè shì wǒmen de xīn chǎnpǐn, yòu qīng yòu jiēshi.", "이건 저희 신제품인데, 가볍고 튼튼해요."),
+        ("B", "可以换别的颜色吗？", "kěyǐ huàn bié de yánsè ma?", "다른 색으로 바꿀 수 있나요?"),
+        ("A", "可以，有黑色、绿色和米色。", "kěyǐ, yǒu hēisè, lǜsè hé mǐsè.", "네, 검은색, 초록색, 베이지색이 있어요."),
+        ("B", "我想先看样品。要等多久？", "wǒ xiǎng xiān kàn yàngpǐn. yào děng duō jiǔ?", "먼저 샘플을 보고 싶어요. 얼마나 기다려야 하나요?"),
+        ("A", "一个星期就可以。", "yí ge xīngqī jiù kěyǐ.", "일주일이면 돼요."),
+        ("B", "太好了，那我先要两个。", "tài hǎo le, nà wǒ xiān yào liǎng ge.", "잘됐네요. 그럼 먼저 두 개 부탁해요."),
+    ]),
+    ("대화", "谈价格 · 가격 상의", "단가는 얼마로 정했나요?", "85위안", [
+        ("A", "这个帐篷灯，单价是多少？", "zhège zhàngpeng dēng, dānjià shì duōshao?", "이 텐트 조명은 단가가 얼마예요?"),
+        ("B", "一个九十五块。", "yí ge jiǔshíwǔ kuài.", "하나에 95위안이에요."),
+        ("A", "有点儿贵。多订的话，能便宜一点儿吗？", "yǒudiǎnr guì. duō dìng dehuà, néng piányi yìdiǎnr ma?", "조금 비싸네요. 많이 주문하면 좀 싸게 되나요?"),
+        ("B", "您想订多少个？", "nín xiǎng dìng duōshao ge?", "몇 개 주문하실 건가요?"),
+        ("A", "五百个。", "wǔbǎi ge.", "500개요."),
+        ("B", "那每个八十五块，怎么样？", "nà měi ge bāshíwǔ kuài, zěnmeyàng?", "그럼 하나에 85위안, 어떠세요?"),
+        ("A", "好的。什么时候可以交货？", "hǎo de. shénme shíhou kěyǐ jiāohuò?", "좋아요. 언제 납품할 수 있나요?"),
+        ("B", "付款以后三十天。", "fùkuǎn yǐhòu sānshí tiān.", "결제 후 30일이에요."),
+        ("A", "没问题。请把报价单发给我。", "méi wèntí. qǐng bǎ bàojiàdān fā gěi wǒ.", "문제없어요. 견적서를 보내 주세요."),
+    ]),
+    ("대화", "在展会上 · 박람회에서", "두 사람은 무엇으로 연락하기로 했나요?", "위챗", [
+        ("A", "您好，请随便看看。", "nín hǎo, qǐng suíbiàn kànkan.", "안녕하세요, 편하게 둘러보세요."),
+        ("B", "您好，我是从韩国来的。", "nín hǎo, wǒ shì cóng Hánguó lái de.", "안녕하세요, 저는 한국에서 왔어요."),
+        ("A", "您的中文说得真好！", "nín de Zhōngwén shuō de zhēn hǎo!", "중국어를 정말 잘하시네요!"),
+        ("B", "哪里哪里，我还在学习。", "nǎli nǎli, wǒ hái zài xuéxí.", "아니에요, 아직 배우는 중이에요."),
+        ("B", "我在做一个露营频道，可以拍视频吗？", "wǒ zài zuò yí ge lùyíng píndào, kěyǐ pāi shìpín ma?", "캠핑 채널을 운영하는데, 영상을 찍어도 될까요?"),
+        ("A", "当然可以！这是我的名片。", "dāngrán kěyǐ! zhè shì wǒ de míngpiàn.", "그럼요! 제 명함이에요."),
+        ("B", "谢谢。可以加您的微信吗？", "xièxie. kěyǐ jiā nín de Wēixìn ma?", "감사합니다. 위챗 추가해도 될까요?"),
+        ("A", "好的，我扫您。", "hǎo de, wǒ sǎo nín.", "네, 제가 스캔할게요."),
+        ("B", "我回韩国以后联系您。", "wǒ huí Hánguó yǐhòu liánxì nín.", "한국에 돌아가서 연락드릴게요."),
+    ]),
     ("대화", "在咖啡店 · 카페에서", "손님은 어떤 크기를 골랐나요?", "큰 컵", [
         ("A", "你好，我要一杯冰美式。", "nǐ hǎo, wǒ yào yì bēi bīng měishì.", "안녕하세요, 아이스 아메리카노 한 잔 주세요."),
         ("B", "要大杯还是中杯？", "yào dà bēi háishi zhōng bēi?", "큰 컵으로 드릴까요, 중간 컵으로 드릴까요?"),

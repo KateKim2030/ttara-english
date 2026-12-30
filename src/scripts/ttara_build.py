@@ -87,7 +87,7 @@ document.documentElement.classList?.toggle("zh", ZH);
 $("en").lang = LANG_ATTR; $("ltitle").lang = LANG_ATTR;
 $("langEn").setAttribute("aria-pressed", String(!ZH));
 $("langZh").setAttribute("aria-pressed", String(ZH));
-if (ZH) $("lnote").textContent = "중국어 문장은 이 앱을 위해 새로 썼어요. 휴대폰에 중국어 음성(TTS)이 있어야 소리가 나요.";
+if (ZH) $("lnote").textContent = "중국어 글은 이 앱을 위해 새로 썼고, '뉴스'는 실제 소식을 바탕으로 했어요. 휴대폰에 중국어 음성(TTS)이 있어야 소리가 나요.";
 function setLang(lang) {{
   const was = state.lang === "zh" ? "zh" : "en";
   if (lang === was) return;
@@ -100,7 +100,7 @@ function setLang(lang) {{
 $("langEn").addEventListener("click", () => setLang("en"));
 $("langZh").addEventListener("click", () => setLang("zh"));"""
 reset = (f"\n// New material sits at the front; send everyone back to item 1 once when it arrives.\nconst CONTENT = {C.CONTENT_VERSION};\n"
-         "if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; state.content = CONTENT; }")
+         "if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; delete state.pos_en; delete state.pos_zh; state.content = CONTENT; }")
 show_pressed = lambda box: f'\n  $("{box}").querySelector?.(\'[aria-pressed="true"]\')?.scrollIntoView?.({{ block: "nearest", inline: "nearest" }});'  # noqa: E731
 
 # Longer made-up news: extra lines go at the end of each item in the original list.
