@@ -9,7 +9,7 @@ base = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 
-NAME, SHORT = "따라말하기 영어", "따라말하기"
+NAME, SHORT = "경가 글로벌", "경가 글로벌"
 INK, PAPER, YELLOW = "#17130f", "#ece6dc", "#ffce3a"
 
 page = (base / "ttara.html").read_text(encoding="utf-8")
