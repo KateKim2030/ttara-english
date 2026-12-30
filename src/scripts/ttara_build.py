@@ -44,6 +44,7 @@ last_daily = [l for l in script.split("\n") if l.startswith('  ["일상"')][-1]
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import ttara_content as C  # noqa: E402
+import ttara_ja as J  # noqa: E402
 import ttara_zh as Z  # noqa: E402
 
 js = lambda v: json.dumps(v, ensure_ascii=False)  # noqa: E731
@@ -64,43 +65,59 @@ def listen_js(item):
 
 new_listens = "".join(listen_js(item) for item in C.NEW_LISTENS)
 
-zh_rows = "".join(f"\n  {{ cat: {js(cat)}, en: {js(zh)}, py: {js(py)}, ko: {js(ko)} }}," for cat, zh, py, ko in Z.ZH_SENTENCES)
-zh_items = ""
-for cat, title, q, a, lines in Z.ZH_LISTENS:
-    assert cat in Z.ZH_LCATS, cat
-    rows = "".join(f"\n    [{js(who)}, {js(zh)}, {js(ko)}, {js(py)}]," for who, zh, py, ko in lines)
-    zh_items += f"\n  {{ cat: {js(cat)}, title: {js(title)}, q: {js(q)}, a: {js(a)}, lines: [{rows}\n  ] }},"
-for cat, *_ in Z.ZH_SENTENCES:
-    assert cat in Z.ZH_CATS, cat
-zh_setup = f"""
-const ZH = state.lang === "zh";
-const LANG_ATTR = ZH ? "zh-CN" : "en";
-const VOICE_RE = ZH ? /^(zh[-_](CN|Hans)|cmn)/i : /^en[-_]US/i;
-const ZH_SENTENCES = [{zh_rows}
-];
-const ZH_CATS = {js(Z.ZH_CATS)};
-const ZH_LISTENS = [{zh_items}
-];
-const ZH_LCATS = {js(Z.ZH_LCATS)};
-if (ZH) {{ SENTENCES = ZH_SENTENCES; CATS = ZH_CATS; }}
-document.documentElement.classList?.toggle("zh", ZH);
+
+
+def language_js(prefix, cats, lcats, sentences, listens, reading):
+    """The four lists (sentences, their topics, listening, its topics) of one extra language as JS constants."""
+    rows = items = ""
+    for cat, text, read, ko in sentences:
+        assert cat in cats, cat
+        rows += f"\n  {{ cat: {js(cat)}, en: {js(text)}, py: {js(reading(text, read))}, ko: {js(ko)} }},"
+    for cat, title, q, a, lines in listens:
+        assert cat in lcats, cat
+        body = "".join(f"\n    [{js(who)}, {js(text)}, {js(ko)}, {js(reading(text, read))}]," for who, text, read, ko in lines)
+        items += f"\n  {{ cat: {js(cat)}, title: {js(title)}, q: {js(q)}, a: {js(a)}, lines: [{body}\n  ] }},"
+    return (f"const {prefix}_SENTENCES = [{rows}\n];\nconst {prefix}_CATS = {js(cats)};\n"
+            f"const {prefix}_LISTENS = [{items}\n];\nconst {prefix}_LCATS = {js(lcats)};\n")
+
+
+zh_lists = language_js("ZH", Z.ZH_CATS, Z.ZH_LCATS, Z.ZH_SENTENCES, Z.ZH_LISTENS, lambda text, read: read)
+ja_lists = language_js("JA", J.JA_CATS, J.JA_LCATS, J.JA_SENTENCES, J.JA_LISTENS,
+                       J.reading)
+lang_setup = f"""
+{zh_lists}{ja_lists}
+// Everything that differs by language. English uses the lists above; the choice is saved and the page reloads with it.
+const VOICE_HELP = (name, pack) => name + " 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진에 " + pack + " 음성을 내려받아 주세요.";
+const LANG_NOTE = (name) => name + " 글은 이 앱을 위해 새로 썼고, '뉴스'는 실제 소식을 바탕으로 했어요. 휴대폰에 " + name + " 음성(TTS)이 있어야 소리가 나요.";
+const LANGS = {{
+  en: {{ button: "langEn", tag: "en-US", voice: /^en[-_]US/i, error: "영어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진과 영어 음성이 켜져 있는지 확인해 주세요." }},
+  zh: {{ button: "langZh", tag: "zh-CN", voice: /^(zh[-_](CN|Hans)|cmn)/i, error: VOICE_HELP("중국어", "중국어(중국 본토)"), note: LANG_NOTE("중국어"),
+    sentences: ZH_SENTENCES, cats: ZH_CATS, listens: ZH_LISTENS, lcats: ZH_LCATS }},
+  ja: {{ button: "langJa", tag: "ja-JP", voice: /^ja/i, error: VOICE_HELP("일본어", "일본어"), note: LANG_NOTE("일본어"),
+    sentences: JA_SENTENCES, cats: JA_CATS, listens: JA_LISTENS, lcats: JA_LCATS }},
+}};
+const LANG = LANGS[state.lang] ? state.lang : "en";
+const L = LANGS[LANG];
+const NO_SPACES = LANG !== "en"; // Chinese and Japanese are lit up one character at a time.
+const LANG_ATTR = LANG === "en" ? "en" : L.tag;
+if (L.sentences) {{ SENTENCES = L.sentences; CATS = L.cats; }}
+if (LANG !== "en") document.documentElement.classList?.toggle(LANG, true);
 $("en").lang = LANG_ATTR; $("ltitle").lang = LANG_ATTR;
-$("langEn").setAttribute("aria-pressed", String(!ZH));
-$("langZh").setAttribute("aria-pressed", String(ZH));
-if (ZH) $("lnote").textContent = "중국어 글은 이 앱을 위해 새로 썼고, '뉴스'는 실제 소식을 바탕으로 했어요. 휴대폰에 중국어 음성(TTS)이 있어야 소리가 나요.";
+if (L.note) $("lnote").textContent = L.note;
+for (const [code, l] of Object.entries(LANGS)) {{
+  $(l.button).setAttribute("aria-pressed", String(code === LANG));
+  $(l.button).addEventListener("click", () => setLang(code));
+}}
 function setLang(lang) {{
-  const was = state.lang === "zh" ? "zh" : "en";
-  if (lang === was) return;
+  if (lang === LANG) return;
   stop();
-  state["pos_" + was] = {{ cat: state.cat, index: state.index, lCat: state.lCat, lIndex: state.lIndex }};
+  state["pos_" + LANG] = {{ cat: state.cat, index: state.index, lCat: state.lCat, lIndex: state.lIndex }};
   Object.assign(state, state["pos_" + lang] || {{ cat: "전체", index: 0, lCat: "전체", lIndex: 0 }}, {{ lang }});
   save();
   location.reload();
-}}
-$("langEn").addEventListener("click", () => setLang("en"));
-$("langZh").addEventListener("click", () => setLang("zh"));"""
+}}"""
 reset = (f"\n// New material sits at the front; send everyone back to item 1 once when it arrives.\nconst CONTENT = {C.CONTENT_VERSION};\n"
-         "if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; delete state.pos_en; delete state.pos_zh; state.content = CONTENT; }")
+         "if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; for (const code in LANGS) delete state['pos_' + code]; state.content = CONTENT; }")
 show_pressed = lambda box: f'\n  $("{box}").querySelector?.(\'[aria-pressed="true"]\')?.scrollIntoView?.({{ block: "nearest", inline: "nearest" }});'  # noqa: E731
 
 # Longer made-up news: extra lines go at the end of each item in the original list.
@@ -152,17 +169,17 @@ PATCHES = [
     ("const LISTENS = [", "let LISTENS = [" + new_listens),
     ('const CATS = ["전체", "일상", "캠핑", "편집", "유튜브"];', f"let CATS = {js(C.CATS)};"),
     ('const LCATS = ["전체", "뉴스", "연설", "대화"];', f"let LCATS = {js(C.LCATS)};"),
-    # 中文: same app, Chinese lists and voice. The choice is saved and the page reloads with it.
+    # 中文 and 日本語: same app, their own lists and voice.
     ('try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}',
-     'try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}' + zh_setup),
-    ('if (!LCATS.includes(state.lCat)) state.lCat = "전체";', 'if (ZH) { LISTENS = ZH_LISTENS; LCATS = ZH_LCATS; }\nif (!LCATS.includes(state.lCat)) state.lCat = "전체";'),
-    ("  const voices = synth.getVoices().filter((v) => /^en[-_]US/i.test(v.lang));", "  const voices = synth.getVoices().filter((v) => VOICE_RE.test(v.lang));"),
-    ("synth.getVoices().find((v) => /^en[-_]US/i.test(v.lang) && v !== englishVoice)", "synth.getVoices().find((v) => VOICE_RE.test(v.lang) && v !== englishVoice)"),
-    ('    u.lang = "en-US";', '    u.lang = ZH ? "zh-CN" : "en-US";'),
+     'try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}' + lang_setup),
+    ('if (!LCATS.includes(state.lCat)) state.lCat = "전체";', 'if (L.listens) { LISTENS = L.listens; LCATS = L.lcats; }\nif (!LCATS.includes(state.lCat)) state.lCat = "전체";'),
+    ("  const voices = synth.getVoices().filter((v) => /^en[-_]US/i.test(v.lang));", "  const voices = synth.getVoices().filter((v) => L.voice.test(v.lang));"),
+    ("synth.getVoices().find((v) => /^en[-_]US/i.test(v.lang) && v !== englishVoice)", "synth.getVoices().find((v) => L.voice.test(v.lang) && v !== englishVoice)"),
+    ('    u.lang = "en-US";', '    u.lang = L.tag;'),
     ("function estimate(text) { return (text.split(/\\s+/).length * 380 + 500) / rate(); }",
-     "function estimate(text) { return ((ZH ? text.length * 260 : text.split(/\\s+/).length * 380) + 500) / rate(); }"),
+     "function estimate(text) { return ((NO_SPACES ? text.length * 260 : text.split(/\\s+/).length * 380) + 500) / rate(); }"),
     ('showError("영어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진과 영어 음성이 켜져 있는지 확인해 주세요.");',
-     'showError(ZH ? "중국어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진에 중국어(중국 본토) 음성을 내려받아 주세요." : "영어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진과 영어 음성이 켜져 있는지 확인해 주세요.");'),
+     'showError(L.error);'),
     ('  $("ko").textContent = s.ko;', '  $("ko").textContent = s.ko;\n  $("py").textContent = s.py || ""; $("py").hidden = !s.py;'),
     ("  s.lines.forEach(([who, en, ko], i) => {", "  s.lines.forEach(([who, en, ko, py], i) => {"),
     ('eng.className = "line-en"; eng.lang = "en";', 'eng.className = "line-en"; eng.lang = LANG_ATTR;'),

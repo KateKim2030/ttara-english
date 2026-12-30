@@ -121,6 +121,8 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 .lang { min-height: 28px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; font-weight: 800; font-size: 12px; }
 .lang[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .zh .en, .zh .line-en, .zh .ltitle { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+.ja .en, .ja .line-en, .ja .ltitle { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; letter-spacing: 0; }
+.ja .py, .ja .line-py { white-space: pre-line; line-height: 1.45; }
 .py { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: var(--purple); }
 .line-py { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--purple); }
 .line-ko { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--soft); }
@@ -143,6 +145,7 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
   <div class="langs" role="group" aria-label="언어">
     <button class="lang" id="langEn" type="button" lang="en">English</button>
     <button class="lang" id="langZh" type="button" lang="zh-CN">中文</button>
+    <button class="lang" id="langJa" type="button" lang="ja">日本語</button>
   </div>
   <div class="modes" role="group" aria-label="연습 종류">
     <button class="mode" id="modeListen" type="button" lang="en">Listening</button>
@@ -469,6 +472,31 @@ const SCENES = {
     <path d="M-10 116h280c52 0 92 24 106 48q2 8-8 8H-10z" fill="#fffdf7" ${S_INK}/><path d="M282 124c26 4 48 14 62 26h-54q-8 0-8-8z" fill="#17233f" ${S_INK}/>
     <g fill="#5cc8f2" ${S_INK}><rect x="14" y="128" width="36" height="16" rx="4"/><rect x="64" y="128" width="36" height="16" rx="4"/><rect x="114" y="128" width="36" height="16" rx="4"/><rect x="164" y="128" width="36" height="16" rx="4"/><rect x="214" y="128" width="36" height="16" rx="4"/></g>
     <path d="M-10 156h380" stroke="#ff5c5c" stroke-width="6"/><path d="M-6 180h412" stroke="#17130f" stroke-width="5"/>`) },
+  j_kanji: { paper: "#fbe9dc", art: () => svg("#e2574c", `
+    <circle cx="200" cy="84" r="118" fill="#ff8a5c" opacity=".6"/>
+    <rect x="142" y="10" width="116" height="136" rx="3" fill="#fffdf7" ${S_INK}/><text x="200" y="112" text-anchor="middle" font-family="Yu Mincho, Hiragino Mincho ProN, Noto Serif JP, serif" font-weight="900" font-size="92" fill="#17130f">嵐</text>
+    <path d="M-6 100l50-30 50 30zM10 100h68v64H10z" fill="#7a4221" ${S_INK}/><path d="M28 164v-40h32v40" fill="#ffce3a" ${S_INK}/>
+    <rect x="-6" y="160" width="412" height="36" fill="#5a2f1a" ${S_INK}/>
+    ${camper(318, "#17130f", "#f1c6a2", "hair", "#d6d0c8", .82)}<path d="M282 146l-24-40" stroke="#c9a06a" stroke-width="9" stroke-linecap="round"/><path d="M262 112l-13-20 18 9z" fill="#17130f" ${S_INK}/>`) },
+  j_visit: { paper: "#fdeaf0", art: () => svg("#8fd0f0", `
+    <circle cx="340" cy="44" r="22" fill="#ff5c5c" ${S_INK}/>
+    <g transform="translate(110 48) rotate(-8) scale(1.1)"><path d="M-42-8-58-32h17l18 24z" fill="#ff5c8a" ${S_INK}/><rect x="-54" y="-13" width="110" height="26" rx="13" fill="#fffdf7" ${S_INK}/><path d="M-8 5-34 38h20L24 5z" fill="#ffce3a" ${S_INK}/></g>
+    <path d="M206 168V88M294 168V88" stroke="#141414" stroke-width="18"/><path d="M206 168V88M294 168V88" stroke="#ff5c5c" stroke-width="12"/><path d="M182 76q68 14 136 0l4 16q-72 14-144 0z" fill="#ff5c5c" ${S_INK}/><rect x="196" y="106" width="108" height="11" fill="#ff5c5c" ${S_INK}/>
+    <rect x="-6" y="164" width="412" height="32" fill="#7cc76f" ${S_INK}/>
+    ${camper(76, "#7b5cff", "#f1c6a2", "bucket", "#ffce3a", .56)}${camper(146, "#ff8a5c", "#e7b48c", "bun", "#17130f", .56)}
+    <text x="250" y="146" ${BIG_TEXT} font-size="18">1000万</text>`) },
+  j_fuji: { paper: "#e4eaf6", art: () => svg("#ffb98a", `
+    <circle cx="60" cy="44" r="20" fill="#fff3c4" ${S_INK}/>
+    <path d="M40 160L170 34q30-14 60 0l130 126z" fill="#5470b8" ${S_INK}/><path d="M122 80l48-46q30-14 60 0l48 46-22-4-18 18-22-16-18 18-20-18-20 14z" fill="#fffdf7" ${S_INK}/>
+    <path d="M-10 146q210-22 420 0v50H-10z" fill="#c9b26a" ${S_INK}/>
+    <path d="M96 170l40-50 40 50z" fill="#ff5c5c" ${S_INK}/><path d="M136 128l-12 42h24z" fill="#7a2430" ${S_INK}/><path d="M200 172l34-42 34 42z" fill="#2f8f7a" ${S_INK}/><path d="M234 138l-10 34h20z" fill="#17463c" ${S_INK}/>
+    ${camper(46, "#2b62f6", "#f1c6a2", "beanie", "#ff5c8a", .54)}
+    <g transform="translate(304 170)"><path class="flame" d="M0-42c16 16 20 26 12 38H-12C-20-16-14-26 0-42z" fill="#ff7a2b" ${S_INK}/></g>`) },
+  j_word: { paper: "#e6f0fb", art: () => svg("#5b8def", `
+    <rect x="-6" y="150" width="412" height="46" fill="#e3f4ff" ${S_INK}/><path d="M20 176q60-14 120 0M250 182q60-12 130 0" fill="none" stroke="#9fc7e8" stroke-width="4" stroke-linecap="round"/>
+    ${camper(150, "#ff5c8a", "#f1c6a2", "bun", "#4a2c17", .76)}${camper(250, "#17233f", "#f1c6a2", "hair", "#17130f", .76)}
+    <path d="M194 156l6 14 6-14" fill="none" stroke="#ff5c5c" stroke-width="6" stroke-linejoin="round"/><circle cx="200" cy="176" r="13" fill="#ffce3a" ${S_INK}/>
+    ${bubble(66, 48, "No.1", "#ffce3a")}<g class="twinkle">${burst(336, 50, 20, 8, 5, "#ffce3a")}${burst(376, 104, 11, 5, 5, "#fffdf7")}${burst(20, 118, 11, 5, 5, "#fffdf7")}</g>`) },
 
   // One picture per news item, so the eight news stories don't all share the anchor desk.
   d_sunshine: { paper: "#fbe8d6", art: () => svg("#e8875a", `
@@ -610,6 +638,8 @@ const REPEAT_SCENE = { 비즈니스: "biz", 가족: "family", 리액션: "react"
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
+  "今年の漢字は「嵐」": "j_kanji", "韓国から1000万人": "j_visit", "富士山の冬キャンプ": "j_fuji", "今年の流行語": "j_word",
+  "ホテルで": "travel", "道を聞く": "travel", "キャンプ場で": "camp", "展示会で": "biz",
   "First Meeting with a Brand": "biz", "Talking About the Deal": "biz", "At a Trade Show Booth": "biz", "A Video Call with the Team": "biz",
   "参观工厂": "biz", "谈价格": "biz", "在展会上": "biz",
   "免签延长了": "z_visa", "哈尔滨冰雪大世界": "z_ice", "零下三十六度的露营": "z_camp", "上海到杭州的新高铁": "z_train",
@@ -652,8 +682,8 @@ function paintWords(text) {
   const box = $("en");
   box.replaceChildren();
   // Chinese has no spaces, so each character is its own highlight step.
-  const gap = ZH ? "" : " ";
-  wordSpans = (ZH ? Array.from(text) : text.split(" ")).map((w) => {
+  const gap = NO_SPACES ? "" : " ";
+  wordSpans = (NO_SPACES ? Array.from(text) : text.split(" ")).map((w) => {
     const s = document.createElement("span");
     s.className = "w";
     s.textContent = w + gap;
@@ -682,9 +712,6 @@ async function sweep(len, ms, id, over) {
 
 let state = { cat: "전체", index: 0, slow: true, veiled: false, mode: "listen", lCat: "전체", lIndex: 0 };
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
-const ZH = state.lang === "zh";
-const LANG_ATTR = ZH ? "zh-CN" : "en";
-const VOICE_RE = ZH ? /^(zh[-_](CN|Hans)|cmn)/i : /^en[-_]US/i;
 const ZH_SENTENCES = [
   { cat: "비즈니스", en: "这是我的名片。", py: "zhè shì wǒ de míngpiàn.", ko: "제 명함입니다." },
   { cat: "비즈니스", en: "很高兴跟您合作。", py: "hěn gāoxìng gēn nín hézuò.", ko: "함께 일하게 되어 기뻐요." },
@@ -903,27 +930,206 @@ const ZH_LISTENS = [
   ] },
 ];
 const ZH_LCATS = ["전체", "뉴스", "대화", "이야기"];
-if (ZH) { SENTENCES = ZH_SENTENCES; CATS = ZH_CATS; }
-document.documentElement.classList?.toggle("zh", ZH);
+const JA_SENTENCES = [
+  { cat: "인사", en: "はじめまして。", py: "하지메마시테.", ko: "처음 뵙겠습니다." },
+  { cat: "인사", en: "よろしくお願いします。", py: "よろしく おねがいします。\n요로시쿠 오네가이시마스.", ko: "잘 부탁드립니다." },
+  { cat: "인사", en: "私は韓国人です。", py: "わたしは かんこくじんです。\n와타시와 캉코쿠진데스.", ko: "저는 한국 사람이에요." },
+  { cat: "인사", en: "日本語を少し話せます。", py: "にほんごを すこし はなせます。\n니홍고오 스코시 하나세마스.", ko: "일본어를 조금 할 줄 알아요." },
+  { cat: "인사", en: "もう一度お願いします。", py: "もう いちど おねがいします。\n모- 이치도 오네가이시마스.", ko: "다시 한번 말해 주세요." },
+  { cat: "인사", en: "ゆっくり話してください。", py: "ゆっくり はなして ください。\n윳쿠리 하나시테 쿠다사이.", ko: "천천히 말해 주세요." },
+  { cat: "인사", en: "ありがとうございます。", py: "아리가토- 고자이마스.", ko: "감사합니다." },
+  { cat: "인사", en: "すみません。", py: "스미마센.", ko: "실례합니다. / 죄송합니다." },
+  { cat: "인사", en: "大丈夫です。", py: "だいじょうぶです。\n다이조-부데스.", ko: "괜찮아요." },
+  { cat: "인사", en: "また会いましょう。", py: "また あいましょう。\n마타 아이마쇼-.", ko: "또 만나요." },
+  { cat: "일상", en: "いい天気ですね。", py: "いい てんきですね。\n이- 텡키데스네.", ko: "날씨가 좋네요." },
+  { cat: "일상", en: "ご飯を食べましたか？", py: "ごはんを たべましたか？\n고한오 타베마시타카?", ko: "밥 먹었어요?" },
+  { cat: "일상", en: "今、何時ですか？", py: "いま、なんじですか？\n이마, 난지데스카?", ko: "지금 몇 시예요?" },
+  { cat: "일상", en: "何をしていますか？", py: "なにを して いますか？\n나니오 시테 이마스카?", ko: "뭐 하고 있어요?" },
+  { cat: "일상", en: "動画を撮っています。", py: "どうがを とって います。\n도-가오 톳테 이마스.", ko: "영상을 찍고 있어요." },
+  { cat: "일상", en: "ちょっと疲れました。", py: "ちょっと つかれました。\n촛토 츠카레마시타.", ko: "조금 피곤해요." },
+  { cat: "일상", en: "一緒に行きましょう。", py: "いっしょに いきましょう。\n잇쇼니 이키마쇼-.", ko: "같이 가요." },
+  { cat: "일상", en: "ちょっと待ってください。", py: "ちょっと まって ください。\n촛토 맛테 쿠다사이.", ko: "잠깐만 기다려 주세요." },
+  { cat: "일상", en: "本当ですか？", py: "ほんとうですか？\n혼토-데스카?", ko: "정말이에요?" },
+  { cat: "식당", en: "メニューをください。", py: "めにゅーを ください。\n메뉴-오 쿠다사이.", ko: "메뉴판 주세요." },
+  { cat: "식당", en: "おすすめは何ですか？", py: "おすすめは なんですか？\n오스스메와 난데스카?", ko: "추천 메뉴가 뭐예요?" },
+  { cat: "식당", en: "これを一つください。", py: "これを ひとつ ください。\n코레오 히토츠 쿠다사이.", ko: "이거 하나 주세요." },
+  { cat: "식당", en: "生ビールを二つお願いします。", py: "なまびーるを ふたつ おねがいします。\n나마비-루오 후타츠 오네가이시마스.", ko: "생맥주 두 잔 부탁해요." },
+  { cat: "식당", en: "お水をもらえますか？", py: "おみずを もらえますか？\n오미즈오 모라에마스카?", ko: "물 좀 주시겠어요?" },
+  { cat: "식당", en: "辛くないですか？", py: "からくないですか？\n카라쿠나이데스카?", ko: "맵지 않아요?" },
+  { cat: "식당", en: "とてもおいしいです！", py: "토테모 오이시-데스!", ko: "정말 맛있어요!" },
+  { cat: "식당", en: "持ち帰りできますか？", py: "もちかえり できますか？\n모치카에리 데키마스카?", ko: "포장 되나요?" },
+  { cat: "식당", en: "お会計をお願いします。", py: "おかいけいを おねがいします。\n오카이케-오 오네가이시마스.", ko: "계산해 주세요." },
+  { cat: "쇼핑", en: "これはいくらですか？", py: "코레와 이쿠라데스카?", ko: "이거 얼마예요?" },
+  { cat: "쇼핑", en: "ちょっと高いですね。", py: "ちょっと たかいですね。\n촛토 타카이데스네.", ko: "조금 비싸네요." },
+  { cat: "쇼핑", en: "もっと小さいサイズはありますか？", py: "もっと ちいさい さいずは ありますか？\n못토 치-사이 사이즈와 아리마스카?", ko: "더 작은 사이즈 있나요?" },
+  { cat: "쇼핑", en: "着てみてもいいですか？", py: "きて みても いいですか？\n키테 미테모 이-데스카?", ko: "입어 봐도 돼요?" },
+  { cat: "쇼핑", en: "これにします。", py: "코레니 시마스.", ko: "이걸로 할게요." },
+  { cat: "쇼핑", en: "カードで払えますか？", py: "かーどで はらえますか？\n카-도데 하라에마스카?", ko: "카드로 낼 수 있나요?" },
+  { cat: "쇼핑", en: "免税できますか？", py: "めんぜい できますか？\n멘제- 데키마스카?", ko: "면세 되나요?" },
+  { cat: "쇼핑", en: "袋はいりません。", py: "ふくろは いりません。\n후쿠로와 이리마센.", ko: "봉투는 필요 없어요." },
+  { cat: "여행", en: "駅はどこですか？", py: "えきは どこですか？\n에키와 도코데스카?", ko: "역이 어디예요?" },
+  { cat: "여행", en: "トイレはどこですか？", py: "といれは どこですか？\n토이레와 도코데스카?", ko: "화장실이 어디예요?" },
+  { cat: "여행", en: "歩いて何分ですか？", py: "あるいて なんぷんですか？\n아루이테 남푼데스카?", ko: "걸어서 몇 분이에요?" },
+  { cat: "여행", en: "この電車は京都に行きますか？", py: "この でんしゃは きょうとに いきますか？\n코노 덴샤와 쿄-토니 이키마스카?", ko: "이 전철 교토에 가나요?" },
+  { cat: "여행", en: "ここまでお願いします。", py: "ここまで おねがいします。\n코코마데 오네가이시마스.", ko: "여기까지 가 주세요." },
+  { cat: "여행", en: "予約したキムです。", py: "よやくした きむです。\n요야쿠시타 키무데스.", ko: "예약한 김입니다." },
+  { cat: "여행", en: "荷物を預けてもいいですか？", py: "にもつを あずけても いいですか？\n니모츠오 아즈케테모 이-데스카?", ko: "짐을 맡겨도 될까요?" },
+  { cat: "여행", en: "写真を撮ってもらえますか？", py: "しゃしんを とって もらえますか？\n샤신오 톳테 모라에마스카?", ko: "사진 좀 찍어 주시겠어요?" },
+  { cat: "여행", en: "道に迷いました。", py: "みちに まよいました。\n미치니 마요이마시타.", ko: "길을 잃었어요." },
+  { cat: "여행", en: "薬局はどこにありますか？", py: "やっきょくは どこに ありますか？\n얏쿄쿠와 도코니 아리마스카?", ko: "약국이 어디에 있어요?" },
+  { cat: "캠핑", en: "キャンプが大好きです。", py: "きゃんぷが だいすきです。\n캼푸가 다이스키데스.", ko: "캠핑을 정말 좋아해요." },
+  { cat: "캠핑", en: "ここにテントを張ってもいいですか？", py: "ここに てんとを はっても いいですか？\n코코니 텐토오 핫테모 이-데스카?", ko: "여기에 텐트를 쳐도 돼요?" },
+  { cat: "캠핑", en: "焚き火はできますか？", py: "たきびは できますか？\n타키비와 데키마스카?", ko: "모닥불 피울 수 있나요?" },
+  { cat: "캠핑", en: "薪はどこで買えますか？", py: "まきは どこで かえますか？\n마키와 도코데 카에마스카?", ko: "장작은 어디서 살 수 있어요?" },
+  { cat: "캠핑", en: "お湯は出ますか？", py: "おゆは でますか？\n오유와 데마스카?", ko: "따뜻한 물이 나오나요?" },
+  { cat: "캠핑", en: "コーヒーをいれましょう。", py: "こーひーを いれましょう。\n코-히-오 이레마쇼-.", ko: "커피를 내려요." },
+  { cat: "캠핑", en: "星がきれいですね。", py: "ほしが きれいですね。\n호시가 키레-데스네.", ko: "별이 예쁘네요." },
+  { cat: "캠핑", en: "夜は寒いですよ。", py: "よるは さむいですよ。\n요루와 사무이데스요.", ko: "밤에는 추워요." },
+  { cat: "비즈니스", en: "名刺をどうぞ。", py: "めいしを どうぞ。\n메-시오 도-조.", ko: "제 명함입니다." },
+  { cat: "비즈니스", en: "キャンプの動画を作っています。", py: "きゃんぷの どうがを つくって います。\n캼푸노 도-가오 츠쿳테 이마스.", ko: "캠핑 영상을 만들고 있어요." },
+  { cat: "비즈니스", en: "お会いできてうれしいです。", py: "おあい できて うれしいです。\n오아이 데키테 우레시-데스.", ko: "만나 뵙게 되어 기뻐요." },
+  { cat: "비즈니스", en: "この商品について教えてください。", py: "この しょうひんに ついて おしえて ください。\n코노 쇼-힌니 츠이테 오시에테 쿠다사이.", ko: "이 상품에 대해 알려 주세요." },
+  { cat: "비즈니스", en: "サンプルを送っていただけますか？", py: "さんぷるを おくって いただけますか？\n삼푸루오 오쿳테 이타다케마스카?", ko: "샘플을 보내 주실 수 있나요?" },
+  { cat: "비즈니스", en: "見積もりをお願いします。", py: "みつもりを おねがいします。\n미츠모리오 오네가이시마스.", ko: "견적을 부탁드립니다." },
+  { cat: "비즈니스", en: "納期はいつですか？", py: "のうきは いつですか？\n노-키와 이츠데스카?", ko: "납기가 언제예요?" },
+  { cat: "비즈니스", en: "メールで送ります。", py: "めーるで おくります。\n메-루데 오쿠리마스.", ko: "이메일로 보낼게요." },
+  { cat: "비즈니스", en: "確認して、またご連絡します。", py: "かくにんして、また ごれんらくします。\n카쿠닌시테, 마타 고렌라쿠시마스.", ko: "확인하고 다시 연락드릴게요." },
+  { cat: "비즈니스", en: "お疲れ様でした。", py: "おつかれさまでした。\n오츠카레사마데시타.", ko: "수고하셨습니다." },
+];
+const JA_CATS = ["전체", "인사", "일상", "식당", "쇼핑", "여행", "캠핑", "비즈니스"];
+const JA_LISTENS = [
+  { cat: "뉴스", title: "今年の漢字は「嵐」 · 올해의 한자", q: "올해의 한자는 어디에서 발표됐나요?", a: "교토 기요미즈데라", lines: [
+    ["", "2026年の「今年の漢字」は「嵐」です。", "2026년 '올해의 한자'는 '폭풍 람(嵐)'이에요.", "にせんにじゅうろくねんの 「ことしの かんじ」は 「あらし」です。\n니센니주-로쿠넨노 '코토시노 칸지'와 '아라시'데스."],
+    ["", "12月14日、京都の清水寺で発表されました。", "12월 14일, 교토 기요미즈데라에서 발표됐어요.", "じゅうにがつ じゅうよっか、きょうとの きよみずでらで はっぴょうされました。\n주-니가츠 주-욧카, 쿄-토노 키요미즈데라데 핫표-사레마시타."],
+    ["", "お寺のお坊さんが、和紙に大きく書きました。", "절의 스님이 일본 종이에 크게 썼어요.", "おてらの おぼうさんが、わしに おおきく かきました。\n오테라노 오보-상가, 와시니 오-키쿠 카키마시타."],
+    ["", "「嵐」は約4万5千票で1位でした。", "'嵐'는 약 4만 5천 표로 1위였어요.", "「あらし」は やく よんまん ごせんひょうで いちいでした。\n'아라시'와 야쿠 욤만 고센효-데 이치이데시타."],
+    ["", "今年、人気グループの「嵐」が活動を終えました。", "올해 인기 그룹 '아라시'가 활동을 마쳤어요.", "ことし、にんき ぐるーぷの 「あらし」が かつどうを おえました。\n코토시, 닝키 구루-푸노 '아라시'가 카츠도-오 오에마시타."],
+    ["", "台風や大雨の被害もありました。", "태풍과 큰비 피해도 있었어요.", "たいふうや おおあめの ひがいも ありました。\n타이후-야 오-아메노 히가이모 아리마시타."],
+    ["", "あなたの「今年の漢字」は何ですか？", "당신의 '올해의 한자'는 무엇인가요?", "あなたの 「ことしの かんじ」は なんですか？\n아나타노 '코토시노 칸지'와 난데스카?"],
+  ] },
+  { cat: "뉴스", title: "韓国から1000万人 · 일본에 간 한국인 1천만 명", q: "올해 일본에 간 한국인은 몇 명을 넘었나요?", a: "1천만 명", lines: [
+    ["", "12月16日、日本政府観光局が新しい数字を発表しました。", "12월 16일, 일본정부관광국이 새 숫자를 발표했어요.", "じゅうにがつ じゅうろくにち、にほん せいふ かんこうきょくが あたらしい すうじを はっぴょうしました。\n주-니가츠 주-로쿠니치, 니혼 세-후 캉코-쿄쿠가 아타라시- 스-지오 핫표-시마시타."],
+    ["", "11月に日本へ来た外国人は、約362万人でした。", "11월에 일본에 온 외국인은 약 362만 명이었어요.", "じゅういちがつに にほんへ きた がいこくじんは、やく さんびゃくろくじゅうにまんにんでした。\n주-이치가츠니 니혼에 키타 가이코쿠진와, 야쿠 삼뱌쿠로쿠주-니만닌데시타."],
+    ["", "11月としては、今までで一番多いです。", "11월로는 지금까지 중 가장 많아요.", "じゅういちがつと しては、いままでで いちばん おおいです。\n주-이치가츠토 시테와, 이마마데데 이치반 오-이데스."],
+    ["", "一番多かったのは、韓国からの旅行者です。", "가장 많았던 건 한국에서 온 여행자예요.", "いちばん おおかったのは、かんこくからの りょこうしゃです。\n이치반 오-캇타노와, 캉코쿠카라노 료코-샤데스."],
+    ["", "11月だけで、約97万人が来ました。", "11월에만 약 97만 명이 왔어요.", "じゅういちがつだけで、やく きゅうじゅうななまんにんが きました。\n주-이치가츠다케데, 야쿠 큐-주-나나만닝가 키마시타."],
+    ["", "今年は全部で1000万人を超えました。", "올해는 모두 합쳐 1천만 명을 넘었어요.", "ことしは ぜんぶで いっせんまんにんを こえました。\n코토시와 젬부데 잇셈만닌오 코에마시타."],
+    ["", "一つの国から1000万人を超えたのは、初めてです。", "한 나라에서 1천만 명을 넘은 건 처음이에요.", "ひとつの くにから いっせんまんにんを こえたのは、はじめてです。\n히토츠노 쿠니카라 잇셈만닌오 코에타노와, 하지메테데스."],
+  ] },
+  { cat: "뉴스", title: "富士山の冬キャンプ · 후지산 겨울 캠핑", q: "행사에 몇 명쯤 모였나요?", a: "약 4,500명", lines: [
+    ["", "12月11日から13日まで、冬のキャンプイベントがありました。", "12월 11일부터 13일까지 겨울 캠핑 행사가 있었어요.", "じゅうにがつ じゅういちにちから じゅうさんにちまで、ふゆの きゃんぷ いべんとが ありました。\n주-니가츠 주-이치니치카라 주-산니치마데, 후유노 캼푸 이벤토가 아리마시타."],
+    ["", "場所は静岡県の「ふもとっぱら」です。", "장소는 시즈오카현의 '후모톳파라' 캠핑장이에요.", "ばしょは しずおかけんの 「ふもとっぱら」です。\n바쇼와 시즈오카켄노 '후모톳파라'데스."],
+    ["", "約4500人のキャンパーが集まりました。", "캠퍼 약 4,500명이 모였어요.", "やく よんせん ごひゃくにんの きゃんぱーが あつまりました。\n야쿠 욘센 고햐쿠닌노 캼파-가 아츠마리마시타."],
+    ["", "会場からは、雪の富士山が見えました。", "행사장에서는 눈 덮인 후지산이 보였어요.", "かいじょうからは、ゆきの ふじさんが みえました。\n카이조-카라와, 유키노 후지상가 미에마시타."],
+    ["", "みんなで運動会やカラオケを楽しみました。", "다 함께 운동회와 노래자랑을 즐겼어요.", "みんなで うんどうかいや からおけを たのしみました。\n민나데 운도-카이야 카라오케오 타노시미마시타."],
+    ["", "夜は花火も上がりました。", "밤에는 불꽃놀이도 했어요.", "よるは はなびも あがりました。\n요루와 하나비모 아가리마시타."],
+    ["", "最後の日の朝は、ヨガとラジオ体操をしました。", "마지막 날 아침에는 요가와 라디오 체조를 했어요.", "さいごの ひの あさは、よがと らじお たいそうを しました。\n사이고노 히노 아사와, 요가토 라지오 타이소-오 시마시타."],
+  ] },
+  { cat: "뉴스", title: "今年の流行語 · 올해의 유행어", q: "'리쿠류'는 어떤 운동을 하는 두 사람인가요?", a: "피겨스케이팅", lines: [
+    ["", "12月1日、今年の流行語大賞が発表されました。", "12월 1일, 올해의 유행어 대상이 발표됐어요.", "じゅうにがつ ついたち、ことしの りゅうこうご たいしょうが はっぴょうされました。\n주-니가츠 츠이타치, 코토시노 류-코-고 타이쇼-가 핫표-사레마시타."],
+    ["", "大賞は「りくりゅう」でした。", "대상은 '리쿠류'였어요.", "たいしょうは 「りくりゅう」でした。\n타이쇼-와 '리쿠류-'데시타."],
+    ["", "フィギュアスケートの三浦璃来さんと木原龍一さんのことです。", "피겨스케이팅의 미우라 리쿠 선수와 기하라 류이치 선수를 말해요.", "ふぃぎゅあ すけーとの みうら りくさんと きはら りゅういちさんの ことです。\n피규아 스케-토노 미우라 리쿠산토 키하라 류-이치산노 코토데스."],
+    ["", "二人の名前を短くした呼び方です。", "두 사람의 이름을 짧게 줄여 부르는 말이에요.", "ふたりの なまえを みじかく した よびかたです。\n후타리노 나마에오 미지카쿠 시타 요비카타데스."],
+    ["", "二人は2月のオリンピックで金メダルを取りました。", "두 사람은 2월 올림픽에서 금메달을 땄어요.", "ふたりは にがつの おりんぴっくで きんめだるを とりました。\n후타리와 니가츠노 오림핏쿠데 킴메다루오 토리마시타."],
+    ["", "「酷暑日」という言葉も選ばれました。", "'혹서일'이라는 말도 뽑혔어요.", "「こくしょび」と いう ことばも えらばれました。\n'코쿠쇼비'토 유- 코토바모 에라바레마시타."],
+    ["", "気温が40度以上になる、とても暑い日のことです。", "기온이 40도 이상 올라가는 아주 더운 날을 말해요.", "きおんが よんじゅうど いじょうに なる、とても あつい ひの ことです。\n키옹가 욘주-도 이조-니 나루, 토테모 아츠이 히노 코토데스."],
+  ] },
+  { cat: "대화", title: "カフェで · 카페에서", q: "손님은 무엇을 주문했나요?", a: "아이스커피와 치즈케이크", lines: [
+    ["A", "いらっしゃいませ。ご注文は？", "어서 오세요. 주문하시겠어요?", "いらっしゃいませ。ごちゅうもんは？\n이랏샤이마세. 고추-몬와?"],
+    ["B", "アイスコーヒーを一つください。", "아이스커피 하나 주세요.", "あいすこーひーを ひとつ ください。\n아이스코-히-오 히토츠 쿠다사이."],
+    ["A", "サイズはどうしますか？", "사이즈는 어떻게 하시겠어요?", "さいずは どう しますか？\n사이즈와 도- 시마스카?"],
+    ["B", "Mサイズでお願いします。", "M 사이즈로 부탁해요.", "えむさいずで おねがいします。\n에무사이즈데 오네가이시마스."],
+    ["B", "あと、チーズケーキもください。", "그리고 치즈케이크도 주세요.", "あと、ちーずけーきも ください。\n아토, 치-즈케-키모 쿠다사이."],
+    ["A", "店内でお召し上がりですか？", "매장에서 드시나요?", "てんないで おめしあがりですか？\n텐나이데 오메시아가리데스카?"],
+    ["B", "はい、ここで食べます。", "네, 여기서 먹을게요.", "はい、ここで たべます。\n하이, 코코데 타베마스."],
+    ["A", "全部で950円です。", "모두 950엔입니다.", "ぜんぶで きゅうひゃく ごじゅうえんです。\n젬부데 큐-햐쿠 고주-엔데스."],
+  ] },
+  { cat: "대화", title: "居酒屋で · 이자카야에서", q: "점원이 추천한 메뉴는 무엇인가요?", a: "닭튀김(가라아게)", lines: [
+    ["A", "いらっしゃいませ。何名様ですか？", "어서 오세요. 몇 분이세요?", "いらっしゃいませ。なんめいさまですか？\n이랏샤이마세. 남메-사마데스카?"],
+    ["B", "三人です。", "세 명이에요.", "さんにんです。\n산닌데스."],
+    ["A", "こちらへどうぞ。", "이쪽으로 오세요.", "코치라에 도-조."],
+    ["B", "おすすめは何ですか？", "추천 메뉴가 뭐예요?", "おすすめは なんですか？\n오스스메와 난데스카?"],
+    ["A", "から揚げが人気です。", "닭튀김이 인기 있어요.", "からあげが にんきです。\n카라아게가 닝키데스."],
+    ["B", "じゃあ、それと生ビールを二つください。", "그럼 그거하고 생맥주 두 잔 주세요.", "じゃあ、それと なまびーるを ふたつ ください。\n자-, 소레토 나마비-루오 후타츠 쿠다사이."],
+    ["A", "はい、かしこまりました。", "네, 알겠습니다.", "하이, 카시코마리마시타."],
+  ] },
+  { cat: "대화", title: "ホテルで · 호텔 체크인", q: "아침 식사는 몇 시부터인가요?", a: "7시", lines: [
+    ["A", "予約したキムです。", "예약한 김입니다.", "よやくした きむです。\n요야쿠시타 키무데스."],
+    ["B", "キム様、お待ちしておりました。", "김 고객님, 기다리고 있었습니다.", "きむさま、おまちして おりました。\n키무사마, 오마치시테 오리마시타."],
+    ["B", "パスポートをお願いします。", "여권 부탁드립니다.", "ぱすぽーとを おねがいします。\n파스포-토오 오네가이시마스."],
+    ["A", "はい、どうぞ。朝ご飯は何時からですか？", "네, 여기요. 아침 식사는 몇 시부터예요?", "はい、どうぞ。あさごはんは なんじからですか？\n하이, 도-조. 아사고한와 난지카라데스카?"],
+    ["B", "7時から10時までです。", "7시부터 10시까지입니다.", "しちじから じゅうじまでです。\n시치지카라 주-지마데데스."],
+    ["A", "近くにコンビニはありますか？", "근처에 편의점이 있나요?", "ちかくに こんびには ありますか？\n치카쿠니 콤비니와 아리마스카?"],
+    ["B", "はい、ホテルの隣にあります。", "네, 호텔 옆에 있습니다.", "はい、ほてるの となりに あります。\n하이, 호테루노 토나리니 아리마스."],
+    ["A", "ありがとうございます。", "감사합니다.", "아리가토- 고자이마스."],
+  ] },
+  { cat: "대화", title: "道を聞く · 길 묻기", q: "역까지 걸어서 얼마나 걸리나요?", a: "5분쯤", lines: [
+    ["A", "すみません、駅はどこですか？", "실례합니다, 역이 어디예요?", "すみません、えきは どこですか？\n스미마센, 에키와 도코데스카?"],
+    ["B", "この道をまっすぐ行ってください。", "이 길로 쭉 가세요.", "この みちを まっすぐ いって ください。\n코노 미치오 맛스구 잇테 쿠다사이."],
+    ["B", "それから、二つ目の角を右に曲がります。", "그다음 두 번째 모퉁이에서 오른쪽으로 도세요.", "それから、ふたつめの かどを みぎに まがります。\n소레카라, 후타츠메노 카도오 미기니 마가리마스."],
+    ["A", "ここから遠いですか？", "여기서 멀어요?", "ここから とおいですか？\n코코카라 토-이데스카?"],
+    ["B", "いいえ、歩いて5分くらいです。", "아니요, 걸어서 5분쯤이에요.", "いいえ、あるいて ごふん くらいです。\n이-에, 아루이테 고훈 쿠라이데스."],
+    ["A", "助かりました。ありがとうございます。", "덕분에 살았어요. 감사합니다.", "たすかりました。ありがとう ございます。\n타스카리마시타. 아리가토- 고자이마스."],
+    ["B", "気をつけて。", "조심히 가세요.", "きを つけて。\n키오 츠케테."],
+  ] },
+  { cat: "대화", title: "キャンプ場で · 캠핑장에서", q: "장작 한 묶음은 얼마인가요?", a: "800엔", lines: [
+    ["A", "こんにちは。予約したキムです。", "안녕하세요. 예약한 김입니다.", "こんにちは。よやくした きむです。\n콘니치와. 요야쿠시타 키무데스."],
+    ["B", "ようこそ。お一人ですか？", "어서 오세요. 혼자세요?", "ようこそ。おひとりですか？\n요-코소. 오히토리데스카?"],
+    ["A", "いいえ、家族三人です。", "아니요, 가족 세 명이에요.", "いいえ、かぞく さんにんです。\n이-에, 카조쿠 산닌데스."],
+    ["B", "川の近くのサイトが空いていますよ。", "강 근처 자리가 비어 있어요.", "かわの ちかくの さいとが あいて いますよ。\n카와노 치카쿠노 사이토가 아이테 이마스요."],
+    ["A", "いいですね。焚き火はできますか？", "좋네요. 모닥불 피울 수 있나요?", "いいですね。たきびは できますか？\n이-데스네. 타키비와 데키마스카?"],
+    ["B", "はい、焚き火台を使ってください。", "네, 화로대를 써 주세요.", "はい、たきびだいを つかって ください。\n하이, 타키비다이오 츠캇테 쿠다사이."],
+    ["A", "薪も買えますか？", "장작도 살 수 있나요?", "まきも かえますか？\n마키모 카에마스카?"],
+    ["B", "一束800円です。", "한 묶음에 800엔이에요.", "ひとたば はっぴゃくえんです。\n히토타바 핫퍄쿠엔데스."],
+    ["A", "じゃあ、二つください。", "그럼 두 묶음 주세요.", "じゃあ、ふたつ ください。\n자-, 후타츠 쿠다사이."],
+  ] },
+  { cat: "대화", title: "展示会で · 박람회에서", q: "의자의 무게는 얼마인가요?", a: "900g", lines: [
+    ["A", "こんにちは。ぜひ座ってみてください。", "안녕하세요. 꼭 한번 앉아 보세요.", "こんにちは。ぜひ すわって みて ください。\n콘니치와. 제히 스왓테 미테 쿠다사이."],
+    ["B", "わあ、とても楽ですね。重さはどのくらいですか？", "와, 정말 편하네요. 무게가 얼마나 돼요?", "わあ、とても らくですね。おもさは どの くらいですか？\n와-, 토테모 라쿠데스네. 오모사와 도노 쿠라이데스카?"],
+    ["A", "900グラムです。", "900그램이에요.", "きゅうひゃく ぐらむです。\n큐-햐쿠 구라무데스."],
+    ["B", "軽いですね。韓国でも買えますか？", "가볍네요. 한국에서도 살 수 있나요?", "かるいですね。かんこくでも かえますか？\n카루이데스네. 캉코쿠데모 카에마스카?"],
+    ["A", "いいえ、まだ売っていません。", "아니요, 아직 안 팔아요.", "いいえ、まだ うって いません。\n이-에, 마다 웃테 이마센."],
+    ["B", "私はキャンプの動画を作っています。撮影してもいいですか？", "저는 캠핑 영상을 만들고 있어요. 촬영해도 될까요?", "わたしは きゃんぷの どうがを つくって います。さつえい しても いいですか？\n와타시와 캼푸노 도-가오 츠쿳테 이마스. 사츠에- 시테모 이-데스카?"],
+    ["A", "もちろんです。名刺をどうぞ。", "물론이죠. 제 명함입니다.", "もちろんです。めいしを どうぞ。\n모치론데스. 메-시오 도-조."],
+    ["B", "ありがとうございます。またご連絡します。", "감사합니다. 다시 연락드릴게요.", "ありがとう ございます。また ごれんらくします。\n아리가토- 고자이마스. 마타 고렌라쿠시마스."],
+  ] },
+];
+const JA_LCATS = ["전체", "뉴스", "대화"];
+
+// Everything that differs by language. English uses the lists above; the choice is saved and the page reloads with it.
+const VOICE_HELP = (name, pack) => name + " 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진에 " + pack + " 음성을 내려받아 주세요.";
+const LANG_NOTE = (name) => name + " 글은 이 앱을 위해 새로 썼고, '뉴스'는 실제 소식을 바탕으로 했어요. 휴대폰에 " + name + " 음성(TTS)이 있어야 소리가 나요.";
+const LANGS = {
+  en: { button: "langEn", tag: "en-US", voice: /^en[-_]US/i, error: "영어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진과 영어 음성이 켜져 있는지 확인해 주세요." },
+  zh: { button: "langZh", tag: "zh-CN", voice: /^(zh[-_](CN|Hans)|cmn)/i, error: VOICE_HELP("중국어", "중국어(중국 본토)"), note: LANG_NOTE("중국어"),
+    sentences: ZH_SENTENCES, cats: ZH_CATS, listens: ZH_LISTENS, lcats: ZH_LCATS },
+  ja: { button: "langJa", tag: "ja-JP", voice: /^ja/i, error: VOICE_HELP("일본어", "일본어"), note: LANG_NOTE("일본어"),
+    sentences: JA_SENTENCES, cats: JA_CATS, listens: JA_LISTENS, lcats: JA_LCATS },
+};
+const LANG = LANGS[state.lang] ? state.lang : "en";
+const L = LANGS[LANG];
+const NO_SPACES = LANG !== "en"; // Chinese and Japanese are lit up one character at a time.
+const LANG_ATTR = LANG === "en" ? "en" : L.tag;
+if (L.sentences) { SENTENCES = L.sentences; CATS = L.cats; }
+if (LANG !== "en") document.documentElement.classList?.toggle(LANG, true);
 $("en").lang = LANG_ATTR; $("ltitle").lang = LANG_ATTR;
-$("langEn").setAttribute("aria-pressed", String(!ZH));
-$("langZh").setAttribute("aria-pressed", String(ZH));
-if (ZH) $("lnote").textContent = "중국어 글은 이 앱을 위해 새로 썼고, '뉴스'는 실제 소식을 바탕으로 했어요. 휴대폰에 중국어 음성(TTS)이 있어야 소리가 나요.";
+if (L.note) $("lnote").textContent = L.note;
+for (const [code, l] of Object.entries(LANGS)) {
+  $(l.button).setAttribute("aria-pressed", String(code === LANG));
+  $(l.button).addEventListener("click", () => setLang(code));
+}
 function setLang(lang) {
-  const was = state.lang === "zh" ? "zh" : "en";
-  if (lang === was) return;
+  if (lang === LANG) return;
   stop();
-  state["pos_" + was] = { cat: state.cat, index: state.index, lCat: state.lCat, lIndex: state.lIndex };
+  state["pos_" + LANG] = { cat: state.cat, index: state.index, lCat: state.lCat, lIndex: state.lIndex };
   Object.assign(state, state["pos_" + lang] || { cat: "전체", index: 0, lCat: "전체", lIndex: 0 }, { lang });
   save();
   location.reload();
 }
-$("langEn").addEventListener("click", () => setLang("en"));
-$("langZh").addEventListener("click", () => setLang("zh"));
 if (!CATS.includes(state.cat)) state.cat = "전체";
 // New material sits at the front; send everyone back to item 1 once when it arrives.
 const CONTENT = 7;
-if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; delete state.pos_en; delete state.pos_zh; state.content = CONTENT; }
+if (state.content !== CONTENT) { state.index = 0; state.lIndex = 0; for (const code in LANGS) delete state['pos_' + code]; state.content = CONTENT; }
 
 let run = 0;
 let running = false;
@@ -939,7 +1145,7 @@ function live(id) { return id === run; }
 
 function pickVoice() {
   if (!synth) return;
-  const voices = synth.getVoices().filter((v) => VOICE_RE.test(v.lang));
+  const voices = synth.getVoices().filter((v) => L.voice.test(v.lang));
   englishVoice = voices.find((v) => /google/i.test(v.name)) || voices[0] || null;
 }
 if (synth) { pickVoice(); synth.addEventListener?.("voiceschanged", pickVoice); }
@@ -981,7 +1187,7 @@ function sleep(ms, id) {
   });
 }
 
-function estimate(text) { return ((ZH ? text.length * 260 : text.split(/\s+/).length * 380) + 500) / rate(); }
+function estimate(text) { return ((NO_SPACES ? text.length * 260 : text.split(/\s+/).length * 380) + 500) / rate(); }
 
 function speak(text, id, opts = {}) {
   return new Promise((resolve) => {
@@ -991,7 +1197,7 @@ function speak(text, id, opts = {}) {
     // Some Android speech engines never report the end of an utterance.
     const guard = setTimeout(() => finish(guess), guess * 2.5 + 4000);
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = ZH ? "zh-CN" : "en-US";
+    u.lang = L.tag;
     u.rate = rate();
     const chosen = opts.voice || englishVoice;
     if (chosen) u.voice = chosen;
@@ -1004,7 +1210,7 @@ function speak(text, id, opts = {}) {
     };
     u.onerror = (ev) => {
       if (live(id) && ev.error !== "canceled" && ev.error !== "interrupted") {
-        showError(ZH ? "중국어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진에 중국어(중국 본토) 음성을 내려받아 주세요." : "영어 음성을 재생하지 못했어요. 휴대폰 설정의 음성 출력(TTS)에서 Google 엔진과 영어 음성이 켜져 있는지 확인해 주세요.");
+        showError(L.error);
         stop();
       }
       finish(0);
@@ -1549,7 +1755,7 @@ let LISTENS = [
 ];
 let LCATS = ["전체", "뉴스", "연설", "이야기", "여행", "대화", "장비"];
 const LISTEN_IDLE = "시작을 누르면 멈출 때까지 계속 들려 드려요";
-if (ZH) { LISTENS = ZH_LISTENS; LCATS = ZH_LCATS; }
+if (L.listens) { LISTENS = L.listens; LCATS = L.lcats; }
 if (!LCATS.includes(state.lCat)) state.lCat = "전체";
 let revealed = !state.lHide;
 var nowLine = -1;
@@ -1567,7 +1773,7 @@ function markLine(i) {
 function voiceFor(who) {
   if (who === "A") return { pitch: 0.92 };
   if (who !== "B") return {};
-  const other = synth ? synth.getVoices().find((v) => VOICE_RE.test(v.lang) && v !== englishVoice) : null;
+  const other = synth ? synth.getVoices().find((v) => L.voice.test(v.lang) && v !== englishVoice) : null;
   return { pitch: 1.18, voice: other || undefined };
 }
 function renderListen() {

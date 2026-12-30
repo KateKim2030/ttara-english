@@ -107,6 +107,8 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 .lang { min-height: 28px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; font-weight: 800; font-size: 12px; }
 .lang[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .zh .en, .zh .line-en, .zh .ltitle { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+.ja .en, .ja .line-en, .ja .ltitle { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; letter-spacing: 0; }
+.ja .py, .ja .line-py { white-space: pre-line; line-height: 1.45; }
 .py { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: var(--purple); }
 .line-py { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--purple); }
 .line-ko { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--soft); }
@@ -129,6 +131,7 @@ button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
   <div class="langs" role="group" aria-label="언어">
     <button class="lang" id="langEn" type="button" lang="en">English</button>
     <button class="lang" id="langZh" type="button" lang="zh-CN">中文</button>
+    <button class="lang" id="langJa" type="button" lang="ja">日本語</button>
   </div>
   <div class="modes" role="group" aria-label="연습 종류">
     <button class="mode" id="modeListen" type="button" lang="en">Listening</button>

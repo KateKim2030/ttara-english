@@ -1,4 +1,4 @@
-"""Phone-size screenshots of ttara.html states. Usage: ttara_shots.py <scratchpad> <out.png> [height] [zh]"""
+"""Phone-size screenshots of ttara.html states. Usage: ttara_shots.py <scratchpad> <out.png> [height] [zh|ja]"""
 import pathlib
 import subprocess
 import sys
@@ -15,10 +15,12 @@ SKELETON = '<!doctype html><html><head><meta charset=utf8><meta name=viewport co
 sp = lambda n: f'document.getElementById("modeRepeat").click();document.getElementById("cats").children[{n}].click();'  # noqa: E731
 li = lambda n, k=0: f'document.getElementById("modeListen").click();document.getElementById("lcats").children[{n}].click();' + 'document.getElementById("lnext").click();' * k  # noqa: E731
 STATES = {'biz': sp(1), 'family': sp(2), 'news_text': li(1), 'speech': li(2), 'story': li(3), 'travel_listen': li(4), 'talk': li(5)}
-ZH = len(sys.argv) > 4 and sys.argv[4] == "zh"
-if ZH:
+LANG = sys.argv[4] if len(sys.argv) > 4 else ""
+if LANG == "zh":
     STATES = {'zh_biz': sp(1), 'zh_visa': li(1), 'zh_ice': li(1, 1), 'zh_camp': li(1, 2), 'zh_train': li(1, 3), 'zh_talk': li(2), 'zh_story': li(3)}
-PRESET = '<script>localStorage.setItem("ttara-v1", JSON.stringify({lang: "zh"}))</script>' if ZH else '<script>localStorage.removeItem("ttara-v1")</script>'
+if LANG == "ja":
+    STATES = {'ja_greet': sp(1), 'ja_food': sp(3), 'ja_kanji': li(1), 'ja_visit': li(1, 1), 'ja_fuji': li(1, 2), 'ja_word': li(1, 3), 'ja_talk': li(2)}
+PRESET = f'<script>localStorage.setItem("ttara-v1", JSON.stringify({{lang: "{LANG}"}}))</script>' if LANG else '<script>localStorage.removeItem("ttara-v1")</script>'
 # Report anything still clipped straight onto the screenshot.
 PROBE = """setTimeout(()=>{const c=[...document.querySelectorAll('.card')].find(e=>e.offsetParent);
 const b=document.createElement('div');b.style='position:fixed;left:0;top:0;background:#000;color:#0f0;font:11px monospace;z-index:9;padding:1px 3px';

@@ -137,6 +137,31 @@ const SCENES = {
     <path d="M-10 116h280c52 0 92 24 106 48q2 8-8 8H-10z" fill="#fffdf7" ${S_INK}/><path d="M282 124c26 4 48 14 62 26h-54q-8 0-8-8z" fill="#17233f" ${S_INK}/>
     <g fill="#5cc8f2" ${S_INK}><rect x="14" y="128" width="36" height="16" rx="4"/><rect x="64" y="128" width="36" height="16" rx="4"/><rect x="114" y="128" width="36" height="16" rx="4"/><rect x="164" y="128" width="36" height="16" rx="4"/><rect x="214" y="128" width="36" height="16" rx="4"/></g>
     <path d="M-10 156h380" stroke="#ff5c5c" stroke-width="6"/><path d="M-6 180h412" stroke="#17130f" stroke-width="5"/>`) },
+  j_kanji: { paper: "#fbe9dc", art: () => svg("#e2574c", `
+    <circle cx="200" cy="84" r="118" fill="#ff8a5c" opacity=".6"/>
+    <rect x="142" y="10" width="116" height="136" rx="3" fill="#fffdf7" ${S_INK}/><text x="200" y="112" text-anchor="middle" font-family="Yu Mincho, Hiragino Mincho ProN, Noto Serif JP, serif" font-weight="900" font-size="92" fill="#17130f">嵐</text>
+    <path d="M-6 100l50-30 50 30zM10 100h68v64H10z" fill="#7a4221" ${S_INK}/><path d="M28 164v-40h32v40" fill="#ffce3a" ${S_INK}/>
+    <rect x="-6" y="160" width="412" height="36" fill="#5a2f1a" ${S_INK}/>
+    ${camper(318, "#17130f", "#f1c6a2", "hair", "#d6d0c8", .82)}<path d="M282 146l-24-40" stroke="#c9a06a" stroke-width="9" stroke-linecap="round"/><path d="M262 112l-13-20 18 9z" fill="#17130f" ${S_INK}/>`) },
+  j_visit: { paper: "#fdeaf0", art: () => svg("#8fd0f0", `
+    <circle cx="340" cy="44" r="22" fill="#ff5c5c" ${S_INK}/>
+    <g transform="translate(110 48) rotate(-8) scale(1.1)"><path d="M-42-8-58-32h17l18 24z" fill="#ff5c8a" ${S_INK}/><rect x="-54" y="-13" width="110" height="26" rx="13" fill="#fffdf7" ${S_INK}/><path d="M-8 5-34 38h20L24 5z" fill="#ffce3a" ${S_INK}/></g>
+    <path d="M206 168V88M294 168V88" stroke="#141414" stroke-width="18"/><path d="M206 168V88M294 168V88" stroke="#ff5c5c" stroke-width="12"/><path d="M182 76q68 14 136 0l4 16q-72 14-144 0z" fill="#ff5c5c" ${S_INK}/><rect x="196" y="106" width="108" height="11" fill="#ff5c5c" ${S_INK}/>
+    <rect x="-6" y="164" width="412" height="32" fill="#7cc76f" ${S_INK}/>
+    ${camper(76, "#7b5cff", "#f1c6a2", "bucket", "#ffce3a", .56)}${camper(146, "#ff8a5c", "#e7b48c", "bun", "#17130f", .56)}
+    <text x="250" y="146" ${BIG_TEXT} font-size="18">1000万</text>`) },
+  j_fuji: { paper: "#e4eaf6", art: () => svg("#ffb98a", `
+    <circle cx="60" cy="44" r="20" fill="#fff3c4" ${S_INK}/>
+    <path d="M40 160L170 34q30-14 60 0l130 126z" fill="#5470b8" ${S_INK}/><path d="M122 80l48-46q30-14 60 0l48 46-22-4-18 18-22-16-18 18-20-18-20 14z" fill="#fffdf7" ${S_INK}/>
+    <path d="M-10 146q210-22 420 0v50H-10z" fill="#c9b26a" ${S_INK}/>
+    <path d="M96 170l40-50 40 50z" fill="#ff5c5c" ${S_INK}/><path d="M136 128l-12 42h24z" fill="#7a2430" ${S_INK}/><path d="M200 172l34-42 34 42z" fill="#2f8f7a" ${S_INK}/><path d="M234 138l-10 34h20z" fill="#17463c" ${S_INK}/>
+    ${camper(46, "#2b62f6", "#f1c6a2", "beanie", "#ff5c8a", .54)}
+    <g transform="translate(304 170)"><path class="flame" d="M0-42c16 16 20 26 12 38H-12C-20-16-14-26 0-42z" fill="#ff7a2b" ${S_INK}/></g>`) },
+  j_word: { paper: "#e6f0fb", art: () => svg("#5b8def", `
+    <rect x="-6" y="150" width="412" height="46" fill="#e3f4ff" ${S_INK}/><path d="M20 176q60-14 120 0M250 182q60-12 130 0" fill="none" stroke="#9fc7e8" stroke-width="4" stroke-linecap="round"/>
+    ${camper(150, "#ff5c8a", "#f1c6a2", "bun", "#4a2c17", .76)}${camper(250, "#17233f", "#f1c6a2", "hair", "#17130f", .76)}
+    <path d="M194 156l6 14 6-14" fill="none" stroke="#ff5c5c" stroke-width="6" stroke-linejoin="round"/><circle cx="200" cy="176" r="13" fill="#ffce3a" ${S_INK}/>
+    ${bubble(66, 48, "No.1", "#ffce3a")}<g class="twinkle">${burst(336, 50, 20, 8, 5, "#ffce3a")}${burst(376, 104, 11, 5, 5, "#fffdf7")}${burst(20, 118, 11, 5, 5, "#fffdf7")}</g>`) },
 
   // One picture per news item, so the eight news stories don't all share the anchor desk.
   d_sunshine: { paper: "#fbe8d6", art: () => svg("#e8875a", `
@@ -278,6 +303,8 @@ const REPEAT_SCENE = { 비즈니스: "biz", 가족: "family", 리액션: "react"
 const LISTEN_SCENE = { 여행: "travel", 이야기: "story", 장비: "gear", 뉴스: "news", 연설: "speech", 대화: "talk" };
 // News items get their own picture; the key is the title before " ·".
 const ITEM_SCENE = {
+  "今年の漢字は「嵐」": "j_kanji", "韓国から1000万人": "j_visit", "富士山の冬キャンプ": "j_fuji", "今年の流行語": "j_word",
+  "ホテルで": "travel", "道を聞く": "travel", "キャンプ場で": "camp", "展示会で": "biz",
   "First Meeting with a Brand": "biz", "Talking About the Deal": "biz", "At a Trade Show Booth": "biz", "A Video Call with the Team": "biz",
   "参观工厂": "biz", "谈价格": "biz", "在展会上": "biz",
   "免签延长了": "z_visa", "哈尔滨冰雪大世界": "z_ice", "零下三十六度的露营": "z_camp", "上海到杭州的新高铁": "z_train",
@@ -320,8 +347,8 @@ function paintWords(text) {
   const box = $("en");
   box.replaceChildren();
   // Chinese has no spaces, so each character is its own highlight step.
-  const gap = ZH ? "" : " ";
-  wordSpans = (ZH ? Array.from(text) : text.split(" ")).map((w) => {
+  const gap = NO_SPACES ? "" : " ";
+  wordSpans = (NO_SPACES ? Array.from(text) : text.split(" ")).map((w) => {
     const s = document.createElement("span");
     s.className = "w";
     s.textContent = w + gap;
